@@ -49,7 +49,7 @@ place-items:center;background:#fff;color:#0b214b
 }
 .profile-icon svg{width:21px;height:21px}
 .profile small{display:block;color:#c6d4ed;font-size:11px}
-.profile strong{font-size:14px}
+.profile strong{font-size:14px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chevron{font-size:18px;margin-left:5px;color:#dce8ff}
 .notification{
 width:43px;height:43px;border-radius:50%;
@@ -304,7 +304,7 @@ width:max-content;max-width:90%
 .profile{padding:7px 10px;gap:7px}
 .profile-icon{width:29px;height:29px}
 .profile small{display:none}
-.profile strong{font-size:11px}
+.profile strong{font-size:11px;max-width:85px}
 .notification{width:36px;height:36px}
 
 .hero{min-height:340px;padding:30px 22px}
@@ -402,7 +402,8 @@ width:max-content;max-width:90%
       </svg>
     </button>
 
-    <button class="profile" onclick="go('profile')">
+    <!-- AUTHENTICATION-AWARE PROFILE BUTTON -->
+    <button class="profile" id="profileButton" onclick="handleProfileClick()">
       <span class="profile-icon">
         <svg viewBox="0 0 24 24" fill="currentColor">
           <circle cx="12" cy="7" r="4"/>
@@ -410,8 +411,8 @@ width:max-content;max-width:90%
         </svg>
       </span>
       <span>
-        <small id="welcomeText">Welcome back</small>
-        <strong id="studentName">Student</strong>
+        <small id="profileGreeting">Welcome to Exam Pilot</small>
+        <strong id="profileName">Sign In</strong>
       </span>
       <span class="chevron">⌄</span>
     </button>
@@ -449,7 +450,6 @@ width:max-content;max-width:90%
 
   <!-- EXAM SELECTION -->
   <section class="exam-panel" aria-labelledby="examTitle">
-
     <div class="panel-heading">
       <div class="heading-left">
         <svg class="heading-icon" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
@@ -641,7 +641,7 @@ width:max-content;max-width:90%
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- CENTRAL NAVIGATION -->
+<!-- EXISTING WEBSITE NAVIGATION -->
 <script>
 const PAGE_ROUTES={
 home:"index.html",
@@ -671,21 +671,18 @@ return;
 window.location.href=destination;
 }
 
-/* EXAM SELECTION */
 function chooseExam(exam){
 const url=new URL("practice.html",window.location.href);
 url.searchParams.set("exam",exam);
 window.location.href=url.toString();
 }
 
-/* SUBJECT SELECTION */
 function subject(name){
 const url=new URL("practice.html",window.location.href);
 url.searchParams.set("subject",name);
 window.location.href=url.toString();
 }
 
-/* NOTIFICATIONS */
 let toastTimer;
 
 function notify(message){
@@ -700,7 +697,6 @@ toast.classList.remove("show");
 },2500);
 }
 
-/* RETAINED FOR COMPATIBILITY */
 function updatePerformance(data){
 return data;
 }
@@ -708,62 +704,105 @@ return data;
 
 <!-- FIREBASE AUTHENTICATION INTEGRATION -->
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
 import {
-  getAuth,
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+getAuth,
+onAuthStateChanged,
+setPersistence,
+browserLocalPersistence
+}
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 /* FIREBASE PROJECT CONFIGURATION */
+
 const firebaseConfig = {
-  apiKey: "AIzaSyD05LRLDK3x4EohzvGFNTCwP0eaF50HoaE",
-  authDomain: "exam-pilot-51fbe.firebaseapp.com",
-  projectId: "exam-pilot-51fbe",
-  storageBucket: "exam-pilot-51fbe.firebasestorage.app",
-  messagingSenderId: "861356898551",
-  appId: "1:861356898551:web:002760b4e0838fb39b7bf2"
+    apiKey: "AIzaSyD05LRLDK3x4EohzvGFNTwC0P0eaF50HoaE",
+    authDomain: "exam-pilot-51fbe.firebaseapp.com",
+    projectId: "exam-pilot-51fbe",
+    storageBucket: "exam-pilot-51fbe.firebasestorage.app",
+    messagingSenderId: "861356898551",
+    appId: "1:861356898551:web:002760b4e0838fb39b7bf2"
 };
 
 /* INITIALIZE FIREBASE */
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-/* LISTEN FOR LOGIN AND LOGOUT */
-onAuthStateChanged(auth, (user) => {
+/* USER INFORMATION */
 
-  const studentName = document.getElementById("studentName");
-  const welcomeText = document.getElementById("welcomeText");
+let currentUser = null;
 
-  if (!studentName) return;
+const profileName = document.getElementById("profileName");
+const profileGreeting = document.getElementById("profileGreeting");
+const profileButton = document.getElementById("profileButton");
 
-  if (user) {
+/* SESSION PERSISTENCE */
 
-    /* GET REGISTERED STUDENT NAME */
-    const registeredName =
-      user.displayName ||
-      (user.email ? user.email.split("@")[0] : "Student");
-
-    studentName.textContent = registeredName;
-
-    if (welcomeText) {
-      welcomeText.textContent = "Welcome back";
-    }
-
-  } else {
-
-    /* DEFAULT DISPLAY FOR SIGNED-OUT VISITORS */
-    studentName.textContent = "Student";
-
-    if (welcomeText) {
-      welcomeText.textContent = "Welcome to Exam Pilot";
-    }
-
-  }
-
-}, (error) => {
-  console.error("Firebase authentication error:", error);
+setPersistence(auth, browserLocalPersistence)
+.catch(error => {
+    console.error("Firebase persistence error:", error);
 });
+
+/* MONITOR AUTHENTICATION STATUS */
+
+onAuthStateChanged(auth, user => {
+
+    currentUser = user;
+
+    if (user) {
+
+        const displayName =
+            user.displayName ||
+            (user.email ? user.email.split("@")[0] : "Student");
+
+        profileName.textContent = displayName;
+        profileGreeting.textContent = "Welcome back";
+
+        profileButton.setAttribute(
+            "aria-label",
+            "Open profile for " + displayName
+        );
+
+    } else {
+
+        profileName.textContent = "Sign In";
+        profileGreeting.textContent = "Welcome to Exam Pilot";
+
+        profileButton.setAttribute(
+            "aria-label",
+            "Sign in to Exam Pilot"
+        );
+
+    }
+
+});
+
+/* PROFILE BUTTON ACTION */
+
+window.handleProfileClick = function() {
+
+    if (currentUser) {
+
+        window.location.href = "profile.html";
+
+    } else {
+
+        window.location.href = "auth.html";
+
+    }
+
+};
+
+/* MAKE USER INFORMATION AVAILABLE TO OTHER SCRIPTS */
+
+window.getExamPilotUser = function() {
+    return currentUser;
+};
+
 </script>
 
 </body>
