@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06183c">
+<title>Login | Exam Pilot</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+min-height:100vh;display:grid;place-items:center;
+padding:20px;background:linear-gradient(135deg,#04132f,#09265b);
+font-family:Arial,sans-serif;color:#14213d
+}
+.container{
+width:100%;max-width:420px;background:white;
+border-radius:22px;padding:30px 24px;
+box-shadow:0 20px 60px #0005
+}
+.brand{text-align:center;margin-bottom:25px}
+.brand h1{font-size:32px;color:#06183c;font-weight:900}
+.brand span{color:#08bd83}
+.brand p{font-size:11px;letter-spacing:2px;color:#60708d;margin-top:7px}
+h2{text-align:center;margin-bottom:8px;font-size:25px}
+.subtitle{text-align:center;color:#718096;font-size:14px;margin-bottom:25px}
+.tabs{display:flex;background:#edf2f8;padding:5px;border-radius:12px;margin-bottom:22px}
+.tabs button{
+flex:1;padding:12px;border:0;border-radius:9px;
+font-weight:bold;background:transparent;color:#52617a
+}
+.tabs button.active{background:#06183c;color:white}
+label{display:block;font-size:13px;font-weight:bold;margin:15px 0 7px}
+input{
+width:100%;padding:14px;border:1px solid #d7dfeb;
+border-radius:10px;font-size:15px;outline:none
+}
+input:focus{border-color:#08bd83;box-shadow:0 0 0 3px #08bd8320}
+.main-btn{
+width:100%;padding:15px;border:0;border-radius:10px;
+background:#08bd83;color:#042b2a;font-size:16px;
+font-weight:900;margin-top:22px
+}
+.main-btn:disabled{opacity:.6}
+.forgot{text-align:right;margin-top:12px}
+.forgot button{border:0;background:none;color:#1559dc;font-size:13px}
+.message{margin-top:15px;padding:12px;border-radius:9px;font-size:13px;display:none;line-height:1.5}
+.message.error{display:block;background:#fff0f0;color:#b42318}
+.message.success{display:block;background:#e8fff4;color:#087f5b}
+.note{text-align:center;margin-top:23px;font-size:12px;color:#7b8798;line-height:1.6}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="brand">
+<h1>Exam <span>Pilot</span></h1>
+<p>PRACTICE. LEARN. EXCEL.</p>
+</div>
+
+<h2 id="heading">Welcome Back!</h2>
+<p class="subtitle" id="subtitle">Sign in to continue your learning journey.</p>
+
+<div class="tabs">
+<button id="loginTab" class="active" type="button">Login</button>
+<button id="signupTab" type="button">Create Account</button>
+</div>
+
+<form id="authForm">
+
+<div id="nameGroup" style="display:none">
+<label for="fullName">Full Name</label>
+<input id="fullName" type="text" placeholder="Enter your full name" autocomplete="name">
+</div>
+
+<label for="email">Email Address</label>
+<input id="email" type="email" placeholder="Enter your email" required autocomplete="email">
+
+<label for="password">Password</label>
+<input id="password" type="password" placeholder="Enter password" required minlength="6" autocomplete="current-password">
+
+<div class="forgot" id="forgot">
+<button type="button" id="forgotBtn">Forgot password?</button>
+</div>
+
+<button class="main-btn" id="submitBtn" type="submit">Login to Exam Pilot</button>
+
+</form>
+
+<div id="message" class="message" role="status" aria-live="polite"></div>
+
+<p class="note">
+By continuing, you agree to use Exam Pilot responsibly.<br>
+Your learning journey, your success.
+</p>
+
+</div>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+getAuth,
+createUserWithEmailAndPassword,
+signInWithEmailAndPassword,
+sendPasswordResetEmail,
+updateProfile,
+onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyD05LRLDK3x4EohzvGFNTCwP0eaF50HoaE",
+authDomain: "exam-pilot-51fbe.firebaseapp.com",
+projectId: "exam-pilot-51fbe",
+storageBucket: "exam-pilot-51fbe.firebasestorage.app",
+messagingSenderId: "861356898551",
+appId: "1:861356898551:web:002760b4e0838fb39b7bf2"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const $ = id => document.getElementById(id);
+
+let mode = "login";
+
+function showMessage(text, type) {
+$("message").textContent = text;
+$("message").className = "message " + type;
+}
+
+function setMode(nextMode) {
+mode = nextMode;
+
+$("loginTab").classList.toggle("active", mode === "login");
+$("signupTab").classList.toggle("active", mode === "signup");
+
+$("nameGroup").style.display = mode === "signup" ? "block" : "none";
+$("forgot").style.display = mode === "login" ? "block" : "none";
+
+$("heading").textContent = mode === "login" ? "Welcome Back!" : "Create Your Account";
+$("subtitle").textContent = mode === "login"
+? "Sign in to continue your learning journey."
+: "Join Exam Pilot and start preparing today.";
+
+$("submitBtn").textContent = mode === "login"
+? "Login to Exam Pilot"
+: "Create My Account";
+
+$("password").autocomplete = mode === "login" ? "current-password" : "new-password";
+$("message").className = "message";
+}
+
+$("loginTab").addEventListener("click", () => setMode("login"));
+$("signupTab").addEventListener("click", () => setMode("signup"));
+
+function friendlyError(error) {
+const errors = {
+"auth/email-already-in-use": "This email already has an account. Please log in.",
+"auth/invalid-email": "Please enter a valid email address.",
+"auth/weak-password": "Your password must contain at least 6 characters.",
+"auth/invalid-credential": "Incorrect email or password.",
+"auth/user-disabled": "This account has been disabled.",
+"auth/too-many-requests": "Too many attempts. Please try again later.",
+"auth/network-request-failed": "Network error. Check your internet connection.",
+"auth/operation-not-allowed": "Email/Password sign-in is not enabled in Firebase.",
+"auth/unauthorized-domain": "This website domain is not authorized in Firebase."
+};
+return errors[error.code] || error.message || "Something went wrong. Please try again.";
+}
+
+$("authForm").addEventListener("submit", async event => {
+event.preventDefault();
+
+const email = $("email").value.trim();
+const password = $("password").value;
+const name = $("fullName").value.trim();
+
+if (mode === "signup" && !name) {
+showMessage("Please enter your full name.", "error");
+return;
+}
+
+$("submitBtn").disabled = true;
+$("submitBtn").textContent = "Please wait...";
+
+try {
+if (mode === "signup") {
+const credential = await createUserWithEmailAndPassword(auth, email, password);
+await updateProfile(credential.user, { displayName: name });
+showMessage("Account created successfully! Redirecting...", "success");
+} else {
+await signInWithEmailAndPassword(auth, email, password);
+showMessage("Login successful! Redirecting...", "success");
+}
+
+window.location.replace("index.html");
+
+} catch (error) {
+showMessage(friendlyError(error), "error");
+$("submitBtn").disabled = false;
+$("submitBtn").textContent = mode === "login"
+? "Login to Exam Pilot"
+: "Create My Account";
+}
+});
+
+$("forgotBtn").addEventListener("click", async () => {
+const email = $("email").value.trim();
+
+if (!email) {
+showMessage("Enter your email address first.", "error");
+return;
+}
+
+try {
+await sendPasswordResetEmail(auth, email);
+showMessage("Password reset link sent. Check your email.", "success");
+} catch (error) {
+showMessage(friendlyError(error), "error");
+}
+});
+
+onAuthStateChanged(auth, user => {
+if (user) {
+window.location.replace("index.html");
+}
+});
+</script>
+
+</body>
+</html>
