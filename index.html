@@ -410,8 +410,8 @@ width:max-content;max-width:90%
         </svg>
       </span>
       <span>
-        <small>Welcome back</small>
-        <strong>Student</strong>
+        <small id="welcomeText">Welcome back</small>
+        <strong id="studentName">Student</strong>
       </span>
       <span class="chevron">⌄</span>
     </button>
@@ -462,7 +462,6 @@ width:max-content;max-width:90%
 
     <div class="exam-grid">
 
-      <!-- JAMB LOGO -->
       <button class="exam-card jamb" onclick="chooseExam('JAMB')" aria-label="Choose JAMB UTME">
         <div class="exam-logo">
           <img
@@ -478,7 +477,6 @@ width:max-content;max-width:90%
         <small>UTME</small>
       </button>
 
-      <!-- WAEC LOGO -->
       <button class="exam-card waec" onclick="chooseExam('WAEC')" aria-label="Choose WAEC">
         <div class="exam-logo">
           <img
@@ -490,7 +488,6 @@ width:max-content;max-width:90%
         <strong>WAEC</strong>
       </button>
 
-      <!-- NECO LOGO -->
       <button class="exam-card neco" onclick="chooseExam('NECO')" aria-label="Choose NECO">
         <div class="exam-logo">
           <img
@@ -644,8 +641,8 @@ width:max-content;max-width:90%
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- CENTRAL NAVIGATION -->
 <script>
-/* CENTRAL NAVIGATION */
 const PAGE_ROUTES={
 home:"index.html",
 practice:"practice.html",
@@ -707,6 +704,66 @@ toast.classList.remove("show");
 function updatePerformance(data){
 return data;
 }
+</script>
+
+<!-- FIREBASE AUTHENTICATION INTEGRATION -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+  getAuth,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+/* FIREBASE PROJECT CONFIGURATION */
+const firebaseConfig = {
+  apiKey: "AIzaSyD05LRLDK3x4EohzvGFNTCwP0eaF50HoaE",
+  authDomain: "exam-pilot-51fbe.firebaseapp.com",
+  projectId: "exam-pilot-51fbe",
+  storageBucket: "exam-pilot-51fbe.firebasestorage.app",
+  messagingSenderId: "861356898551",
+  appId: "1:861356898551:web:002760b4e0838fb39b7bf2"
+};
+
+/* INITIALIZE FIREBASE */
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+/* LISTEN FOR LOGIN AND LOGOUT */
+onAuthStateChanged(auth, (user) => {
+
+  const studentName = document.getElementById("studentName");
+  const welcomeText = document.getElementById("welcomeText");
+
+  if (!studentName) return;
+
+  if (user) {
+
+    /* GET REGISTERED STUDENT NAME */
+    const registeredName =
+      user.displayName ||
+      (user.email ? user.email.split("@")[0] : "Student");
+
+    studentName.textContent = registeredName;
+
+    if (welcomeText) {
+      welcomeText.textContent = "Welcome back";
+    }
+
+  } else {
+
+    /* DEFAULT DISPLAY FOR SIGNED-OUT VISITORS */
+    studentName.textContent = "Student";
+
+    if (welcomeText) {
+      welcomeText.textContent = "Welcome to Exam Pilot";
+    }
+
+  }
+
+}, (error) => {
+  console.error("Firebase authentication error:", error);
+});
 </script>
 
 </body>
