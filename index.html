@@ -25,7 +25,24 @@ button{font:inherit;border:0;cursor:pointer}
 button:focus-visible{outline:3px solid #f2b91b;outline-offset:3px}
 .app{max-width:1120px;margin:auto;overflow:hidden}
 
+/* AUTHENTICATION LOADING PROTECTION */
+
+body.auth-checking .app,
+body.auth-checking .bottom-nav,
+body.auth-checking .toast{
+visibility:hidden;
+opacity:0;
+}
+
+body:not(.auth-checking) .app,
+body:not(.auth-checking) .bottom-nav,
+body:not(.auth-checking) .toast{
+visibility:visible;
+opacity:1;
+}
+
 /* HEADER */
+
 .header{
 min-height:112px;padding:20px 34px;display:flex;
 align-items:center;justify-content:space-between;gap:18px;
@@ -58,6 +75,7 @@ background:#edf3ff;color:#163c7b;display:grid;place-items:center
 .notification svg{width:21px;height:21px}
 
 /* HERO */
+
 .hero{
 position:relative;min-height:390px;padding:42px 5%;
 display:flex;align-items:center;overflow:hidden;color:#fff;
@@ -96,6 +114,7 @@ transition:transform .2s,filter .2s
 .primary-btn svg{width:19px;height:19px;fill:currentColor}
 
 /* HERO ILLUSTRATION */
+
 .hero-art{
 position:absolute;z-index:1;right:3%;top:5%;width:39%;
 height:90%;display:flex;align-items:center;
@@ -147,6 +166,7 @@ width:14px;height:13px;border-radius:50%;background:#f3b51b
 }
 
 /* MAIN CONTENT */
+
 .content{padding:28px 30px 24px}
 .exam-panel{
 background:#fff;border:1px solid var(--line);border-radius:23px;
@@ -179,7 +199,8 @@ color:var(--ink);padding:14px
 .exam-card.waec{background:#e5f0ff;border-color:#a2c6fa}
 .exam-card.neco{background:#f0eaff;border-color:#c7b5f0}
 
-/* EXAMINATION BODY LOGOS */
+/* EXAM LOGOS */
+
 .exam-logo{
 width:112px;height:112px;display:grid;
 place-items:center;flex:none
@@ -199,6 +220,7 @@ font-size:15px;color:#34435e;font-weight:700;margin-top:-8px
 }
 
 /* QUICK ACCESS */
+
 .quick-section{margin-bottom:24px}
 .section-heading{margin-bottom:15px}
 .section-heading h3{display:flex;align-items:center;gap:12px}
@@ -226,6 +248,7 @@ transition:transform .2s,border-color .2s
 .quick-card strong{font-size:13px;text-align:center;line-height:1.2}
 
 /* MOTIVATION */
+
 .motivation{
 display:flex;align-items:center;gap:25px;
 background:linear-gradient(105deg,#dcfff1,#c9f7e7);
@@ -248,6 +271,7 @@ display:flex;align-items:center;gap:10px
 .motivation-btn svg{width:17px;height:17px}
 
 /* FOOTER */
+
 .footer{
 background:#061633;color:#b7c6df;text-align:center;
 padding:25px 15px;font-size:13px;letter-spacing:.2px
@@ -260,6 +284,7 @@ content:"";height:1px;background:#526584;flex:1;max-width:170px
 }
 
 /* BOTTOM NAVIGATION */
+
 .bottom-nav{
 position:fixed;z-index:10;bottom:0;left:0;width:100%;
 background:rgba(255,255,255,.97);backdrop-filter:blur(16px);
@@ -277,6 +302,7 @@ font-size:10px;min-width:48px
 .nav-item:hover{color:#087f5b}
 
 /* TOAST */
+
 .toast{
 position:fixed;z-index:30;bottom:100px;left:50%;
 transform:translate(-50%,20px);background:#102b52;color:#fff;
@@ -288,6 +314,7 @@ width:max-content;max-width:90%
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* TABLET AND DESKTOP */
+
 @media(min-width:800px){
 .hero{min-height:430px}
 .content{padding:30px 30px 28px}
@@ -295,6 +322,7 @@ width:max-content;max-width:90%
 }
 
 /* MOBILE */
+
 @media(max-width:650px){
 .header{min-height:88px;padding:14px 17px}
 .brand{gap:9px}
@@ -358,6 +386,7 @@ width:max-content;max-width:90%
 }
 
 /* SMALL MOBILE */
+
 @media(max-width:370px){
 .profile{padding:6px 8px}
 .profile .chevron{display:none}
@@ -375,12 +404,16 @@ width:max-content;max-width:90%
 </style>
 </head>
 
-<body>
+<body class="auth-checking">
+
 <div class="app">
 
 <!-- HEADER -->
+
 <header class="header">
+
   <div class="brand" onclick="go('home')" role="button" tabindex="0" aria-label="Exam Pilot home">
+
     <div class="brand-mark" aria-hidden="true">
       <svg viewBox="0 0 80 70" fill="none">
         <path d="M5 22 39 7l35 15-35 15L5 22Z" fill="#fff"/>
@@ -389,41 +422,55 @@ width:max-content;max-width:90%
         <circle cx="73" cy="51" r="4" fill="#f2b51b"/>
       </svg>
     </div>
+
     <div>
       <h1>Exam <span>Pilot</span></h1>
       <small>PRACTICE. LEARN. EXCEL.</small>
     </div>
+
   </div>
 
   <div class="header-right">
+
     <button class="notification" aria-label="Notifications" onclick="go('notifications')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>
       </svg>
     </button>
 
-    <!-- AUTHENTICATION-AWARE PROFILE BUTTON -->
     <button class="profile" id="profileButton" onclick="handleProfileClick()">
+
       <span class="profile-icon">
         <svg viewBox="0 0 24 24" fill="currentColor">
           <circle cx="12" cy="7" r="4"/>
           <path d="M4 21v-2a8 8 0 0 1 16 0v2Z"/>
         </svg>
       </span>
+
       <span>
         <small id="profileGreeting">Welcome to Exam Pilot</small>
         <strong id="profileName">Sign In</strong>
       </span>
+
       <span class="chevron">⌄</span>
+
     </button>
+
   </div>
+
 </header>
 
 <!-- HERO -->
+
 <section class="hero">
+
   <div class="hero-content">
+
     <h2>Your Success<br>Starts <span>Here!</span></h2>
-    <p>Practice past questions, build confidence and ace your JAMB, WAEC or NECO exam.</p>
+
+    <p>
+      Practice past questions, build confidence and ace your JAMB, WAEC or NECO exam.
+    </p>
 
     <button class="primary-btn" onclick="go('practice')">
       <svg viewBox="0 0 24 24">
@@ -432,6 +479,7 @@ width:max-content;max-width:90%
       Start Practice
       <span aria-hidden="true">›</span>
     </button>
+
   </div>
 
   <div class="hero-art" aria-hidden="true">
@@ -443,27 +491,39 @@ width:max-content;max-width:90%
       <div class="book three">SUCCESS</div>
     </div>
   </div>
+
 </section>
 
-<!-- MAIN -->
+<!-- MAIN CONTENT -->
+
 <main class="content">
 
   <!-- EXAM SELECTION -->
+
   <section class="exam-panel" aria-labelledby="examTitle">
+
     <div class="panel-heading">
+
       <div class="heading-left">
+
         <svg class="heading-icon" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
           <path d="M3 11 16 4l13 7v3H3zm3 5h4v10H6zm8 0h4v10h-4zm8 0h4v10h-4zM3 28h26v2H3z"/>
         </svg>
+
         <h3 id="examTitle">Choose Your Exam</h3>
+
       </div>
+
       <span class="heading-note">Select to Begin</span>
+
     </div>
 
     <div class="exam-grid">
 
       <button class="exam-card jamb" onclick="chooseExam('JAMB')" aria-label="Choose JAMB UTME">
+
         <div class="exam-logo">
+
           <img
             src="https://support.jamb.gov.ng/logo.png"
             alt="Joint Admissions and Matriculation Board official emblem"
@@ -471,13 +531,18 @@ width:max-content;max-width:90%
             referrerpolicy="no-referrer"
             onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"
           >
+
           <span class="jamb-fallback">JAMB</span>
+
         </div>
+
         <strong>JAMB</strong>
         <small>UTME</small>
+
       </button>
 
       <button class="exam-card waec" onclick="chooseExam('WAEC')" aria-label="Choose WAEC">
+
         <div class="exam-logo">
           <img
             src="https://waecinternational.org/timetable/images/logo.png"
@@ -485,10 +550,13 @@ width:max-content;max-width:90%
             loading="eager"
             referrerpolicy="no-referrer">
         </div>
+
         <strong>WAEC</strong>
+
       </button>
 
       <button class="exam-card neco" onclick="chooseExam('NECO')" aria-label="Choose NECO">
+
         <div class="exam-logo">
           <img
             src="https://d1jcea4y7xhp7l.cloudfront.net/2021/01/neco-timetable-novdec-e1457601333710.jpg"
@@ -496,68 +564,91 @@ width:max-content;max-width:90%
             loading="eager"
             referrerpolicy="no-referrer">
         </div>
+
         <strong>NECO</strong>
+
       </button>
 
     </div>
+
   </section>
 
   <!-- QUICK ACCESS -->
+
   <section class="quick-section">
+
     <div class="section-heading">
+
       <h3>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M13 2 4 14h7l-1 8 10-13h-7l1-7Z"/>
         </svg>
         Quick Access
       </h3>
+
       <button class="section-link" onclick="go('more')">
         More <span aria-hidden="true">›</span>
       </button>
+
     </div>
 
     <div class="quick-grid">
 
       <button class="quick-card" onclick="go('notes')">
+
         <svg class="quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/>
           <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h8"/>
         </svg>
+
         <strong>Study Library</strong>
+
       </button>
 
       <button class="quick-card" onclick="go('analytics')">
+
         <svg class="quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 3v18h18"/>
           <path d="m7 14 4-4 3 2 6-7"/>
           <path d="M16 5h4v4"/>
         </svg>
+
         <strong>Track Progress</strong>
+
       </button>
 
       <button class="quick-card" onclick="go('settings')">
+
         <svg class="quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="3"/>
           <path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z" transform="translate(-1 -1)"/>
         </svg>
+
         <strong>Settings</strong>
+
       </button>
 
       <button class="quick-card" onclick="go('help')">
+
         <svg class="quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="9"/>
           <path d="M9.6 9a2.5 2.5 0 1 1 4.4 1.6c-1.2 1.2-2 1.4-2 3M12 17h.01"/>
         </svg>
+
         <strong>Help &amp; FAQ</strong>
+
       </button>
 
     </div>
+
   </section>
 
   <!-- MOTIVATION -->
+
   <section class="motivation">
 
     <div class="trophy-art" aria-hidden="true">
+
       <svg viewBox="0 0 120 100" fill="none">
         <path d="M34 17h52v20c0 21-10 34-26 34S34 58 34 37V17Z" fill="#f4b51b" stroke="#d99500" stroke-width="3"/>
         <path d="M34 25H17v8c0 17 10 25 23 25m46-33h17v8c0 17-10 25-23 25" stroke="#e4a000" stroke-width="8" stroke-linecap="round"/>
@@ -565,6 +656,7 @@ width:max-content;max-width:90%
         <path d="M51 70h18v12H51zM42 83h36v8H42z" fill="#243955"/>
         <path d="M25 12 28 5m67 7 4-7" stroke="#e8b21a" stroke-width="4" stroke-linecap="round"/>
       </svg>
+
     </div>
 
     <div class="motivation-copy">
@@ -581,15 +673,19 @@ width:max-content;max-width:90%
 </main>
 
 <!-- FOOTER -->
+
 <footer class="footer">
+
   <div class="footer-line">
     Exam Pilot <span>•</span> Free Practice for JAMB, WAEC &amp; NECO
   </div>
+
 </footer>
 
 </div>
 
 <!-- BOTTOM NAVIGATION -->
+
 <nav class="bottom-nav" aria-label="Main navigation">
 
   <button class="nav-item active" onclick="go('home')">
@@ -641,9 +737,12 @@ width:max-content;max-width:90%
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- EXISTING WEBSITE NAVIGATION -->
+<!-- WEBSITE NAVIGATION -->
+
 <script>
-const PAGE_ROUTES={
+
+const PAGE_ROUTES = {
+
 home:"index.html",
 practice:"practice.html",
 subjects:"practice.html",
@@ -658,150 +757,248 @@ profile:"profile.html",
 notifications:"notifications.html",
 settings:"settings.html",
 help:"help.html"
+
 };
 
+
 function go(page){
-const destination=PAGE_ROUTES[page];
+
+const destination = PAGE_ROUTES[page];
 
 if(!destination){
+
 notify("This page is not available yet.");
 return;
+
 }
 
-window.location.href=destination;
+window.location.href = destination;
+
 }
+
 
 function chooseExam(exam){
-const url=new URL("practice.html",window.location.href);
+
+const url = new URL("practice.html",window.location.href);
+
 url.searchParams.set("exam",exam);
-window.location.href=url.toString();
+
+window.location.href = url.toString();
+
 }
 
+
 function subject(name){
-const url=new URL("practice.html",window.location.href);
+
+const url = new URL("practice.html",window.location.href);
+
 url.searchParams.set("subject",name);
-window.location.href=url.toString();
+
+window.location.href = url.toString();
+
 }
+
 
 let toastTimer;
 
 function notify(message){
-const toast=document.getElementById("toast");
-toast.textContent=message;
+
+const toast = document.getElementById("toast");
+
+toast.textContent = message;
+
 toast.classList.add("show");
 
 clearTimeout(toastTimer);
 
-toastTimer=setTimeout(()=>{
+toastTimer = setTimeout(()=>{
+
 toast.classList.remove("show");
+
 },2500);
+
 }
+
 
 function updatePerformance(data){
+
 return data;
+
 }
+
 </script>
 
-<!-- FIREBASE AUTHENTICATION INTEGRATION -->
+<!-- FIREBASE AUTHENTICATION -->
+
 <script type="module">
 
 import { initializeApp }
-from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
 import {
+
 getAuth,
 onAuthStateChanged,
 setPersistence,
 browserLocalPersistence
-}
-from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
-/* FIREBASE PROJECT CONFIGURATION */
+}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+
+/* FIREBASE CONFIGURATION */
 
 const firebaseConfig = {
-    apiKey: "AIzaSyD05LRLDK3x4EohzvGFNTwC0P0eaF50HoaE",
-    authDomain: "exam-pilot-51fbe.firebaseapp.com",
-    projectId: "exam-pilot-51fbe",
-    storageBucket: "exam-pilot-51fbe.firebasestorage.app",
-    messagingSenderId: "861356898551",
-    appId: "1:861356898551:web:002760b4e0838fb39b7bf2"
+
+apiKey: "AIzaSyD05LRLDK3x4EohzvGFNTCwP0eaF50HoaE",
+
+authDomain: "exam-pilot-51fbe.firebaseapp.com",
+
+projectId: "exam-pilot-51fbe",
+
+storageBucket: "exam-pilot-51fbe.firebasestorage.app",
+
+messagingSenderId: "861356898551",
+
+appId: "1:861356898551:web:002760b4e0838fb39b7bf2"
+
 };
+
 
 /* INITIALIZE FIREBASE */
 
 const app = initializeApp(firebaseConfig);
+
 const auth = getAuth(app);
+
 
 /* USER INFORMATION */
 
 let currentUser = null;
 
-const profileName = document.getElementById("profileName");
-const profileGreeting = document.getElementById("profileGreeting");
-const profileButton = document.getElementById("profileButton");
+const profileName =
+document.getElementById("profileName");
 
-/* SESSION PERSISTENCE */
+const profileGreeting =
+document.getElementById("profileGreeting");
 
-setPersistence(auth, browserLocalPersistence)
-.catch(error => {
-    console.error("Firebase persistence error:", error);
+const profileButton =
+document.getElementById("profileButton");
+
+
+/* AUTHENTICATION INITIALIZATION */
+
+async function startAuthentication(){
+
+try{
+
+/* SET LOCAL SESSION PERSISTENCE */
+
+await setPersistence(
+auth,
+browserLocalPersistence
+);
+
+
+/* MONITOR LOGIN STATUS */
+
+onAuthStateChanged(auth,user=>{
+
+currentUser = user;
+
+
+/* USER IS NOT SIGNED IN */
+
+if(!user){
+
+window.location.replace("auth.html");
+
+return;
+
+}
+
+
+/* USER IS SIGNED IN */
+
+const displayName =
+
+user.displayName ||
+
+(user.email
+? user.email.split("@")[0]
+: "Student");
+
+
+/* UPDATE PROFILE BUTTON */
+
+profileName.textContent = displayName;
+
+profileGreeting.textContent = "Welcome back";
+
+profileButton.setAttribute(
+
+"aria-label",
+
+"Open profile for " + displayName
+
+);
+
+
+/* AUTHENTICATION VERIFIED */
+
+/* NOW SHOW THE HOMEPAGE */
+
+document.body.classList.remove("auth-checking");
+
 });
 
-/* MONITOR AUTHENTICATION STATUS */
 
-onAuthStateChanged(auth, user => {
+}catch(error){
 
-    currentUser = user;
+console.error(
+"Firebase authentication error:",
+error
+);
 
-    if (user) {
 
-        const displayName =
-            user.displayName ||
-            (user.email ? user.email.split("@")[0] : "Student");
+/* FAIL CLOSED: DO NOT DISPLAY PRIVATE HOMEPAGE */
 
-        profileName.textContent = displayName;
-        profileGreeting.textContent = "Welcome back";
+window.location.replace("auth.html");
 
-        profileButton.setAttribute(
-            "aria-label",
-            "Open profile for " + displayName
-        );
+}
 
-    } else {
+}
 
-        profileName.textContent = "Sign In";
-        profileGreeting.textContent = "Welcome to Exam Pilot";
-
-        profileButton.setAttribute(
-            "aria-label",
-            "Sign in to Exam Pilot"
-        );
-
-    }
-
-});
 
 /* PROFILE BUTTON ACTION */
 
-window.handleProfileClick = function() {
+window.handleProfileClick = function(){
 
-    if (currentUser) {
+if(currentUser){
 
-        window.location.href = "profile.html";
+window.location.href = "profile.html";
 
-    } else {
+}else{
 
-        window.location.href = "auth.html";
+window.location.replace("auth.html");
 
-    }
+}
 
 };
 
-/* MAKE USER INFORMATION AVAILABLE TO OTHER SCRIPTS */
 
-window.getExamPilotUser = function() {
-    return currentUser;
+/* SHARE USER INFORMATION WITH OTHER SCRIPTS */
+
+window.getExamPilotUser = function(){
+
+return currentUser;
+
 };
+
+
+/* START AUTHENTICATION */
+
+startAuthentication();
 
 </script>
 
