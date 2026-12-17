@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,87 +7,707 @@
 <meta name="theme-color" content="#06183c">
 <meta name="description" content="Exam Pilot - Free JAMB, WAEC and NECO practice, study notes and exam preparation.">
 <title>Exam Pilot | Practice. Learn. Excel.</title>
+
 <style>
-:root{--navy:#06183c;--navy2:#0b214b;--green:#08bd83;--green2:#0bd99a;--blue:#1559dc;--ink:#101d3b;--muted:#60708d;--page:#f5f8fe;--line:#dce5f2;--white:#fff;--shadow:0 5px 18px rgba(16,43,85,.09)}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{min-height:100vh;background:var(--page);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;padding-bottom:84px}button{font:inherit;border:0;cursor:pointer}button:focus-visible{outline:3px solid #f2b91b;outline-offset:3px}.app{max-width:1120px;margin:auto;overflow:hidden}
-/* Header */
-.header{min-height:112px;padding:20px 34px;display:flex;align-items:center;justify-content:space-between;gap:18px;background:#fff;border-bottom:1px solid #e8edf5}.brand{display:flex;align-items:center;gap:15px;cursor:pointer;color:inherit}.brand-mark{width:68px;height:62px;display:grid;place-items:center;flex:none}.brand-mark svg{width:100%;height:100%}.brand h1{font-size:clamp(24px,3.2vw,39px);font-weight:900;letter-spacing:-1.4px;line-height:1}.brand h1 span{color:var(--green)}.brand small{display:block;margin-top:8px;color:#63718c;font-size:12px;letter-spacing:2.5px;font-weight:700}.header-right{display:flex;align-items:center;gap:12px}.profile{display:flex;align-items:center;gap:12px;padding:9px 16px;border-radius:40px;color:#fff;background:var(--navy2);box-shadow:inset 0 0 0 1px #25477c;text-align:left}.profile-icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0b214b}.profile-icon svg{width:21px;height:21px}.profile small{display:block;color:#c6d4ed;font-size:11px}.profile strong{font-size:14px}.chevron{font-size:18px;margin-left:5px;color:#dce8ff}.notification{width:43px;height:43px;border-radius:50%;background:#edf3ff;color:#163c7b;display:grid;place-items:center}.notification svg{width:21px;height:21px}
-/* Hero */
-.hero{position:relative;min-height:390px;padding:42px 5%;display:flex;align-items:center;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 88% 45%,rgba(22,91,194,.55),transparent 36%),linear-gradient(112deg,#041633 0%,#061b43 60%,#09265b 100%)}.hero:before{content:"";position:absolute;width:470px;height:470px;border-radius:50%;right:-180px;top:-240px;border:65px solid rgba(29,91,180,.16)}.hero:after{content:"";position:absolute;width:420px;height:180px;right:5%;bottom:-130px;border-radius:50%;border:3px solid rgba(8,189,131,.65);transform:rotate(-17deg)}.hero-content{position:relative;z-index:2;max-width:58%}.hero h2{font-size:clamp(38px,5.3vw,62px);line-height:1.02;letter-spacing:-2px;font-weight:900;margin-bottom:22px}.hero h2 span{display:block;color:#12d89a;font-style:italic}.hero p{font-size:clamp(15px,2vw,21px);line-height:1.45;color:#e3ecfb;max-width:550px}.primary-btn{display:inline-flex;align-items:center;gap:15px;margin-top:28px;padding:17px 28px;border-radius:40px;background:linear-gradient(100deg,#08c98e,#08b97d);color:#042b2a;font-weight:850;font-size:18px;box-shadow:0 7px 22px rgba(0,201,142,.2);transition:transform .2s,filter .2s}.primary-btn:hover{transform:translateY(-3px);filter:brightness(1.05)}.primary-btn svg{width:19px;height:19px;fill:currentColor}
-/* Illustration */
-.hero-art{position:absolute;z-index:1;right:3%;top:5%;width:39%;height:90%;display:flex;align-items:center;justify-content:center;pointer-events:none}.book-stack{position:relative;width:min(100%,360px);height:270px;display:flex;align-items:flex-end;justify-content:center}.book{position:absolute;width:82%;height:72px;border-radius:8px 12px 12px 8px;box-shadow:0 12px 18px #0005;transform:skewY(-3deg)}.book.one{bottom:10px;background:linear-gradient(180deg,#fff 0 72%,#e7edf8 72%);border-bottom:9px solid #e8aa13}.book.two{bottom:77px;background:linear-gradient(180deg,#fff 0 72%,#e8efff 72%);border-bottom:9px solid #08bd83;width:88%}.book.three{bottom:144px;width:68%;height:85px;display:grid;place-items:center;color:white;font-size:25px;font-weight:900;letter-spacing:1px;background:linear-gradient(135deg,#1765e7,#063b9c);border-bottom:8px solid #082d78}.cap{position:absolute;z-index:2;top:2px;left:50%;transform:translateX(-50%) rotate(-4deg);width:220px;height:82px}.cap:before{content:"";position:absolute;left:18px;right:18px;top:7px;height:48px;background:linear-gradient(135deg,#263d68,#06142f);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);filter:drop-shadow(0 8px 5px #0007)}.cap:after{content:"";position:absolute;width:72px;height:35px;left:74px;top:37px;background:#091a39;border-radius:0 0 25px 25px}.tassel{position:absolute;z-index:3;right:26px;top:43px;width:4px;height:60px;background:#f3b51b;transform:rotate(-20deg);border-radius:5px}.tassel:after{content:"";position:absolute;bottom:-7px;left:-5px;width:14px;height:13px;border-radius:50%;background:#f3b51b}
-/* Main */
-.content{padding:28px 30px 24px}.exam-panel{background:#fff;border:1px solid var(--line);border-radius:23px;padding:22px 24px 24px;box-shadow:var(--shadow);margin-bottom:30px}.panel-heading,.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:19px}.heading-left{display:flex;align-items:center;gap:14px}.heading-icon{width:34px;height:34px;color:#155de0}.panel-heading h3,.section-heading h3{font-size:clamp(20px,2.6vw,28px);font-weight:850;letter-spacing:-.5px}.heading-note{font-size:13px;font-weight:700;color:#2861b9;background:#eaf2ff;padding:10px 17px;border-radius:30px;white-space:nowrap}.exam-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.exam-card{min-height:190px;border:1.5px solid;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;transition:transform .2s,box-shadow .2s;color:var(--ink);padding:14px}.exam-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.exam-card.jamb{background:#e1fbf2;border-color:#80dfc1}.exam-card.waec{background:#e5f0ff;border-color:#a2c6fa}.exam-card.neco{background:#f0eaff;border-color:#c7b5f0}.exam-card strong{font-size:25px;font-weight:900}.exam-card small{font-size:15px;color:#34435e;font-weight:700;margin-top:-8px}.exam-logo{width:100px;height:100px;display:grid;place-items:center}.exam-logo svg{width:100%;height:100%}.waec-logo-wrap{position:relative;width:100px;height:100px;display:grid;place-items:center}.waec-star{font-size:86px;line-height:1;color:#f6c400;text-shadow:0 2px 0 #b07c00}.waec-inner{position:absolute;width:48px;height:48px;border-radius:50%;background:#092b73;color:#ffd21c;display:grid;place-items:center;font-weight:900;font-size:15px;border:3px solid #f5ca13}.neco-shield{width:80px;height:82px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(145deg,#b7e7a0,#fff 48%,#15854b 49%);border:3px solid #5caa5d;clip-path:polygon(50% 0,100% 22%,88% 75%,50% 100%,12% 75%,0 22%);color:#075b34;font-weight:900;text-align:center;font-size:13px}.neco-shield svg{width:34px;height:34px;margin-bottom:2px}
-/* Quick links */
-.quick-section{margin-bottom:24px}.section-heading{margin-bottom:15px}.section-heading h3{display:flex;align-items:center;gap:12px}.section-heading h3 svg{width:30px;height:30px;color:#1559d8}.section-link{background:none;color:#1559d8;font-size:16px;font-weight:800;white-space:nowrap}.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.quick-card{min-height:126px;border:1px solid #e0e7f2;background:#fff;border-radius:18px;color:var(--ink);padding:15px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;box-shadow:0 3px 10px rgba(21,51,93,.06);transition:transform .2s,border-color .2s}.quick-card:hover{transform:translateY(-4px);border-color:#9bbcf3}.quick-icon{width:38px;height:38px;color:#1766e8}.quick-card:nth-child(2) .quick-icon{color:#7548dc}.quick-card:nth-child(3) .quick-icon{color:#08a96f}.quick-card:nth-child(4) .quick-icon{color:#10294b}.quick-card strong{font-size:13px;text-align:center;line-height:1.2}
-/* Motivation */
-.motivation{display:flex;align-items:center;gap:25px;background:linear-gradient(105deg,#dcfff1,#c9f7e7);border:1px solid #a8e5d0;border-radius:20px;padding:20px 25px;margin-bottom:10px}.trophy-art{width:112px;height:90px;flex:none;color:#d99b00}.trophy-art svg{width:100%;height:100%}.motivation-copy{flex:1}.motivation h3{font-size:clamp(19px,2.5vw,27px);color:#10294b;margin-bottom:5px}.motivation p{font-size:16px;color:#263c59;line-height:1.45}.motivation-btn{background:#08a96f;color:white;border-radius:30px;padding:13px 20px;font-weight:800;white-space:nowrap;display:flex;align-items:center;gap:10px}.motivation-btn svg{width:17px;height:17px}
-.footer{background:#061633;color:#b7c6df;text-align:center;padding:25px 15px;font-size:13px;letter-spacing:.2px}.footer-line{display:flex;align-items:center;justify-content:center;gap:24px}.footer-line:before,.footer-line:after{content:"";height:1px;background:#526584;flex:1;max-width:170px}
-/* Bottom navigation */
-.bottom-nav{position:fixed;z-index:10;bottom:0;left:0;width:100%;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);border-top:1px solid #dce5f2;display:flex;justify-content:space-around;align-items:center;padding:9px 4px max(9px,env(safe-area-inset-bottom))}.nav-item{color:#65748e;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;min-width:48px}.nav-item svg{width:22px;height:22px}.nav-item.active{color:#087f5b;font-weight:800}.nav-item:hover{color:#087f5b}
-/* Toast */
-.toast{position:fixed;z-index:30;bottom:100px;left:50%;transform:translate(-50%,20px);background:#102b52;color:#fff;border:1px solid var(--green);padding:13px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.3s;font-size:13px;text-align:center;width:max-content;max-width:90%}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(min-width:800px){.hero{min-height:430px}.content{padding:30px 30px 28px}.exam-card{min-height:205px}}
-@media(max-width:650px){.header{min-height:88px;padding:14px 17px}.brand{gap:9px}.brand-mark{width:49px;height:46px}.brand h1{font-size:22px}.brand small{font-size:8px;letter-spacing:1.5px;margin-top:6px}.profile{padding:7px 10px;gap:7px}.profile-icon{width:29px;height:29px}.profile small{display:none}.profile strong{font-size:11px}.notification{width:36px;height:36px}.hero{min-height:340px;padding:30px 22px}.hero-content{max-width:70%}.hero h2{font-size:clamp(34px,8vw,47px);letter-spacing:-1.5px;margin-bottom:16px}.hero p{font-size:14px}.hero-art{right:-4%;width:43%;opacity:.95}.book-stack{height:220px}.book{height:58px}.book.one{bottom:8px}.book.two{bottom:61px}.book.three{bottom:114px;height:68px;font-size:17px}.cap{transform:translateX(-50%) scale(.75) rotate(-4deg);top:-4px}.tassel{top:31px;right:15px;height:48px}.primary-btn{font-size:15px;padding:14px 19px;margin-top:21px;gap:9px}.content{padding:20px 14px}.exam-panel{padding:17px 13px 16px;border-radius:18px;margin-bottom:23px}.panel-heading{margin-bottom:14px}.heading-left{gap:8px}.heading-icon{width:27px;height:27px}.panel-heading h3{font-size:19px}.heading-note{font-size:10px;padding:8px 10px}.exam-grid{gap:8px}.exam-card{min-height:145px;padding:8px 4px;gap:6px;border-radius:13px}.exam-logo,.waec-logo-wrap{width:72px;height:72px}.waec-star{font-size:65px}.waec-inner{width:37px;height:37px;font-size:12px}.neco-shield{width:61px;height:64px;font-size:10px}.neco-shield svg{width:26px;height:26px}.exam-card strong{font-size:19px}.exam-card small{font-size:11px}.quick-section{margin-bottom:20px}.section-heading{margin-bottom:12px}.section-heading h3{font-size:20px}.section-heading h3 svg{width:25px;height:25px}.section-link{font-size:14px}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.quick-card{min-height:105px;border-radius:14px;gap:8px}.quick-icon{width:31px;height:31px}.quick-card strong{font-size:12px}.motivation{gap:12px;padding:15px 12px;border-radius:16px}.trophy-art{width:66px;height:65px}.motivation h3{font-size:17px}.motivation p{font-size:12px}.motivation-btn{font-size:11px;padding:10px 11px;gap:5px}.footer{font-size:10px;padding:20px 12px}.footer-line{gap:10px}.bottom-nav{padding-top:8px}.nav-item{font-size:9px;min-width:43px}.nav-item svg{width:20px;height:20px}}
-@media(max-width:370px){.profile{padding:6px 8px}.profile .chevron{display:none}.hero{min-height:320px}.hero-content{max-width:76%}.hero h2{font-size:32px}.hero-art{right:-12%;opacity:.75}.heading-note{display:none}.exam-card{min-height:132px}.exam-logo,.waec-logo-wrap{width:62px;height:62px}.waec-star{font-size:57px}.exam-card strong{font-size:17px}.motivation-btn{padding:9px}.trophy-art{width:53px}}
+:root{
+--navy:#06183c;--navy2:#0b214b;--green:#08bd83;
+--green2:#0bd99a;--blue:#1559dc;--ink:#101d3b;
+--muted:#60708d;--page:#f5f8fe;--line:#dce5f2;
+--white:#fff;--shadow:0 5px 18px rgba(16,43,85,.09)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+min-height:100vh;background:var(--page);color:var(--ink);
+font-family:Inter,"Segoe UI",Arial,sans-serif;padding-bottom:84px
+}
+button{font:inherit;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid #f2b91b;outline-offset:3px}
+.app{max-width:1120px;margin:auto;overflow:hidden}
+
+/* HEADER */
+.header{
+min-height:112px;padding:20px 34px;display:flex;
+align-items:center;justify-content:space-between;gap:18px;
+background:#fff;border-bottom:1px solid #e8edf5
+}
+.brand{display:flex;align-items:center;gap:15px;cursor:pointer;color:inherit}
+.brand-mark{width:68px;height:62px;display:grid;place-items:center;flex:none}
+.brand-mark svg{width:100%;height:100%}
+.brand h1{font-size:clamp(24px,3.2vw,39px);font-weight:900;letter-spacing:-1.4px;line-height:1}
+.brand h1 span{color:var(--green)}
+.brand small{display:block;margin-top:8px;color:#63718c;font-size:12px;letter-spacing:2.5px;font-weight:700}
+.header-right{display:flex;align-items:center;gap:12px}
+.profile{
+display:flex;align-items:center;gap:12px;padding:9px 16px;
+border-radius:40px;color:#fff;background:var(--navy2);
+box-shadow:inset 0 0 0 1px #25477c;text-align:left
+}
+.profile-icon{
+width:34px;height:34px;border-radius:50%;display:grid;
+place-items:center;background:#fff;color:#0b214b
+}
+.profile-icon svg{width:21px;height:21px}
+.profile small{display:block;color:#c6d4ed;font-size:11px}
+.profile strong{font-size:14px}
+.chevron{font-size:18px;margin-left:5px;color:#dce8ff}
+.notification{
+width:43px;height:43px;border-radius:50%;
+background:#edf3ff;color:#163c7b;display:grid;place-items:center
+}
+.notification svg{width:21px;height:21px}
+
+/* HERO */
+.hero{
+position:relative;min-height:390px;padding:42px 5%;
+display:flex;align-items:center;overflow:hidden;color:#fff;
+background:radial-gradient(ellipse at 88% 45%,rgba(22,91,194,.55),transparent 36%),
+linear-gradient(112deg,#041633 0%,#061b43 60%,#09265b 100%)
+}
+.hero:before{
+content:"";position:absolute;width:470px;height:470px;
+border-radius:50%;right:-180px;top:-240px;
+border:65px solid rgba(29,91,180,.16)
+}
+.hero:after{
+content:"";position:absolute;width:420px;height:180px;
+right:5%;bottom:-130px;border-radius:50%;
+border:3px solid rgba(8,189,131,.65);transform:rotate(-17deg)
+}
+.hero-content{position:relative;z-index:2;max-width:58%}
+.hero h2{
+font-size:clamp(38px,5.3vw,62px);line-height:1.02;
+letter-spacing:-2px;font-weight:900;margin-bottom:22px
+}
+.hero h2 span{display:block;color:#12d89a;font-style:italic}
+.hero p{
+font-size:clamp(15px,2vw,21px);line-height:1.45;
+color:#e3ecfb;max-width:550px
+}
+.primary-btn{
+display:inline-flex;align-items:center;gap:15px;margin-top:28px;
+padding:17px 28px;border-radius:40px;
+background:linear-gradient(100deg,#08c98e,#08b97d);
+color:#042b2a;font-weight:850;font-size:18px;
+box-shadow:0 7px 22px rgba(0,201,142,.2);
+transition:transform .2s,filter .2s
+}
+.primary-btn:hover{transform:translateY(-3px);filter:brightness(1.05)}
+.primary-btn svg{width:19px;height:19px;fill:currentColor}
+
+/* HERO ILLUSTRATION */
+.hero-art{
+position:absolute;z-index:1;right:3%;top:5%;width:39%;
+height:90%;display:flex;align-items:center;
+justify-content:center;pointer-events:none
+}
+.book-stack{
+position:relative;width:min(100%,360px);height:270px;
+display:flex;align-items:flex-end;justify-content:center
+}
+.book{
+position:absolute;width:82%;height:72px;border-radius:8px 12px 12px 8px;
+box-shadow:0 12px 18px #0005;transform:skewY(-3deg)
+}
+.book.one{
+bottom:10px;background:linear-gradient(180deg,#fff 0 72%,#e7edf8 72%);
+border-bottom:9px solid #e8aa13
+}
+.book.two{
+bottom:77px;background:linear-gradient(180deg,#fff 0 72%,#e8efff 72%);
+border-bottom:9px solid #08bd83;width:88%
+}
+.book.three{
+bottom:144px;width:68%;height:85px;display:grid;
+place-items:center;color:white;font-size:25px;font-weight:900;
+letter-spacing:1px;background:linear-gradient(135deg,#1765e7,#063b9c);
+border-bottom:8px solid #082d78
+}
+.cap{
+position:absolute;z-index:2;top:2px;left:50%;
+transform:translateX(-50%) rotate(-4deg);width:220px;height:82px
+}
+.cap:before{
+content:"";position:absolute;left:18px;right:18px;top:7px;height:48px;
+background:linear-gradient(135deg,#263d68,#06142f);
+clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+filter:drop-shadow(0 8px 5px #0007)
+}
+.cap:after{
+content:"";position:absolute;width:72px;height:35px;
+left:74px;top:37px;background:#091a39;border-radius:0 0 25px 25px
+}
+.tassel{
+position:absolute;z-index:3;right:26px;top:43px;width:4px;
+height:60px;background:#f3b51b;transform:rotate(-20deg);border-radius:5px
+}
+.tassel:after{
+content:"";position:absolute;bottom:-7px;left:-5px;
+width:14px;height:13px;border-radius:50%;background:#f3b51b
+}
+
+/* MAIN CONTENT */
+.content{padding:28px 30px 24px}
+.exam-panel{
+background:#fff;border:1px solid var(--line);border-radius:23px;
+padding:22px 24px 24px;box-shadow:var(--shadow);margin-bottom:30px
+}
+.panel-heading,.section-heading{
+display:flex;align-items:center;justify-content:space-between;
+gap:12px;margin-bottom:19px
+}
+.heading-left{display:flex;align-items:center;gap:14px}
+.heading-icon{width:34px;height:34px;color:#155de0}
+.panel-heading h3,.section-heading h3{
+font-size:clamp(20px,2.6vw,28px);font-weight:850;letter-spacing:-.5px
+}
+.heading-note{
+font-size:13px;font-weight:700;color:#2861b9;
+background:#eaf2ff;padding:10px 17px;border-radius:30px;white-space:nowrap
+}
+.exam-grid{
+display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px
+}
+.exam-card{
+min-height:190px;border:1.5px solid;border-radius:18px;
+display:flex;flex-direction:column;align-items:center;
+justify-content:center;gap:9px;transition:transform .2s,box-shadow .2s;
+color:var(--ink);padding:14px
+}
+.exam-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.exam-card.jamb{background:#e1fbf2;border-color:#80dfc1}
+.exam-card.waec{background:#e5f0ff;border-color:#a2c6fa}
+.exam-card.neco{background:#f0eaff;border-color:#c7b5f0}
+
+/* EXAMINATION BODY LOGOS */
+.exam-logo{
+width:112px;height:112px;display:grid;
+place-items:center;flex:none
+}
+.exam-logo img{
+width:100%;height:100%;object-fit:contain;
+display:block
+}
+.jamb-fallback{
+display:none;width:100%;height:100%;place-items:center;
+border-radius:50%;background:#fff;border:3px solid #087f5b;
+color:#087f5b;font-size:23px;font-weight:900
+}
+.exam-card strong{font-size:25px;font-weight:900}
+.exam-card small{
+font-size:15px;color:#34435e;font-weight:700;margin-top:-8px
+}
+
+/* QUICK ACCESS */
+.quick-section{margin-bottom:24px}
+.section-heading{margin-bottom:15px}
+.section-heading h3{display:flex;align-items:center;gap:12px}
+.section-heading h3 svg{width:30px;height:30px;color:#1559d8}
+.section-link{
+background:none;color:#1559d8;font-size:16px;
+font-weight:800;white-space:nowrap
+}
+.quick-grid{
+display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px
+}
+.quick-card{
+min-height:126px;border:1px solid #e0e7f2;background:#fff;
+border-radius:18px;color:var(--ink);padding:15px 8px;
+display:flex;flex-direction:column;align-items:center;
+justify-content:center;gap:12px;
+box-shadow:0 3px 10px rgba(21,51,93,.06);
+transition:transform .2s,border-color .2s
+}
+.quick-card:hover{transform:translateY(-4px);border-color:#9bbcf3}
+.quick-icon{width:38px;height:38px;color:#1766e8}
+.quick-card:nth-child(2) .quick-icon{color:#7548dc}
+.quick-card:nth-child(3) .quick-icon{color:#08a96f}
+.quick-card:nth-child(4) .quick-icon{color:#10294b}
+.quick-card strong{font-size:13px;text-align:center;line-height:1.2}
+
+/* MOTIVATION */
+.motivation{
+display:flex;align-items:center;gap:25px;
+background:linear-gradient(105deg,#dcfff1,#c9f7e7);
+border:1px solid #a8e5d0;border-radius:20px;
+padding:20px 25px;margin-bottom:10px
+}
+.trophy-art{width:112px;height:90px;flex:none;color:#d99b00}
+.trophy-art svg{width:100%;height:100%}
+.motivation-copy{flex:1}
+.motivation h3{
+font-size:clamp(19px,2.5vw,27px);
+color:#10294b;margin-bottom:5px
+}
+.motivation p{font-size:16px;color:#263c59;line-height:1.45}
+.motivation-btn{
+background:#08a96f;color:white;border-radius:30px;
+padding:13px 20px;font-weight:800;white-space:nowrap;
+display:flex;align-items:center;gap:10px
+}
+.motivation-btn svg{width:17px;height:17px}
+
+/* FOOTER */
+.footer{
+background:#061633;color:#b7c6df;text-align:center;
+padding:25px 15px;font-size:13px;letter-spacing:.2px
+}
+.footer-line{
+display:flex;align-items:center;justify-content:center;gap:24px
+}
+.footer-line:before,.footer-line:after{
+content:"";height:1px;background:#526584;flex:1;max-width:170px
+}
+
+/* BOTTOM NAVIGATION */
+.bottom-nav{
+position:fixed;z-index:10;bottom:0;left:0;width:100%;
+background:rgba(255,255,255,.97);backdrop-filter:blur(16px);
+border-top:1px solid #dce5f2;display:flex;
+justify-content:space-around;align-items:center;
+padding:9px 4px max(9px,env(safe-area-inset-bottom))
+}
+.nav-item{
+color:#65748e;background:none;display:flex;
+flex-direction:column;align-items:center;gap:4px;
+font-size:10px;min-width:48px
+}
+.nav-item svg{width:22px;height:22px}
+.nav-item.active{color:#087f5b;font-weight:800}
+.nav-item:hover{color:#087f5b}
+
+/* TOAST */
+.toast{
+position:fixed;z-index:30;bottom:100px;left:50%;
+transform:translate(-50%,20px);background:#102b52;color:#fff;
+border:1px solid var(--green);padding:13px 20px;
+border-radius:12px;opacity:0;pointer-events:none;
+transition:.3s;font-size:13px;text-align:center;
+width:max-content;max-width:90%
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* TABLET AND DESKTOP */
+@media(min-width:800px){
+.hero{min-height:430px}
+.content{padding:30px 30px 28px}
+.exam-card{min-height:205px}
+}
+
+/* MOBILE */
+@media(max-width:650px){
+.header{min-height:88px;padding:14px 17px}
+.brand{gap:9px}
+.brand-mark{width:49px;height:46px}
+.brand h1{font-size:22px}
+.brand small{font-size:8px;letter-spacing:1.5px;margin-top:6px}
+.profile{padding:7px 10px;gap:7px}
+.profile-icon{width:29px;height:29px}
+.profile small{display:none}
+.profile strong{font-size:11px}
+.notification{width:36px;height:36px}
+
+.hero{min-height:340px;padding:30px 22px}
+.hero-content{max-width:70%}
+.hero h2{font-size:clamp(34px,8vw,47px);letter-spacing:-1.5px;margin-bottom:16px}
+.hero p{font-size:14px}
+.hero-art{right:-4%;width:43%;opacity:.95}
+.book-stack{height:220px}
+.book{height:58px}
+.book.one{bottom:8px}
+.book.two{bottom:61px}
+.book.three{bottom:114px;height:68px;font-size:17px}
+.cap{transform:translateX(-50%) scale(.75) rotate(-4deg);top:-4px}
+.tassel{top:31px;right:15px;height:48px}
+.primary-btn{font-size:15px;padding:14px 19px;margin-top:21px;gap:9px}
+
+.content{padding:20px 14px}
+.exam-panel{padding:17px 13px 16px;border-radius:18px;margin-bottom:23px}
+.panel-heading{margin-bottom:14px}
+.heading-left{gap:8px}
+.heading-icon{width:27px;height:27px}
+.panel-heading h3{font-size:19px}
+.heading-note{font-size:10px;padding:8px 10px}
+.exam-grid{gap:8px}
+.exam-card{min-height:145px;padding:8px 4px;gap:6px;border-radius:13px}
+.exam-logo{width:82px;height:82px}
+.exam-card strong{font-size:19px}
+.exam-card small{font-size:11px}
+
+.quick-section{margin-bottom:20px}
+.section-heading{margin-bottom:12px}
+.section-heading h3{font-size:20px}
+.section-heading h3 svg{width:25px;height:25px}
+.section-link{font-size:14px}
+.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.quick-card{min-height:105px;border-radius:14px;gap:8px}
+.quick-icon{width:31px;height:31px}
+.quick-card strong{font-size:12px}
+
+.motivation{gap:12px;padding:15px 12px;border-radius:16px}
+.trophy-art{width:66px;height:65px}
+.motivation h3{font-size:17px}
+.motivation p{font-size:12px}
+.motivation-btn{font-size:11px;padding:10px 11px;gap:5px}
+
+.footer{font-size:10px;padding:20px 12px}
+.footer-line{gap:10px}
+.bottom-nav{padding-top:8px}
+.nav-item{font-size:9px;min-width:43px}
+.nav-item svg{width:20px;height:20px}
+}
+
+/* SMALL MOBILE */
+@media(max-width:370px){
+.profile{padding:6px 8px}
+.profile .chevron{display:none}
+.hero{min-height:320px}
+.hero-content{max-width:76%}
+.hero h2{font-size:32px}
+.hero-art{right:-12%;opacity:.75}
+.heading-note{display:none}
+.exam-card{min-height:132px}
+.exam-logo{width:70px;height:70px}
+.exam-card strong{font-size:17px}
+.motivation-btn{padding:9px}
+.trophy-art{width:53px}
+}
 </style>
 </head>
+
 <body>
 <div class="app">
+
+<!-- HEADER -->
 <header class="header">
   <div class="brand" onclick="go('home')" role="button" tabindex="0" aria-label="Exam Pilot home">
-    <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 80 70" fill="none"><path d="M5 22 39 7l35 15-35 15L5 22Z" fill="#fff"/><path d="M17 30v15c0 8 10 15 22 15s22-7 22-15V30L39 40 17 30Z" fill="#fff"/><path d="M73 23v25" stroke="#f2b51b" stroke-width="4" stroke-linecap="round"/><circle cx="73" cy="51" r="4" fill="#f2b51b"/></svg></div>
-    <div><h1>Exam <span>Pilot</span></h1><small>PRACTICE. LEARN. EXCEL.</small></div>
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 80 70" fill="none">
+        <path d="M5 22 39 7l35 15-35 15L5 22Z" fill="#fff"/>
+        <path d="M17 30v15c0 8 10 15 22 15s22-7 22-15V30L39 40 17 30Z" fill="#fff"/>
+        <path d="M73 23v25" stroke="#f2b51b" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="73" cy="51" r="4" fill="#f2b51b"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Exam <span>Pilot</span></h1>
+      <small>PRACTICE. LEARN. EXCEL.</small>
+    </div>
   </div>
+
   <div class="header-right">
-    <button class="notification" aria-label="Notifications" onclick="go('notifications')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
-    <button class="profile" onclick="go('profile')"><span class="profile-icon"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2Z"/></svg></span><span><small>Welcome back</small><strong>Student</strong></span><span class="chevron">⌄</span></button>
+    <button class="notification" aria-label="Notifications" onclick="go('notifications')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>
+      </svg>
+    </button>
+
+    <button class="profile" onclick="go('profile')">
+      <span class="profile-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="12" cy="7" r="4"/>
+          <path d="M4 21v-2a8 8 0 0 1 16 0v2Z"/>
+        </svg>
+      </span>
+      <span>
+        <small>Welcome back</small>
+        <strong>Student</strong>
+      </span>
+      <span class="chevron">⌄</span>
+    </button>
   </div>
 </header>
+
+<!-- HERO -->
 <section class="hero">
-  <div class="hero-content"><h2>Your Success<br>Starts <span>Here!</span></h2><p>Practice past questions, build confidence and ace your JAMB, WAEC or NECO exam.</p><button class="primary-btn" onclick="go('practice')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Start Practice <span aria-hidden="true">›</span></button></div>
-  <div class="hero-art" aria-hidden="true"><div class="book-stack"><div class="cap"></div><div class="tassel"></div><div class="book one"></div><div class="book two"></div><div class="book three">SUCCESS</div></div></div>
+  <div class="hero-content">
+    <h2>Your Success<br>Starts <span>Here!</span></h2>
+    <p>Practice past questions, build confidence and ace your JAMB, WAEC or NECO exam.</p>
+
+    <button class="primary-btn" onclick="go('practice')">
+      <svg viewBox="0 0 24 24">
+        <path d="M8 5v14l11-7z"/>
+      </svg>
+      Start Practice
+      <span aria-hidden="true">›</span>
+    </button>
+  </div>
+
+  <div class="hero-art" aria-hidden="true">
+    <div class="book-stack">
+      <div class="cap"></div>
+      <div class="tassel"></div>
+      <div class="book one"></div>
+      <div class="book two"></div>
+      <div class="book three">SUCCESS</div>
+    </div>
+  </div>
 </section>
+
+<!-- MAIN -->
 <main class="content">
+
+  <!-- EXAM SELECTION -->
   <section class="exam-panel" aria-labelledby="examTitle">
-    <div class="panel-heading"><div class="heading-left"><svg class="heading-icon" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M3 11 16 4l13 7v3H3zm3 5h4v10H6zm8 0h4v10h-4zm8 0h4v10h-4zM3 28h26v2H3z"/></svg><h3 id="examTitle">Choose Your Exam</h3></div><span class="heading-note">Select to Begin</span></div>
+
+    <div class="panel-heading">
+      <div class="heading-left">
+        <svg class="heading-icon" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+          <path d="M3 11 16 4l13 7v3H3zm3 5h4v10H6zm8 0h4v10h-4zm8 0h4v10h-4zM3 28h26v2H3z"/>
+        </svg>
+        <h3 id="examTitle">Choose Your Exam</h3>
+      </div>
+      <span class="heading-note">Select to Begin</span>
+    </div>
+
     <div class="exam-grid">
-      <button class="exam-card jamb" onclick="chooseExam('JAMB')" aria-label="Choose JAMB UTME"><div class="exam-logo"><svg viewBox="0 0 100 100" role="img" aria-label="JAMB-inspired emblem"><circle cx="50" cy="50" r="43" fill="#087b4d"/><circle cx="50" cy="50" r="36" fill="none" stroke="#fff" stroke-width="2"/><path d="M50 20v13m-7-6h14" stroke="#e8b52b" stroke-width="5" stroke-linecap="round"/><path d="M50 34c-9 8-11 22-2 31l2 4 2-4c9-9 7-23-2-31Z" fill="#f4f4e9"/><path d="M34 43c-9 8-7 21 6 28m26-28c9 8 7 21-6 28" fill="none" stroke="#d8f1df" stroke-width="4" stroke-linecap="round"/><path d="M31 72q19 12 38 0" fill="none" stroke="#fff" stroke-width="3"/></svg></div><strong>JAMB</strong><small>UTME</small></button>
-      <button class="exam-card waec" onclick="chooseExam('WAEC')" aria-label="Choose WAEC"><div class="waec-logo-wrap"><span class="waec-star">✹</span><span class="waec-inner">WAEC</span></div><strong>WAEC</strong></button>
-      <button class="exam-card neco" onclick="chooseExam('NECO')" aria-label="Choose NECO"><div class="exam-logo"><div class="neco-shield"><svg viewBox="0 0 40 40" fill="none" stroke="#075b34" stroke-width="2"><path d="M20 5v10m-5-5h10M9 18l11 15 11-15M11 19h18"/><circle cx="20" cy="17" r="5" fill="#e5f3d8"/></svg><span>NECO</span></div></div><strong>NECO</strong></button>
+
+      <!-- JAMB LOGO -->
+      <button class="exam-card jamb" onclick="chooseExam('JAMB')" aria-label="Choose JAMB UTME">
+        <div class="exam-logo">
+          <img
+            src="https://support.jamb.gov.ng/logo.png"
+            alt="Joint Admissions and Matriculation Board official emblem"
+            loading="eager"
+            referrerpolicy="no-referrer"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"
+          >
+          <span class="jamb-fallback">JAMB</span>
+        </div>
+        <strong>JAMB</strong>
+        <small>UTME</small>
+      </button>
+
+      <!-- WAEC LOGO -->
+      <button class="exam-card waec" onclick="chooseExam('WAEC')" aria-label="Choose WAEC">
+        <div class="exam-logo">
+          <img
+            src="https://waecinternational.org/timetable/images/logo.png"
+            alt="West African Examinations Council emblem"
+            loading="eager"
+            referrerpolicy="no-referrer">
+        </div>
+        <strong>WAEC</strong>
+      </button>
+
+      <!-- NECO LOGO -->
+      <button class="exam-card neco" onclick="chooseExam('NECO')" aria-label="Choose NECO">
+        <div class="exam-logo">
+          <img
+            src="https://d1jcea4y7xhp7l.cloudfront.net/2021/01/neco-timetable-novdec-e1457601333710.jpg"
+            alt="National Examinations Council emblem"
+            loading="eager"
+            referrerpolicy="no-referrer">
+        </div>
+        <strong>NECO</strong>
+      </button>
+
     </div>
   </section>
+
+  <!-- QUICK ACCESS -->
   <section class="quick-section">
-    <div class="section-heading"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7l1-7Z"/></svg>Quick Access</h3><button class="section-link" onclick="go('more')">More <span aria-hidden="true">›</span></button></div>
+    <div class="section-heading">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13 2 4 14h7l-1 8 10-13h-7l1-7Z"/>
+        </svg>
+        Quick Access
+      </h3>
+      <button class="section-link" onclick="go('more')">
+        More <span aria-hidden="true">›</span>
+      </button>
+    </div>
+
     <div class="quick-grid">
-      <button class="quick-card" onclick="go('notes')"><svg class="quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h8"/></svg><strong>Study Library</strong></button>
-      <button class="quick-card" onclick="go('analytics')"><svg class="quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 2 6-7"/><path d="M16 5h4v4"/></svg><strong>Track Progress</strong></button>
-      <button class="quick-card" onclick="go('settings')"><svg class="quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z" transform="translate(-1 -1)"/></svg><strong>Settings</strong></button>
-      <button class="quick-card" onclick="go('help')"><svg class="quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.4 1.6c-1.2 1.2-2 1.4-2 3M12 17h.01"/></svg><strong>Help &amp; FAQ</strong></button>
+
+      <button class="quick-card" onclick="go('notes')">
+        <svg class="quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/>
+          <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h8"/>
+        </svg>
+        <strong>Study Library</strong>
+      </button>
+
+      <button class="quick-card" onclick="go('analytics')">
+        <svg class="quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 3v18h18"/>
+          <path d="m7 14 4-4 3 2 6-7"/>
+          <path d="M16 5h4v4"/>
+        </svg>
+        <strong>Track Progress</strong>
+      </button>
+
+      <button class="quick-card" onclick="go('settings')">
+        <svg class="quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z" transform="translate(-1 -1)"/>
+        </svg>
+        <strong>Settings</strong>
+      </button>
+
+      <button class="quick-card" onclick="go('help')">
+        <svg class="quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M9.6 9a2.5 2.5 0 1 1 4.4 1.6c-1.2 1.2-2 1.4-2 3M12 17h.01"/>
+        </svg>
+        <strong>Help &amp; FAQ</strong>
+      </button>
+
     </div>
   </section>
-  <section class="motivation"><div class="trophy-art" aria-hidden="true"><svg viewBox="0 0 120 100" fill="none"><path d="M34 17h52v20c0 21-10 34-26 34S34 58 34 37V17Z" fill="#f4b51b" stroke="#d99500" stroke-width="3"/><path d="M34 25H17v8c0 17 10 25 23 25m46-33h17v8c0 17-10 25-23 25" stroke="#e4a000" stroke-width="8" stroke-linecap="round"/><path d="m60 27 5 10 11 1-8 7 2 11-10-5-10 5 2-11-8-7 11-1 5-10Z" fill="#fff4c4"/><path d="M51 70h18v12H51zM42 83h36v8H42z" fill="#243955"/><path d="M25 12 28 5m67 7 4-7" stroke="#e8b21a" stroke-width="4" stroke-linecap="round"/></svg></div><div class="motivation-copy"><h3>Keep Practicing!</h3><p>You're closer to your dream than you think.</p></div><button class="motivation-btn" onclick="go('practice')">Go for it <span aria-hidden="true">›</span></button></section>
+
+  <!-- MOTIVATION -->
+  <section class="motivation">
+
+    <div class="trophy-art" aria-hidden="true">
+      <svg viewBox="0 0 120 100" fill="none">
+        <path d="M34 17h52v20c0 21-10 34-26 34S34 58 34 37V17Z" fill="#f4b51b" stroke="#d99500" stroke-width="3"/>
+        <path d="M34 25H17v8c0 17 10 25 23 25m46-33h17v8c0 17-10 25-23 25" stroke="#e4a000" stroke-width="8" stroke-linecap="round"/>
+        <path d="m60 27 5 10 11 1-8 7 2 11-10-5-10 5 2-11-8-7 11-1 5-10Z" fill="#fff4c4"/>
+        <path d="M51 70h18v12H51zM42 83h36v8H42z" fill="#243955"/>
+        <path d="M25 12 28 5m67 7 4-7" stroke="#e8b21a" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="motivation-copy">
+      <h3>Keep Practicing!</h3>
+      <p>You're closer to your dream than you think.</p>
+    </div>
+
+    <button class="motivation-btn" onclick="go('practice')">
+      Go for it <span aria-hidden="true">›</span>
+    </button>
+
+  </section>
+
 </main>
-<footer class="footer"><div class="footer-line">Exam Pilot <span>•</span> Free Practice for JAMB, WAEC &amp; NECO</div></footer>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-line">
+    Exam Pilot <span>•</span> Free Practice for JAMB, WAEC &amp; NECO
+  </div>
+</footer>
+
 </div>
+
+<!-- BOTTOM NAVIGATION -->
 <nav class="bottom-nav" aria-label="Main navigation">
-  <button class="nav-item active" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>Home</button>
-  <button class="nav-item" onclick="go('practice')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg>Practice</button>
-  <button class="nav-item" onclick="go('learn')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></svg>Learn</button>
-  <button class="nav-item" onclick="go('studyNotes')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>Study Notes</button>
-  <button class="nav-item" onclick="go('tutor')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5h14v11H9l-4 4zM9 9h6M9 12h4"/></svg>Pilot AI</button>
-  <button class="nav-item" onclick="go('more')"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>More</button>
+
+  <button class="nav-item active" onclick="go('home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/>
+    </svg>
+    Home
+  </button>
+
+  <button class="nav-item" onclick="go('practice')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M4 5h16v14H4zM8 9h8M8 13h5"/>
+    </svg>
+    Practice
+  </button>
+
+  <button class="nav-item" onclick="go('learn')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/>
+      <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/>
+    </svg>
+    Learn
+  </button>
+
+  <button class="nav-item" onclick="go('studyNotes')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>
+    </svg>
+    Study Notes
+  </button>
+
+  <button class="nav-item" onclick="go('tutor')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M5 5h14v11H9l-4 4zM9 9h6M9 12h4"/>
+    </svg>
+    Pilot AI
+  </button>
+
+  <button class="nav-item" onclick="go('more')">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <circle cx="5" cy="12" r="1.8"/>
+      <circle cx="12" cy="12" r="1.8"/>
+      <circle cx="19" cy="12" r="1.8"/>
+    </svg>
+    More
+  </button>
+
 </nav>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-/* Central navigation: keep page filenames here so routes can be changed in one place. */
-const PAGE_ROUTES={home:"index.html",practice:"practice.html",subjects:"practice.html",notes:"study-library.html",learn:"study-library.html",studyNotes:"study-notes.html",analytics:"analytics.html",tutor:"tutor.html",premium:"premium.html",more:"more.html",profile:"profile.html",notifications:"notifications.html",settings:"settings.html",help:"help.html"};
-function go(page){const destination=PAGE_ROUTES[page];if(!destination){notify("This page is not available yet.");return;}window.location.href=destination;}
-function chooseExam(exam){const url=new URL("practice.html",window.location.href);url.searchParams.set("exam",exam);window.location.href=url.toString();}
-function subject(name){const url=new URL("practice.html",window.location.href);url.searchParams.set("subject",name);window.location.href=url.toString();}
-let toastTimer;function notify(message){const toast=document.getElementById("toast");toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2500);}
-/* Retained for compatibility with the earlier homepage. The visible scoreboard has intentionally been removed. */
-function updatePerformance(data){return data;}
+/* CENTRAL NAVIGATION */
+const PAGE_ROUTES={
+home:"index.html",
+practice:"practice.html",
+subjects:"practice.html",
+notes:"study-library.html",
+learn:"study-library.html",
+studyNotes:"study-notes.html",
+analytics:"analytics.html",
+tutor:"tutor.html",
+premium:"premium.html",
+more:"more.html",
+profile:"profile.html",
+notifications:"notifications.html",
+settings:"settings.html",
+help:"help.html"
+};
+
+function go(page){
+const destination=PAGE_ROUTES[page];
+
+if(!destination){
+notify("This page is not available yet.");
+return;
+}
+
+window.location.href=destination;
+}
+
+/* EXAM SELECTION */
+function chooseExam(exam){
+const url=new URL("practice.html",window.location.href);
+url.searchParams.set("exam",exam);
+window.location.href=url.toString();
+}
+
+/* SUBJECT SELECTION */
+function subject(name){
+const url=new URL("practice.html",window.location.href);
+url.searchParams.set("subject",name);
+window.location.href=url.toString();
+}
+
+/* NOTIFICATIONS */
+let toastTimer;
+
+function notify(message){
+const toast=document.getElementById("toast");
+toast.textContent=message;
+toast.classList.add("show");
+
+clearTimeout(toastTimer);
+
+toastTimer=setTimeout(()=>{
+toast.classList.remove("show");
+},2500);
+}
+
+/* RETAINED FOR COMPATIBILITY */
+function updatePerformance(data){
+return data;
+}
 </script>
+
 </body>
 </html>
