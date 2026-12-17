@@ -8,330 +8,246 @@
 <title>My Profile | Exam Pilot</title>
 
 <style>
-:root {
-    --navy:#06183c;
-    --navy2:#0b214b;
-    --green:#08bd83;
-    --page:#f3f7fd;
-    --ink:#142342;
-    --muted:#71809a;
-    --line:#e1e8f2;
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:Arial,sans-serif;
+background:#f4f7fc;
+color:#10213e;
+min-height:100vh;
 }
 
-* { box-sizing:border-box; margin:0; padding:0; }
+body.checking{visibility:hidden}
 
-body {
-    background:var(--page);
-    color:var(--ink);
-    font-family:Inter,"Segoe UI",Arial,sans-serif;
-    min-height:100vh;
+header{
+background:#06183c;
+color:white;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
 }
 
-button { font:inherit; cursor:pointer; border:0; }
+header h1{font-size:24px}
+header h1 span{color:#08bd83}
 
-.header {
-    background:var(--navy);
-    color:white;
-    padding:20px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
+header button{
+background:#08bd83;
+padding:10px 16px;
+border-radius:9px;
+font-weight:bold;
 }
 
-.brand {
-    font-size:23px;
-    font-weight:900;
+main{
+max-width:650px;
+margin:35px auto;
+padding:20px;
 }
 
-.brand span { color:var(--green); }
-
-.back {
-    background:#18345f;
-    color:white;
-    padding:10px 17px;
-    border-radius:25px;
+.card{
+background:white;
+border-radius:20px;
+padding:25px;
+box-shadow:0 5px 25px #10213e12;
 }
 
-.container {
-    max-width:850px;
-    margin:35px auto;
-    padding:0 18px;
+.avatar{
+width:85px;
+height:85px;
+border-radius:50%;
+background:#06183c;
+color:#08bd83;
+display:grid;
+place-items:center;
+font-size:32px;
+font-weight:bold;
+margin:0 auto 15px;
 }
 
-.heading { margin-bottom:22px; }
+h2{text-align:center;margin-bottom:8px}
 
-.heading h1 { font-size:29px; margin-bottom:7px; }
-
-.heading p { color:var(--muted); }
-
-.card {
-    background:white;
-    border:1px solid var(--line);
-    border-radius:20px;
-    padding:25px;
-    margin-bottom:20px;
-    box-shadow:0 5px 20px #102b5210;
+.subtitle{
+text-align:center;
+color:#718096;
+margin-bottom:25px;
 }
 
-.avatar {
-    width:90px;
-    height:90px;
-    border-radius:50%;
-    background:linear-gradient(135deg,#08bd83,#1559dc);
-    display:grid;
-    place-items:center;
-    color:white;
-    font-size:35px;
-    font-weight:900;
-    margin-bottom:15px;
+.info{
+padding:17px 0;
+border-bottom:1px solid #e5eaf2;
 }
 
-.name { font-size:25px; font-weight:850; }
-
-.email { color:var(--muted); margin-top:6px; }
-
-.status {
-    display:inline-block;
-    margin-top:13px;
-    background:#e1fbf1;
-    color:#087f5b;
-    padding:7px 13px;
-    border-radius:20px;
-    font-size:12px;
-    font-weight:800;
+.info small{
+display:block;
+color:#718096;
+margin-bottom:7px;
 }
 
-.section-title {
-    font-size:19px;
-    margin-bottom:18px;
+.info strong{
+font-size:15px;
+overflow-wrap:anywhere;
 }
 
-.info {
-    display:flex;
-    justify-content:space-between;
-    gap:15px;
-    padding:15px 0;
-    border-bottom:1px solid var(--line);
+.actions{
+display:grid;
+gap:12px;
+margin-top:25px;
 }
 
-.info:last-child { border-bottom:0; }
-
-.info span:first-child { color:var(--muted); }
-
-.info strong {
-    text-align:right;
-    overflow-wrap:anywhere;
+.actions button{
+padding:15px;
+border-radius:10px;
+font-weight:bold;
+font-size:15px;
 }
 
-.actions {
-    display:flex;
-    flex-wrap:wrap;
-    gap:12px;
+.home{background:#06183c;color:white}
+.logout{background:#fff0f0;color:#b42318}
+
+footer{
+text-align:center;
+color:#8290a5;
+font-size:12px;
+padding:25px;
 }
 
-.action {
-    padding:13px 20px;
-    border-radius:12px;
-    font-weight:800;
-}
-
-.home {
-    background:var(--navy);
-    color:white;
-}
-
-.logout {
-    background:#fff0f0;
-    color:#c62828;
-}
-
-.message {
-    text-align:center;
-    padding:60px 20px;
-    color:var(--muted);
-}
-
-.hidden { display:none!important; }
-
-.footer {
-    text-align:center;
-    color:var(--muted);
-    padding:25px;
-    font-size:13px;
-}
-
-@media(max-width:500px) {
-    .container { margin:23px auto; }
-    .card { padding:19px; }
-    .heading h1 { font-size:25px; }
-    .info { font-size:13px; }
-    .actions { flex-direction:column; }
-    .action { width:100%; }
-}
 </style>
 </head>
 
-<body>
+<body class="checking">
 
-<header class="header">
-    <div class="brand">Exam <span>Pilot</span></div>
-    <button class="back" onclick="location.href='index.html'">
-        ← Home
-    </button>
+<header>
+<h1>Exam <span>Pilot</span></h1>
+<button onclick="location.href='index.html'">Home</button>
 </header>
 
-<main class="container">
+<main>
+<div class="card">
 
-    <div class="heading">
-        <h1>My Student Profile</h1>
-        <p>Manage your Exam Pilot account.</p>
-    </div>
+<div class="avatar" id="avatar">S</div>
 
-    <div id="loading" class="card message">
-        Loading your account...
-    </div>
+<h2 id="studentName">Loading...</h2>
+<p class="subtitle">Your Exam Pilot Account</p>
 
-    <div id="profileContent" class="hidden">
+<div class="info">
+<small>Full Name</small>
+<strong id="fullName">Loading...</strong>
+</div>
 
-        <section class="card">
-            <div class="avatar" id="avatar">S</div>
-            <div class="name" id="studentName">Student</div>
-            <div class="email" id="studentEmail"></div>
-            <span class="status">● Account Active</span>
-        </section>
+<div class="info">
+<small>Email Address</small>
+<strong id="email">Loading...</strong>
+</div>
 
-        <section class="card">
-            <h2 class="section-title">Account Information</h2>
+<div class="info">
+<small>Account Status</small>
+<strong>Active</strong>
+</div>
 
-            <div class="info">
-                <span>Full name</span>
-                <strong id="fullName">—</strong>
-            </div>
+<div class="info">
+<small>Account Created</small>
+<strong id="created">Loading...</strong>
+</div>
 
-            <div class="info">
-                <span>Email address</span>
-                <strong id="emailAddress">—</strong>
-            </div>
+<div class="actions">
+<button class="home" onclick="location.href='index.html'">
+Back to Homepage
+</button>
 
-            <div class="info">
-                <span>Account provider</span>
-                <strong id="provider">—</strong>
-            </div>
+<button class="logout" id="logoutBtn">
+Sign Out
+</button>
+</div>
 
-            <div class="info">
-                <span>Email verification</span>
-                <strong id="verification">—</strong>
-            </div>
-
-            <div class="info">
-                <span>Account created</span>
-                <strong id="createdAt">—</strong>
-            </div>
-        </section>
-
-        <section class="card">
-            <h2 class="section-title">Account Actions</h2>
-
-            <div class="actions">
-                <button class="action home"
-                    onclick="location.href='index.html'">
-                    Go to Homepage
-                </button>
-
-                <button class="action logout" id="logoutButton">
-                    Sign Out
-                </button>
-            </div>
-        </section>
-
-    </div>
-
+</div>
 </main>
 
-<footer class="footer">
-    Exam Pilot • Practice. Learn. Excel.
+<footer>
+Exam Pilot • Practice. Learn. Excel.
 </footer>
 
 <script type="module">
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
 import {
-    getAuth,
-    onAuthStateChanged,
-    signOut
+getAuth,
+onAuthStateChanged,
+signOut,
+setPersistence,
+browserLocalPersistence
 }
-from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-const firebaseConfig = {
-    apiKey: "AIzaSyD05LRLDK3x4EohzvGFNTCwP0eaF50HoaE",
-    authDomain: "exam-pilot-51fbe.firebaseapp.com",
-    projectId: "exam-pilot-51fbe",
-    storageBucket: "exam-pilot-51fbe.firebasestorage.app",
-    messagingSenderId: "861356898551",
-    appId: "1:861356898551:web:002760b4e0838fb39b7bf2"
+const firebaseConfig={
+apiKey:"AIzaSyD05LRLDK3x4EohzvGFNTwC0P0eaF50HoaE",
+authDomain:"exam-pilot-51fbe.firebaseapp.com",
+projectId:"exam-pilot-51fbe",
+storageBucket:"exam-pilot-51fbe.firebasestorage.app",
+messagingSenderId:"861356898551",
+appId:"1:861356898551:web:002760b4e0838fb39b7bf2"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
 
-const loading = document.getElementById("loading");
-const content = document.getElementById("profileContent");
+const $=id=>document.getElementById(id);
 
-onAuthStateChanged(auth, user => {
+async function start(){
 
-    if (!user) {
-        window.location.replace("auth.html");
-        return;
-    }
+try{
+await setPersistence(auth,browserLocalPersistence);
 
-    const name = user.displayName ||
-        user.email?.split("@")[0] ||
-        "Student";
+onAuthStateChanged(auth,user=>{
 
-    document.getElementById("studentName").textContent = name;
-    document.getElementById("fullName").textContent = name;
-    document.getElementById("studentEmail").textContent = user.email || "Not available";
-    document.getElementById("emailAddress").textContent = user.email || "Not available";
-    document.getElementById("avatar").textContent =
-        name.charAt(0).toUpperCase();
+if(!user){
+location.replace("auth.html");
+return;
+}
 
-    const provider = user.providerData
-        .map(item => item.providerId)
-        .join(", ");
+const name=user.displayName ||
+user.email?.split("@")[0] ||
+"Student";
 
-    document.getElementById("provider").textContent =
-        provider || "Email/Password";
+$("studentName").textContent=name;
+$("fullName").textContent=name;
+$("email").textContent=user.email || "Not available";
+$("avatar").textContent=name.charAt(0).toUpperCase();
 
-    document.getElementById("verification").textContent =
-        user.emailVerified ? "Verified" : "Not verified";
+const date=user.metadata.creationTime;
 
-    document.getElementById("createdAt").textContent =
-        user.metadata.creationTime
-            ? new Date(user.metadata.creationTime).toLocaleDateString()
-            : "Not available";
+$("created").textContent=date
+?new Date(date).toLocaleDateString()
+:"Not available";
 
-    loading.classList.add("hidden");
-    content.classList.remove("hidden");
+document.body.classList.remove("checking");
 
 });
 
-document.getElementById("logoutButton").addEventListener("click", async () => {
+}catch(error){
+console.error(error);
+location.replace("auth.html");
+}
 
-    const button = document.getElementById("logoutButton");
-    button.disabled = true;
-    button.textContent = "Signing out...";
+}
 
-    try {
-        await signOut(auth);
-        window.location.replace("auth.html");
-    } catch (error) {
-        alert("Unable to sign out: " + error.message);
-        button.disabled = false;
-        button.textContent = "Sign Out";
-    }
+$("logoutBtn").addEventListener("click",async()=>{
+
+$("logoutBtn").disabled=true;
+$("logoutBtn").textContent="Signing out...";
+
+try{
+await signOut(auth);
+location.replace("auth.html");
+}catch(error){
+alert("Unable to sign out. Please try again.");
+$("logoutBtn").disabled=false;
+$("logoutBtn").textContent="Sign Out";
+}
 
 });
+
+start();
 </script>
 
 </body>
