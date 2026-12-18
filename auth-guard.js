@@ -1,6 +1,4 @@
-
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-
 import {
   getAuth,
   onAuthStateChanged,
@@ -8,7 +6,7 @@ import {
   browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-const firebaseConfig = {
+export const firebaseConfig = {
   apiKey: "AIzaSyD05LRLDK3x4EohzvGFNTCwP0eaF50HoaE",
   authDomain: "exam-pilot-51fbe.firebaseapp.com",
   projectId: "exam-pilot-51fbe",
@@ -20,20 +18,25 @@ const firebaseConfig = {
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 
+let authInitialized = false;
+
 export function requireAuth(callback) {
+  if (authInitialized) return;
+  authInitialized = true;
+
   setPersistence(auth, browserLocalPersistence)
-    .then(() => {
+    .catch(error => {
+      console.warn("Persistence fallback:", error);
+    })
+    .finally(() => {
       onAuthStateChanged(auth, user => {
         if (!user) {
-          window.location.replace("auth.html");
+          if (!window.location.pathname.endsWith("/auth.html") && !window.location.pathname.endsWith("auth.html")) {
+            window.location.replace("auth.html");
+          }
           return;
         }
-
         if (callback) callback(user);
       });
-    })
-    .catch(error => {
-      console.error("Authentication error:", error);
-      window.location.replace("auth.html");
     });
 }
