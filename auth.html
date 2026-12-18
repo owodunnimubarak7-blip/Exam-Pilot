@@ -5,210 +5,70 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#06183c">
-<meta name="description" content="Sign in or create your Exam Pilot account.">
 <title>Login | Exam Pilot</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
 body{
-min-height:100vh;
-display:grid;
-place-items:center;
-padding:20px;
+min-height:100vh;display:grid;place-items:center;padding:20px;
 background:linear-gradient(135deg,#04132f,#09265b);
-font-family:Arial,sans-serif;
-color:#14213d
+font-family:Arial,sans-serif;color:#14213d
 }
-
 .container{
-width:100%;
-max-width:420px;
-background:white;
-border-radius:22px;
-padding:30px 24px;
-box-shadow:0 20px 60px #0005
+width:100%;max-width:420px;background:white;border-radius:22px;
+padding:30px 24px;box-shadow:0 20px 60px #0005
 }
-
 .brand{text-align:center;margin-bottom:25px}
 .brand h1{font-size:32px;color:#06183c;font-weight:900}
 .brand span{color:#08bd83}
-.brand p{
-font-size:11px;
-letter-spacing:2px;
-color:#60708d;
-margin-top:7px
-}
-
+.brand p{font-size:11px;letter-spacing:2px;color:#60708d;margin-top:7px}
 h2{text-align:center;margin-bottom:8px;font-size:25px}
-
-.subtitle{
-text-align:center;
-color:#718096;
-font-size:14px;
-margin-bottom:25px
-}
-
-.tabs{
-display:flex;
-background:#edf2f8;
-padding:5px;
-border-radius:12px;
-margin-bottom:22px
-}
-
+.subtitle{text-align:center;color:#718096;font-size:14px;margin-bottom:25px}
+.tabs{display:flex;background:#edf2f8;padding:5px;border-radius:12px;margin-bottom:22px}
 .tabs button{
-flex:1;
-padding:12px;
-border:0;
-border-radius:9px;
-font-weight:bold;
-background:transparent;
-color:#52617a;
-cursor:pointer
+flex:1;padding:12px;border:0;border-radius:9px;font-weight:bold;
+background:transparent;color:#52617a;cursor:pointer
 }
-
-.tabs button.active{
-background:#06183c;
-color:white
-}
-
-label{
-display:block;
-font-size:13px;
-font-weight:bold;
-margin:15px 0 7px
-}
-
+.tabs button.active{background:#06183c;color:white}
+label{display:block;font-size:13px;font-weight:bold;margin:15px 0 7px}
 input{
-width:100%;
-padding:14px;
-border:1px solid #d7dfeb;
-border-radius:10px;
-font-size:15px;
-outline:none
+width:100%;padding:14px;border:1px solid #d7dfeb;
+border-radius:10px;font-size:15px;outline:none
 }
-
-input:focus{
-border-color:#08bd83;
-box-shadow:0 0 0 3px #08bd8320
-}
-
-.password-wrapper{
-position:relative;
-width:100%
-}
-
+input:focus{border-color:#08bd83;box-shadow:0 0 0 3px #08bd8320}
+.password-wrapper{position:relative;width:100%}
 .password-wrapper input{padding-right:52px}
-
 .toggle-password{
-position:absolute;
-right:5px;
-top:50%;
-transform:translateY(-50%);
-width:42px;
-height:42px;
-border:0;
-background:transparent;
-color:#60708d;
-display:grid;
-place-items:center;
-cursor:pointer;
-border-radius:8px
+position:absolute;right:5px;top:50%;transform:translateY(-50%);
+width:42px;height:42px;border:0;background:transparent;
+color:#60708d;display:grid;place-items:center;cursor:pointer;border-radius:8px
 }
-
-.toggle-password:hover{
-background:#edf3f8;
-color:#087f5b
-}
-
-.toggle-password svg{
-width:22px;
-height:22px
-}
-
-.toggle-password:focus-visible{
-outline:2px solid #08bd83;
-outline-offset:2px
-}
-
+.toggle-password svg{width:22px;height:22px}
 .main-btn{
-width:100%;
-padding:15px;
-border:0;
-border-radius:10px;
-background:#08bd83;
-color:#042b2a;
-font-size:16px;
-font-weight:900;
-margin-top:22px;
-cursor:pointer
+width:100%;padding:15px;border:0;border-radius:10px;
+background:#08bd83;color:#042b2a;font-size:16px;font-weight:900;
+margin-top:22px;cursor:pointer
 }
-
-.main-btn:disabled{
-opacity:.6;
-cursor:not-allowed
-}
-
+.main-btn:disabled{opacity:.6;cursor:not-allowed}
 .forgot{text-align:right;margin-top:12px}
-
-.forgot button{
-border:0;
-background:none;
-color:#1559dc;
-font-size:13px;
-cursor:pointer
-}
-
-.message{
-margin-top:15px;
-padding:12px;
-border-radius:9px;
-font-size:13px;
-display:none;
-line-height:1.5
-}
-
-.message.error{
-display:block;
-background:#fff0f0;
-color:#b42318
-}
-
-.message.success{
-display:block;
-background:#e8fff4;
-color:#087f5b
-}
-
-.note{
-text-align:center;
-margin-top:23px;
-font-size:12px;
-color:#7b8798;
-line-height:1.6
-}
-
-@media(max-width:380px){
-.container{padding:25px 18px}
-}
+.forgot button{border:0;background:none;color:#1559dc;font-size:13px;cursor:pointer}
+.message{margin-top:15px;padding:12px;border-radius:9px;font-size:13px;display:none;line-height:1.5}
+.message.error{display:block;background:#fff0f0;color:#b42318}
+.message.success{display:block;background:#e8fff4;color:#087f5b}
+.note{text-align:center;margin-top:23px;font-size:12px;color:#7b8798;line-height:1.6}
+@media(max-width:380px){.container{padding:25px 18px}}
 </style>
 </head>
 
 <body>
-
 <div class="container">
-
 <div class="brand">
 <h1>Exam <span>Pilot</span></h1>
 <p>PRACTICE. LEARN. EXCEL.</p>
 </div>
 
 <h2 id="heading">Welcome Back!</h2>
-
-<p class="subtitle" id="subtitle">
-Sign in to continue your learning journey.
-</p>
+<p class="subtitle" id="subtitle">Sign in to continue your learning journey.</p>
 
 <div class="tabs">
 <button id="loginTab" class="active" type="button">Login</button>
@@ -216,112 +76,54 @@ Sign in to continue your learning journey.
 </div>
 
 <form id="authForm">
-
 <div id="nameGroup" style="display:none">
-
 <label for="fullName">Full Name</label>
-
-<input
-id="fullName"
-type="text"
-placeholder="Enter your full name"
-autocomplete="name"
->
-
+<input id="fullName" type="text" placeholder="Enter your full name" autocomplete="name">
 </div>
 
 <label for="email">Email Address</label>
-
-<input
-id="email"
-type="email"
-placeholder="Enter your email"
-required
-autocomplete="email"
->
+<input id="email" type="email" placeholder="Enter your email" required autocomplete="email">
 
 <label for="password">Password</label>
-
 <div class="password-wrapper">
-
-<input
-id="password"
-type="password"
-placeholder="Enter password"
-required
-minlength="6"
-autocomplete="current-password"
->
-
-<button
-type="button"
-class="toggle-password"
-id="togglePassword"
-aria-label="Show password"
-aria-pressed="false"
-title="Show password"
->
-
-<svg
-id="eyeIcon"
-viewBox="0 0 24 24"
-fill="none"
-stroke="currentColor"
-stroke-width="2"
-stroke-linecap="round"
-stroke-linejoin="round"
-aria-hidden="true">
-
+<input id="password" type="password" placeholder="Enter password" required minlength="6" autocomplete="current-password">
+<button type="button" class="toggle-password" id="togglePassword" aria-label="Show password">
+<svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
 <circle cx="12" cy="12" r="3"/>
-
 </svg>
-
 </button>
 </div>
 
 <div class="forgot" id="forgot">
-<button type="button" id="forgotBtn">
-Forgot password?
-</button>
+<button type="button" id="forgotBtn">Forgot password?</button>
 </div>
 
-<button class="main-btn" id="submitBtn" type="submit">
-Login to Exam Pilot
-</button>
-
+<button class="main-btn" id="submitBtn" type="submit">Login to Exam Pilot</button>
 </form>
 
-<div id="message" class="message"
-role="status" aria-live="polite"></div>
+<div id="message" class="message" role="status" aria-live="polite"></div>
 
 <p class="note">
 By continuing, you agree to use Exam Pilot responsibly.<br>
 Your learning journey, your success.
 </p>
-
 </div>
 
 <script type="module">
-
-import { initializeApp }
+import { initializeApp, getApps }
 from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
 import {
 getAuth,
+setPersistence,
+browserLocalPersistence,
 createUserWithEmailAndPassword,
 signInWithEmailAndPassword,
 sendPasswordResetEmail,
 updateProfile,
-onAuthStateChanged,
-setPersistence,
-browserLocalPersistence
+onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-
-
-/* =================================
-   FIREBASE CONFIGURATION
-================================= */
 
 const firebaseConfig = {
 apiKey: "AIzaSyD05LRLDK3x4EohzvGFNTwC0P0eaF50HoaE",
@@ -332,486 +134,171 @@ messagingSenderId: "861356898551",
 appId: "1:861356898551:web:002760b4e0838fb39b7bf2"
 };
 
-const app = initializeApp(firebaseConfig);
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
 const auth = getAuth(app);
-
-
-/* =================================
-   ELEMENTS AND VARIABLES
-================================= */
-
 const $ = id => document.getElementById(id);
 
 let mode = "login";
-let isSubmitting = false;
-let isRedirecting = false;
-let initialUser = null;
+let busy = false;
+let authReady = false;
 
-const form = $("authForm");
-const submitBtn = $("submitBtn");
-
-
-/* =================================
-   MESSAGE SYSTEM
-================================= */
-
-function showMessage(message,type){
-
+function showMessage(message,type) {
 $("message").textContent = message;
 $("message").className = "message " + type;
-
 }
 
-function clearMessage(){
-
-$("message").textContent = "";
+function clearMessage() {
 $("message").className = "message";
-
+$("message").textContent = "";
 }
 
+function setBusy(value) {
+busy = value;
+$("submitBtn").disabled = value;
+$("loginTab").disabled = value;
+$("signupTab").disabled = value;
 
-/* =================================
-   REDIRECT SYSTEM
-================================= */
-
-function redirectToHome(){
-
-if(isRedirecting) return;
-
-isRedirecting = true;
-
-window.location.replace("index.html");
-
+$("submitBtn").textContent = value
+? "Please wait..."
+: mode === "login" ? "Login to Exam Pilot" : "Create My Account";
 }
 
-
-/* =================================
-   PASSWORD VISIBILITY
-================================= */
-
-$("togglePassword").addEventListener("click",()=>{
-
-const password = $("password");
-const button = $("togglePassword");
-
-const isHidden = password.type === "password";
-
-password.type = isHidden ? "text" : "password";
-
-button.setAttribute(
-"aria-label",
-isHidden ? "Hide password" : "Show password"
-);
-
-button.setAttribute(
-"aria-pressed",
-String(isHidden)
-);
-
-button.title = isHidden ? "Hide password" : "Show password";
-
-$("eyeIcon").innerHTML = isHidden
-
-? `
-<path d="M3 3l18 18"/>
-<path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
-<path d="M9.9 5.2A10.5 10.5 0 0 1 12 5c6.4 0 10 7 10 7s-3.6 7-10 7c-1.1 0-2.1-.2-3-.5"/>
-<path d="M6.6 6.6C3.7 8.5 2 12 2 12s3.6 7 10 7"/>
-`
-
-: `
-<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
-<circle cx="12" cy="12" r="3"/>
-`;
-
-});
-
-
-/* =================================
-   RESET PASSWORD VISIBILITY
-================================= */
-
-function resetPasswordVisibility(){
-
-$("password").type = "password";
-
-$("togglePassword").setAttribute(
-"aria-label","Show password"
-);
-
-$("togglePassword").setAttribute(
-"aria-pressed","false"
-);
-
-$("togglePassword").title = "Show password";
-
-$("eyeIcon").innerHTML = `
-<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
-<circle cx="12" cy="12" r="3"/>
-`;
-
-}
-
-
-/* =================================
-   LOGIN / SIGNUP MODE
-================================= */
-
-function setMode(nextMode){
-
-if(isSubmitting || isRedirecting) return;
+function setMode(nextMode) {
+if (busy) return;
 
 mode = nextMode;
+$("loginTab").classList.toggle("active",mode === "login");
+$("signupTab").classList.toggle("active",mode === "signup");
+$("nameGroup").style.display = mode === "signup" ? "block" : "none";
+$("forgot").style.display = mode === "login" ? "block" : "none";
 
-$("loginTab").classList.toggle(
-"active",mode === "login"
-);
+$("heading").textContent = mode === "login"
+? "Welcome Back!" : "Create Your Account";
 
-$("signupTab").classList.toggle(
-"active",mode === "signup"
-);
-
-$("nameGroup").style.display =
-mode === "signup" ? "block" : "none";
-
-$("fullName").required = mode === "signup";
-
-$("forgot").style.display =
-mode === "login" ? "block" : "none";
-
-$("heading").textContent =
-mode === "login"
-? "Welcome Back!"
-: "Create Your Account";
-
-$("subtitle").textContent =
-mode === "login"
+$("subtitle").textContent = mode === "login"
 ? "Sign in to continue your learning journey."
 : "Join Exam Pilot and start preparing today.";
 
-submitBtn.textContent =
-mode === "login"
-? "Login to Exam Pilot"
-: "Create My Account";
-
-$("password").autocomplete =
-mode === "login"
-? "current-password"
-: "new-password";
+$("password").autocomplete = mode === "login"
+? "current-password" : "new-password";
 
 $("password").value = "";
-$("fullName").value = "";
+$("password").type = "password";
+$("togglePassword").setAttribute("aria-label","Show password");
+$("togglePassword").setAttribute("aria-pressed","false");
 
-resetPasswordVisibility();
+$("eyeIcon").innerHTML = `
+<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+<circle cx="12" cy="12" r="3"/>`;
+
 clearMessage();
-
+setBusy(false);
 }
 
-$("loginTab").addEventListener(
-"click",()=>setMode("login")
-);
+$("loginTab").addEventListener("click",()=>setMode("login"));
+$("signupTab").addEventListener("click",()=>setMode("signup"));
 
-$("signupTab").addEventListener(
-"click",()=>setMode("signup")
-);
+$("togglePassword").addEventListener("click",()=>{
+const input = $("password");
+const visible = input.type === "password";
+input.type = visible ? "text" : "password";
+$("togglePassword").setAttribute("aria-label",visible ? "Hide password" : "Show password");
+$("togglePassword").setAttribute("aria-pressed",String(visible));
 
-
-/* =================================
-   FIREBASE ERROR TRANSLATION
-================================= */
-
-function friendlyError(error){
-
-const errors = {
-
-"auth/email-already-in-use":
-"This email already has an account. Please log in.",
-
-"auth/invalid-email":
-"Please enter a valid email address.",
-
-"auth/weak-password":
-"Your password must contain at least 6 characters.",
-
-"auth/invalid-credential":
-"Incorrect email or password.",
-
-"auth/user-disabled":
-"This account has been disabled.",
-
-"auth/too-many-requests":
-"Too many attempts. Please try again later.",
-
-"auth/network-request-failed":
-"Network error. Check your internet connection.",
-
-"auth/operation-not-allowed":
-"Email/Password sign-in is not enabled in Firebase.",
-
-"auth/unauthorized-domain":
-"This website domain is not authorized in Firebase.",
-
-"auth/invalid-api-key":
-"Firebase configuration is incorrect.",
-
-"auth/internal-error":
-"An internal authentication error occurred. Please try again."
-
-};
-
-return errors[error.code] ||
-"Something went wrong. Please try again.";
-
-}
-
-
-/* =================================
-   BUTTON LOADING STATE
-================================= */
-
-function setLoading(loading){
-
-submitBtn.disabled = loading;
-
-if(loading){
-
-submitBtn.textContent = "Please wait...";
-
-}else{
-
-submitBtn.textContent =
-mode === "login"
-? "Login to Exam Pilot"
-: "Create My Account";
-
-}
-
-}
-
-
-/* =================================
-   AUTHENTICATION INITIALIZATION
-================================= */
-
-let authReadyResolve;
-
-const authReady = new Promise(resolve=>{
-authReadyResolve = resolve;
+$("eyeIcon").innerHTML = visible ? `
+<path d="M3 3l18 18"/>
+<path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+<path d="M9.9 5.2A10.5 10.5 0 0 1 12 5c6.4 0 10 7 10 7s-3.6 7-10 7c-1.1 0-2.1-.2-3-.5"/>`
+: `
+<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+<circle cx="12" cy="12" r="3"/>`;
 });
 
-async function initializeAuthentication(){
+function friendlyError(error) {
+const errors = {
+"auth/email-already-in-use":"This email already has an account. Please log in.",
+"auth/invalid-email":"Please enter a valid email address.",
+"auth/weak-password":"Your password must contain at least 6 characters.",
+"auth/invalid-credential":"Incorrect email or password.",
+"auth/user-disabled":"This account has been disabled.",
+"auth/too-many-requests":"Too many attempts. Please try again later.",
+"auth/network-request-failed":"Network error. Check your internet connection.",
+"auth/operation-not-allowed":"Email/Password sign-in is not enabled in Firebase.",
+"auth/unauthorized-domain":"This website domain is not authorized in Firebase."
+};
+return errors[error.code] || "Something went wrong. Please try again.";
+}
 
-try{
-
-await setPersistence(
-auth,
-browserLocalPersistence
-);
-
-let firstStateReceived = false;
+/* Wait for Firebase session restoration before allowing redirects. */
+async function initializeAuthentication() {
+try {
+await setPersistence(auth,browserLocalPersistence);
 
 onAuthStateChanged(auth,user=>{
-
-initialUser = user;
-
-if(!firstStateReceived){
-
-firstStateReceived = true;
-authReadyResolve(user);
-
+authReady = true;
+if (user) {
+window.location.replace("index.html");
 }
-
-/*
-Do not redirect while the user
-is actively submitting the form.
-*/
-
-if(user && !isSubmitting){
-
-redirectToHome();
-
-}
-
 });
-
-}catch(error){
-
-console.error("Authentication initialization error:",error);
-
-authReadyResolve(null);
-
-showMessage(
-"Unable to initialize authentication. Check your connection and try again.",
-"error"
-);
-
+} catch(error) {
+console.error("Authentication initialization failed:",error);
+showMessage("We couldn't verify your saved session. Check your internet connection and reload this page.","error");
+}
 }
 
-}
-
-initializeAuthentication();
-
-
-/* =================================
-   LOGIN AND ACCOUNT CREATION
-================================= */
-
-form.addEventListener("submit",async event=>{
-
+$("authForm").addEventListener("submit",async event=>{
 event.preventDefault();
-
-if(isSubmitting || isRedirecting) return;
+if (busy || !authReady) return;
 
 const email = $("email").value.trim();
 const password = $("password").value;
 const name = $("fullName").value.trim();
 
-if(mode === "signup" && !name){
-
-showMessage(
-"Please enter your full name.",
-"error"
-);
-
+if (mode === "signup" && !name) {
+showMessage("Please enter your full name.","error");
 return;
-
 }
 
-if(password.length < 6){
-
-showMessage(
-"Your password must contain at least 6 characters.",
-"error"
-);
-
-return;
-
-}
-
-isSubmitting = true;
-setLoading(true);
+setBusy(true);
 clearMessage();
 
-try{
-
-/* Wait for Firebase's initial session check */
-
-const existingUser = await authReady;
-
-if(existingUser){
-
-redirectToHome();
-return;
-
+try {
+if (mode === "signup") {
+const credential = await createUserWithEmailAndPassword(auth,email,password);
+await updateProfile(credential.user,{displayName:name});
+showMessage("Account created successfully! Opening Exam Pilot...","success");
+} else {
+await signInWithEmailAndPassword(auth,email,password);
+showMessage("Login successful! Opening Exam Pilot...","success");
 }
 
-/* CREATE ACCOUNT */
+window.location.replace("index.html");
 
-if(mode === "signup"){
-
-const credential =
-await createUserWithEmailAndPassword(
-auth,
-email,
-password
-);
-
-await updateProfile(credential.user,{
-displayName:name
+} catch(error) {
+console.error(error);
+showMessage(friendlyError(error),"error");
+setBusy(false);
+}
 });
-
-showMessage(
-"Account created successfully! Redirecting...",
-"success"
-);
-
-/* LOGIN */
-
-}else{
-
-await signInWithEmailAndPassword(
-auth,
-email,
-password
-);
-
-showMessage(
-"Login successful! Redirecting...",
-"success"
-);
-
-}
-
-/*
-The authentication observer is prevented
-from issuing another redirect while this
-submission is in progress.
-*/
-
-redirectToHome();
-
-}catch(error){
-
-console.error("Authentication error:",error);
-
-showMessage(
-friendlyError(error),
-"error"
-);
-
-isSubmitting = false;
-setLoading(false);
-
-}
-
-});
-
-
-/* =================================
-   FORGOT PASSWORD
-================================= */
 
 $("forgotBtn").addEventListener("click",async()=>{
-
-if(isSubmitting || isRedirecting) return;
+if (busy) return;
 
 const email = $("email").value.trim();
-
-if(!email){
-
-showMessage(
-"Enter your email address first.",
-"error"
-);
-
-$("email").focus();
+if (!email) {
+showMessage("Enter your email address first.","error");
 return;
-
 }
 
-try{
-
+try {
 await sendPasswordResetEmail(auth,email);
-
-showMessage(
-"Password reset link sent. Check your email inbox.",
-"success"
-);
-
-}catch(error){
-
-console.error("Password reset error:",error);
-
-showMessage(
-friendlyError(error),
-"error"
-);
-
+showMessage("Password reset link sent. Check your email.","success");
+} catch(error) {
+showMessage(friendlyError(error),"error");
 }
-
 });
 
+initializeAuthentication();
 </script>
-
 </body>
 </html>
