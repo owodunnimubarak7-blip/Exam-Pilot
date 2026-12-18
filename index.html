@@ -801,13 +801,13 @@ font-weight:800
 
 <div class="header-right">
 
-<button class="notification" aria-label="Notifications" onclick="go('notifications')">
+<button type="button" class="notification" aria-label="Notifications" onclick="go('notifications')">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>
 </svg>
 </button>
 
-<button class="profile" id="profileButton" onclick="handleProfileClick()">
+<button type="button" class="profile" id="profileButton" aria-label="Open student profile">
 
 <span class="profile-icon">
 <svg viewBox="0 0 24 24" fill="currentColor">
@@ -838,7 +838,7 @@ font-weight:800
 
 <p>Practice past questions, build confidence and ace your JAMB, WAEC or NECO exam.</p>
 
-<button class="primary-btn" onclick="go('practice')">
+<button type="button" class="primary-btn" onclick="go('practice')">
 <svg viewBox="0 0 24 24">
 <path d="M8 5v14l11-7z"/>
 </svg>
@@ -884,7 +884,7 @@ Start Practice
 
 <div class="exam-grid">
 
-<button class="exam-card jamb" onclick="chooseExam('JAMB')" aria-label="Choose JAMB UTME">
+<button type="button" class="exam-card jamb" onclick="chooseExam('JAMB')" aria-label="Choose JAMB UTME">
 
 <div class="exam-logo">
 <img
@@ -902,7 +902,7 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='grid';
 
 </button>
 
-<button class="exam-card waec" onclick="chooseExam('WAEC')" aria-label="Choose WAEC">
+<button type="button" class="exam-card waec" onclick="chooseExam('WAEC')" aria-label="Choose WAEC">
 
 <div class="exam-logo">
 <img
@@ -919,7 +919,7 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='grid';
 
 </button>
 
-<button class="exam-card neco" onclick="chooseExam('NECO')" aria-label="Choose NECO">
+<button type="button" class="exam-card neco" onclick="chooseExam('NECO')" aria-label="Choose NECO">
 
 <div class="exam-logo">
 <img
@@ -952,7 +952,7 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='grid';
 Quick Access
 </h3>
 
-<button class="section-link" onclick="go('more')">
+<button type="button" class="section-link" onclick="go('more')">
 More <span aria-hidden="true">›</span>
 </button>
 
@@ -960,7 +960,7 @@ More <span aria-hidden="true">›</span>
 
 <div class="quick-grid">
 
-<button class="quick-card" onclick="go('notes')">
+<button type="button" class="quick-card" onclick="go('notes')">
 <svg class="quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/>
 <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h8"/>
@@ -968,7 +968,7 @@ More <span aria-hidden="true">›</span>
 <strong>Study Library</strong>
 </button>
 
-<button class="quick-card" onclick="go('analytics')">
+<button type="button" class="quick-card" onclick="go('analytics')">
 <svg class="quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 <path d="M3 3v18h18"/>
 <path d="m7 14 4-4 3 2 6-7"/>
@@ -977,7 +977,7 @@ More <span aria-hidden="true">›</span>
 <strong>Track Progress</strong>
 </button>
 
-<button class="quick-card" onclick="go('settings')">
+<button type="button" class="quick-card" onclick="go('settings')">
 <svg class="quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 <circle cx="12" cy="12" r="3"/>
 <path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z" transform="translate(-1 -1)"/>
@@ -985,7 +985,7 @@ More <span aria-hidden="true">›</span>
 <strong>Settings</strong>
 </button>
 
-<button class="quick-card" onclick="go('help')">
+<button type="button" class="quick-card" onclick="go('help')">
 <svg class="quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 <circle cx="12" cy="12" r="9"/>
 <path d="M9.6 9a2.5 2.5 0 1 1 4.4 1.6c-1.2 1.2-2 1.4-2 3M12 17h.01"/>
@@ -1014,7 +1014,7 @@ More <span aria-hidden="true">›</span>
 <p>You're closer to your dream than you think.</p>
 </div>
 
-<button class="motivation-btn" onclick="go('practice')">
+<button type="button" class="motivation-btn" onclick="go('practice')">
 Go for it <span aria-hidden="true">›</span>
 </button>
 
@@ -1034,21 +1034,21 @@ Exam Pilot <span>•</span> Free Practice for JAMB, WAEC &amp; NECO
 
 <nav class="bottom-nav" aria-label="Main navigation">
 
-<button class="nav-item active" onclick="go('home')">
+<button type="button" class="nav-item active" onclick="go('home')">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/>
 </svg>
 Home
 </button>
 
-<button class="nav-item" onclick="go('practice')">
+<button type="button" class="nav-item" onclick="go('practice')">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 <path d="M4 5h16v14H4zM8 9h8M8 13h5"/>
 </svg>
 Practice
 </button>
 
-<button class="nav-item" onclick="go('learn')">
+<button type="button" class="nav-item" onclick="go('learn')">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/>
 <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/>
@@ -1056,21 +1056,21 @@ Practice
 Learn
 </button>
 
-<button class="nav-item" onclick="go('studyNotes')">
+<button type="button" class="nav-item" onclick="go('studyNotes')">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 <path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>
 </svg>
 Study Notes
 </button>
 
-<button class="nav-item" onclick="go('tutor')">
+<button type="button" class="nav-item" onclick="go('tutor')">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 <path d="M5 5h14v11H9l-4 4zM9 9h6M9 12h4"/>
 </svg>
 Pilot AI
 </button>
 
-<button class="nav-item" onclick="go('more')">
+<button type="button" class="nav-item" onclick="go('more')">
 <svg viewBox="0 0 24 24" fill="currentColor">
 <circle cx="5" cy="12" r="1.8"/>
 <circle cx="12" cy="12" r="1.8"/>
@@ -1091,7 +1091,7 @@ More
 <p id="authErrorMessage">
 Exam Pilot couldn't verify your account. Please check your internet connection and try again.
 </p>
-<button onclick="window.location.reload()">Try Again</button>
+<button type="button" onclick="window.location.reload()">Try Again</button>
 </div>
 </div>
 
@@ -1153,13 +1153,12 @@ function updatePerformance(data){
 return data;
 }
 
-window.handleProfileClick=function(){
-if(window.getExamPilotUser && window.getExamPilotUser()){
+function handleProfileClick(){
+try{sessionStorage.removeItem("exam_pilot_auth_redirects");}catch{}
 window.location.href="profile.html";
-}else{
-window.location.replace("auth.html");
 }
-};
+
+document.getElementById("profileButton").addEventListener("click",handleProfileClick);
 
 </script>
 
@@ -1193,6 +1192,7 @@ let currentUser=null;
 let redirectingToAuth=false;
 
 const LOOP_KEY="exam_pilot_auth_redirects";
+const ENTRY_KEY="ep_entry_seen";
 const profileName=document.getElementById("profileName");
 const profileGreeting=document.getElementById("profileGreeting");
 const authError=document.getElementById("authError");
@@ -1221,6 +1221,14 @@ sessionStorage.setItem(LOOP_KEY,JSON.stringify(recent));
 }
 }
 
+function hasSeenEntryAuth(){
+try{
+return sessionStorage.getItem(ENTRY_KEY)==="1";
+}catch{
+return false;
+}
+}
+
 function showError(error){
 console.error("Exam Pilot authentication error:",error);
 authErrorMessage.textContent=
@@ -1229,9 +1237,7 @@ authError.classList.add("show");
 document.body.classList.add("auth-ready");
 }
 
-function showAuthenticatedHomepage(user){
-if(!user){
-currentUser=null;
+function redirectToAuth(){
 if(redirectingToAuth)return;
 
 if(isRedirectLooping()){
@@ -1245,6 +1251,18 @@ return;
 redirectingToAuth=true;
 recordRedirectAttempt();
 window.location.replace("auth.html");
+}
+
+function showAuthenticatedHomepage(user){
+if(!user){
+currentUser=null;
+redirectToAuth();
+return;
+}
+
+if(!hasSeenEntryAuth()){
+currentUser=user;
+redirectToAuth();
 return;
 }
 
