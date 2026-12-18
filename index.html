@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1288,10 +1287,9 @@ if (redirectingToLogin) return;
 
 redirectingToLogin = true;
 
-/*
-Avoid redirecting repeatedly if the login page
-is already the current page.
-*/
+try {
+sessionStorage.removeItem("ep_verified_uid");
+} catch {}
 
 const currentFile =
 window.location.pathname.split("/").pop() || "index.html";
@@ -1313,6 +1311,10 @@ function displayUser(user) {
 if (!user) return;
 
 currentUser = user;
+
+try {
+sessionStorage.setItem("ep_verified_uid", user.uid);
+} catch {}
 
 const name =
 user.displayName ||
@@ -1359,24 +1361,21 @@ async function initializeAuthentication() {
 
 try {
 
-/* Reuse an existing Firebase app if available */
-
 const app = getApps().length > 0
 ? getApps()[0]
 : initializeApp(firebaseConfig);
 
-/* Initialize Firebase Authentication */
-
 auth = getAuth(app);
-
-/* Keep students signed in between visits */
 
 await setPersistence(
 auth,
 browserLocalPersistence
 );
 
-/* Listen for authentication state */
+/* Wait for IndexedDB session restoration before evaluating auth state */
+if (typeof auth.authStateReady === "function") {
+await auth.authStateReady();
+}
 
 onAuthStateChanged(
 auth,
