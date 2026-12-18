@@ -602,13 +602,39 @@ googleProvider.setCustomParameters({
 const $ = id => document.getElementById(id);
 
 /* =========================================
-   4. APPLICATION STATE
+   4. APPLICATION STATE & LOOP GUARD
 ========================================= */
 
 let mode = "login";
 let busy = false;
 let authReady = false;
 let navigatingToApp = false;
+let authListenerStarted = false;
+
+const LOOP_KEY = "exam_pilot_auth_redirects";
+
+function isRedirectLooping() {
+  try {
+    const now = Date.now();
+    const raw = JSON.parse(sessionStorage.getItem(LOOP_KEY) || "[]");
+    const recent = Array.isArray(raw) ? raw.filter(t => now - t < 6000) : [];
+    return recent.length >= 2;
+  } catch {
+    return false;
+  }
+}
+
+function recordRedirectAttempt() {
+  try {
+    const now = Date.now();
+    const raw = JSON.parse(sessionStorage.getItem(LOOP_KEY) || "[]");
+    const recent = Array.isArray(raw) ? raw.filter(t => now - t < 6000) : [];
+    recent.push(now);
+    sessionStorage.setItem(LOOP_KEY, JSON.stringify(recent));
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 /* =========================================
    5. MESSAGE HANDLING
@@ -624,9 +650,19 @@ function clearMessage() {
   $("message").className = "message";
 }
 
-function redirectToApp() {
+function redirectToApp(force = false) {
   if (navigatingToApp) return;
+
+  if (!force && isRedirectLooping()) {
+    showMessage(
+      "Stopped a redirect loop between auth.html and index.html. Check that auth.guard.js uses the same Firebase project and config.",
+      "error"
+    );
+    return;
+  }
+
   navigatingToApp = true;
+  recordRedirectAttempt();
   window.location.replace("index.html");
 }
 
@@ -797,6 +833,9 @@ $("togglePassword").addEventListener("click", () => {
 ========================================= */
 
 async function initializeAuthentication() {
+  if (authListenerStarted) return;
+  authListenerStarted = true;
+
   try {
     await setPersistence(auth, browserLocalPersistence);
 
@@ -815,7 +854,7 @@ async function initializeAuthentication() {
       user => {
         authReady = true;
         if (user) {
-          redirectToApp();
+          redirectToApp(false);
         }
       },
       error => {
@@ -884,7 +923,7 @@ $("authForm").addEventListener("submit", async event => {
       showMessage("Login successful! Welcome back.", "success");
     }
 
-    redirectToApp();
+    redirectToApp(true);
   } catch (error) {
     showMessage(friendlyError(error), "error");
     setBusy(false);
