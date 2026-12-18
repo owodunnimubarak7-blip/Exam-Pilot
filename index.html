@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -32,10 +31,7 @@ background:var(--page);
 color:var(--ink);
 font-family:Inter,"Segoe UI",Arial,sans-serif;
 padding-bottom:84px;
-visibility:hidden
 }
-
-body.auth-ready{visibility:visible}
 
 button{font:inherit;border:0;cursor:pointer}
 button:focus-visible{
@@ -819,7 +815,7 @@ font-weight:800
 
 <span>
 <small id="profileGreeting">Welcome to Exam Pilot</small>
-<strong id="profileName">Checking account...</strong>
+<strong id="profileName">Guest</strong>
 </span>
 
 <span class="chevron">⌄</span>
@@ -1090,7 +1086,7 @@ More
 <div class="auth-error-card">
 <h2>Connection Problem</h2>
 <p id="authErrorMessage">
-Exam Pilot couldn't verify your account. Please check your internet connection and try again.
+Exam Pilot couldn't verify your account. Some account features may be temporarily unavailable.
 </p>
 <button type="button" onclick="window.location.reload()">Try Again</button>
 </div>
@@ -1099,7 +1095,6 @@ Exam Pilot couldn't verify your account. Please check your internet connection a
 <!-- WEBSITE NAVIGATION -->
 
 <script>
-
 "use strict";
 
 const PAGE_ROUTES = {
@@ -1119,8 +1114,9 @@ settings: "settings.html",
 help: "help.html"
 };
 
-function go(page) {
+/* NAVIGATION */
 
+function go(page) {
 const destination = PAGE_ROUTES[page];
 
 if (!destination) {
@@ -1129,39 +1125,34 @@ return;
 }
 
 window.location.href = destination;
-
 }
+
+/* EXAM SELECTION */
 
 function chooseExam(exam) {
-
 const url = new URL("practice.html", window.location.href);
-
 url.searchParams.set("exam", exam);
-
 window.location.href = url.href;
-
 }
+
+/* SUBJECT SELECTION */
 
 function subject(name) {
-
 const url = new URL("practice.html", window.location.href);
-
 url.searchParams.set("subject", name);
-
 window.location.href = url.href;
-
 }
+
+/* TOAST NOTIFICATION */
 
 let toastTimer = null;
 
 function notify(message) {
-
 const toast = document.getElementById("toast");
 
 if (!toast) return;
 
 toast.textContent = message;
-
 toast.classList.add("show");
 
 clearTimeout(toastTimer);
@@ -1169,7 +1160,6 @@ clearTimeout(toastTimer);
 toastTimer = setTimeout(() => {
 toast.classList.remove("show");
 }, 2500);
-
 }
 
 /* PROFILE NAVIGATION */
@@ -1185,12 +1175,10 @@ document.getElementById("profileButton")
 
 document.querySelector(".brand")
 .addEventListener("keydown", function(event) {
-
 if (event.key === "Enter" || event.key === " ") {
 event.preventDefault();
 go("home");
 }
-
 });
 
 /* OPTIONAL PERFORMANCE HELPER */
@@ -1201,6 +1189,12 @@ return data;
 
 window.updatePerformance = updatePerformance;
 
+/* MAKE NAVIGATION FUNCTIONS AVAILABLE */
+
+window.go = go;
+window.chooseExam = chooseExam;
+window.subject = subject;
+window.notify = notify;
 </script>
 
 <!-- FIREBASE AUTHENTICATION -->
@@ -1214,103 +1208,54 @@ getApps
 
 import {
 getAuth,
-onAuthStateChanged,
-setPersistence,
-browserLocalPersistence
+onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 /* FIREBASE CONFIGURATION */
 
 const firebaseConfig = {
-
 apiKey: "AIzaSyD05LRLDK3x4EohzvGFNTCwP0eaF50HoaE",
-
 authDomain: "exam-pilot-51fbe.firebaseapp.com",
-
 projectId: "exam-pilot-51fbe",
-
 storageBucket: "exam-pilot-51fbe.firebasestorage.app",
-
 messagingSenderId: "861356898551",
-
 appId: "1:861356898551:web:002760b4e0838fb39b7bf2"
-
 };
 
-/* ELEMENTS */
+/* PAGE ELEMENTS */
 
 const profileName = document.getElementById("profileName");
-
 const profileGreeting = document.getElementById("profileGreeting");
-
 const profileButton = document.getElementById("profileButton");
-
 const authError = document.getElementById("authError");
-
 const authErrorMessage = document.getElementById("authErrorMessage");
 
 /* AUTHENTICATION VARIABLES */
 
 let auth = null;
-
 let currentUser = null;
 
-let redirectingToLogin = false;
+/* DISPLAY GUEST ACCOUNT */
 
-/* SHOW PAGE */
-
-function revealPage() {
-document.body.classList.add("auth-ready");
-}
-
-/* SHOW AUTHENTICATION ERROR */
-
-function showError(error) {
-
-console.error("Exam Pilot authentication error:", error);
-
+function displayGuest() {
 currentUser = null;
 
-authErrorMessage.textContent =
-"Exam Pilot couldn't connect to Firebase Authentication. Check your internet connection and Firebase configuration, then try again.";
+profileName.textContent = "Guest";
+profileGreeting.textContent = "Welcome to Exam Pilot";
 
-authError.classList.add("show");
-
-revealPage();
-
+profileButton.setAttribute(
+"aria-label",
+"Open student profile"
+);
 }
 
-/* REDIRECT TO LOGIN */
-
-function redirectToLogin() {
-
-if (redirectingToLogin) return;
-
-redirectingToLogin = true;
-
-/*
-Avoid redirecting repeatedly if the login page
-is already the current page.
-*/
-
-const currentFile =
-window.location.pathname.split("/").pop() || "index.html";
-
-if (currentFile === "auth.html") {
-redirectingToLogin = false;
-revealPage();
-return;
-}
-
-window.location.replace("auth.html");
-
-}
-
-/* DISPLAY STUDENT */
+/* DISPLAY SIGNED-IN STUDENT */
 
 function displayUser(user) {
-
-if (!user) return;
+if (!user) {
+displayGuest();
+return;
+}
 
 currentUser = user;
 
@@ -1319,47 +1264,59 @@ user.displayName ||
 (user.email ? user.email.split("@")[0] : "Student");
 
 profileName.textContent = name;
-
 profileGreeting.textContent = "Welcome back";
 
 profileButton.setAttribute(
 "aria-label",
 "Open profile for " + name
 );
-
-revealPage();
-
 }
 
-/* HANDLE FIREBASE AUTHENTICATION CHANGES */
+/* HANDLE AUTHENTICATION STATE */
 
 function handleAuthState(user) {
-
 if (user) {
-
-console.log("Exam Pilot: Student successfully authenticated.");
-
+console.log("Exam Pilot: Student authenticated.");
 displayUser(user);
-
 } else {
-
-console.log("Exam Pilot: No authenticated student.");
-
-currentUser = null;
-
-redirectToLogin();
-
+console.log("Exam Pilot: Visitor is not signed in.");
+displayGuest();
 }
 
+/*
+IMPORTANT:
+Do not redirect visitors to auth.html here.
+
+The homepage is public.
+Authentication can be required by individual protected
+pages, such as practice.html, profile.html or analytics.html.
+*/
+}
+
+/* HANDLE FIREBASE ERRORS */
+
+function handleAuthError(error) {
+console.error("Exam Pilot Firebase error:", error);
+
+displayGuest();
+
+/*
+Do not block the homepage because Firebase is temporarily
+unavailable. The visitor can still use public sections.
+*/
+
+authErrorMessage.textContent =
+"Your homepage is available, but Exam Pilot couldn't connect to Firebase Authentication. Check your internet connection and reload if account information does not appear.";
+
+authError.classList.add("show");
 }
 
 /* INITIALIZE FIREBASE */
 
 async function initializeAuthentication() {
-
 try {
 
-/* Reuse an existing Firebase app if available */
+/* Reuse the Firebase app if it has already been initialized */
 
 const app = getApps().length > 0
 ? getApps()[0]
@@ -1369,27 +1326,17 @@ const app = getApps().length > 0
 
 auth = getAuth(app);
 
-/* Keep students signed in between visits */
-
-await setPersistence(
-auth,
-browserLocalPersistence
-);
-
-/* Listen for authentication state */
+/* Listen for authentication changes */
 
 onAuthStateChanged(
 auth,
 handleAuthState,
-showError
+handleAuthError
 );
 
 } catch (error) {
-
-showError(error);
-
+handleAuthError(error);
 }
-
 }
 
 /* GLOBAL FUNCTIONS FOR OTHER EXAM PILOT PAGES */
