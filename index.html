@@ -439,6 +439,16 @@ font-size:23px;
 font-weight:900
 }
 
+.exam-card.waec .exam-logo-fallback{
+border-color:#1559dc;
+color:#1559dc
+}
+
+.exam-card.neco .exam-logo-fallback{
+border-color:#7548dc;
+color:#7548dc
+}
+
 .exam-card strong{font-size:25px;font-weight:900}
 .exam-card small{font-size:15px;color:#34435e;font-weight:700;margin-top:-8px}
 
@@ -617,6 +627,52 @@ max-width:90%
 }
 
 .toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* AUTHENTICATION ERROR */
+
+.auth-error{
+display:none;
+position:fixed;
+inset:0;
+z-index:100;
+background:#06183c;
+color:#fff;
+align-items:center;
+justify-content:center;
+padding:25px
+}
+
+.auth-error.show{display:flex}
+
+.auth-error-card{
+width:100%;
+max-width:420px;
+background:#0b214b;
+border:1px solid #284775;
+border-radius:20px;
+padding:30px 23px;
+text-align:center
+}
+
+.auth-error-card h2{
+font-size:23px;
+margin-bottom:12px
+}
+
+.auth-error-card p{
+color:#c6d4ed;
+font-size:14px;
+line-height:1.6;
+margin-bottom:20px
+}
+
+.auth-error-card button{
+background:#08bd83;
+color:#062c29;
+padding:13px 24px;
+border-radius:30px;
+font-weight:800
+}
 
 /* TABLET AND DESKTOP */
 
@@ -809,8 +865,6 @@ Start Practice
 
 <main class="content">
 
-<!-- EXAM SELECTION -->
-
 <section class="exam-panel" aria-labelledby="examTitle">
 
 <div class="panel-heading">
@@ -834,17 +888,14 @@ Start Practice
 <button class="exam-card jamb" onclick="chooseExam('JAMB')" aria-label="Choose JAMB UTME">
 
 <div class="exam-logo">
-
 <img
 src="https://support.jamb.gov.ng/logo.png"
-alt="Joint Admissions and Matriculation Board emblem"
+alt="JAMB emblem"
 loading="eager"
 referrerpolicy="no-referrer"
 onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"
 >
-
 <span class="exam-logo-fallback">JAMB</span>
-
 </div>
 
 <strong>JAMB</strong>
@@ -855,17 +906,14 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='grid';
 <button class="exam-card waec" onclick="chooseExam('WAEC')" aria-label="Choose WAEC">
 
 <div class="exam-logo">
-
 <img
 src="https://waecinternational.org/timetable/images/logo.png"
-alt="West African Examinations Council emblem"
+alt="WAEC emblem"
 loading="eager"
 referrerpolicy="no-referrer"
 onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"
 >
-
 <span class="exam-logo-fallback">WAEC</span>
-
 </div>
 
 <strong>WAEC</strong>
@@ -875,17 +923,14 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='grid';
 <button class="exam-card neco" onclick="chooseExam('NECO')" aria-label="Choose NECO">
 
 <div class="exam-logo">
-
 <img
 src="https://d1jcea4y7xhp7l.cloudfront.net/2021/01/neco-timetable-novdec-e1457601333710.jpg"
-alt="National Examinations Council emblem"
+alt="NECO emblem"
 loading="eager"
 referrerpolicy="no-referrer"
 onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"
 >
-
 <span class="exam-logo-fallback">NECO</span>
-
 </div>
 
 <strong>NECO</strong>
@@ -917,43 +962,35 @@ More <span aria-hidden="true">›</span>
 <div class="quick-grid">
 
 <button class="quick-card" onclick="go('notes')">
-
 <svg class="quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/>
 <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h8"/>
 </svg>
-
 <strong>Study Library</strong>
 </button>
 
 <button class="quick-card" onclick="go('analytics')">
-
 <svg class="quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 <path d="M3 3v18h18"/>
 <path d="m7 14 4-4 3 2 6-7"/>
 <path d="M16 5h4v4"/>
 </svg>
-
 <strong>Track Progress</strong>
 </button>
 
 <button class="quick-card" onclick="go('settings')">
-
 <svg class="quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 <circle cx="12" cy="12" r="3"/>
 <path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z" transform="translate(-1 -1)"/>
 </svg>
-
 <strong>Settings</strong>
 </button>
 
 <button class="quick-card" onclick="go('help')">
-
 <svg class="quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 <circle cx="12" cy="12" r="9"/>
 <path d="M9.6 9a2.5 2.5 0 1 1 4.4 1.6c-1.2 1.2-2 1.4-2 3M12 17h.01"/>
 </svg>
-
 <strong>Help &amp; FAQ</strong>
 </button>
 
@@ -965,15 +1002,12 @@ More <span aria-hidden="true">›</span>
 <section class="motivation">
 
 <div class="trophy-art" aria-hidden="true">
-
 <svg viewBox="0 0 120 100" fill="none">
 <path d="M34 17h52v20c0 21-10 34-26 34S34 58 34 37V17Z" fill="#f4b51b" stroke="#d99500" stroke-width="3"/>
 <path d="M34 25H17v8c0 17 10 25 23 25m46-33h17v8c0 17-10 25-23 25" stroke="#e4a000" stroke-width="8" stroke-linecap="round"/>
 <path d="m60 27 5 10 11 1-8 7 2 11-10-5-10 5 2-11-8-7 11-1 5-10Z" fill="#fff4c4"/>
 <path d="M51 70h18v12H51zM42 83h36v8H42z" fill="#243955"/>
-<path d="M25 12 28 5m67 7 4-7" stroke="#e8b21a" stroke-width="4" stroke-linecap="round"/>
 </svg>
-
 </div>
 
 <div class="motivation-copy">
@@ -988,8 +1022,6 @@ Go for it <span aria-hidden="true">›</span>
 </section>
 
 </main>
-
-<!-- FOOTER -->
 
 <footer class="footer">
 <div class="footer-line">
@@ -1051,6 +1083,18 @@ More
 </nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- AUTHENTICATION ERROR SCREEN -->
+
+<div class="auth-error" id="authError">
+<div class="auth-error-card">
+<h2>Connection Problem</h2>
+<p id="authErrorMessage">
+Exam Pilot couldn't verify your account. Please check your internet connection and try again.
+</p>
+<button onclick="window.location.reload()">Try Again</button>
+</div>
+</div>
 
 <!-- WEBSITE NAVIGATION -->
 
@@ -1133,18 +1177,19 @@ return data;
 
 <script type="module">
 
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {
+initializeApp,
+getApps
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
 import {
 getAuth,
 onAuthStateChanged,
 setPersistence,
 browserLocalPersistence
-}
-from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-/* YOUR EXISTING FIREBASE CONFIGURATION */
+/* FIREBASE CONFIGURATION */
 
 const firebaseConfig={
 
@@ -1164,26 +1209,35 @@ appId:"1:861356898551:web:002760b4e0838fb39b7bf2"
 
 /* INITIALIZE FIREBASE */
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-
-/* USER INFORMATION */
-
+let auth;
 let currentUser=null;
 
 const profileName=document.getElementById("profileName");
 const profileGreeting=document.getElementById("profileGreeting");
-const profileButton=document.getElementById("profileButton");
+const authError=document.getElementById("authError");
+const authErrorMessage=document.getElementById("authErrorMessage");
 
-/* AUTHENTICATION STATE */
+function showError(error){
 
-let authInitialized=false;
+console.error("Exam Pilot authentication error:",error);
+
+authErrorMessage.textContent=
+"Unable to verify your account. Please check your internet connection and Firebase configuration, then try again.";
+
+authError.classList.add("show");
+
+}
+
+/* AUTHENTICATED HOMEPAGE */
 
 function showAuthenticatedHomepage(user){
 
 if(!user){
 
+currentUser=null;
+
 window.location.replace("auth.html");
+
 return;
 
 }
@@ -1197,36 +1251,66 @@ user.displayName ||
 profileName.textContent=name;
 profileGreeting.textContent="Welcome back";
 
-profileButton.setAttribute(
+document.getElementById("profileButton").setAttribute(
 "aria-label",
 "Open profile for "+name
 );
 
-authInitialized=true;
+/* ONLY SHOW WEBSITE AFTER AUTHENTICATION */
 
 document.body.classList.add("auth-ready");
 
 }
 
-/* SESSION PERSISTENCE AND AUTH CHECK */
+/* AUTHENTICATION INITIALIZATION */
 
 async function initializeAuthentication(){
 
 try{
 
+const app=getApps().length
+? getApps()[0]
+: initializeApp(firebaseConfig);
+
+auth=getAuth(app);
+
+/*
+PERSISTENT LOGIN
+
+Users remain signed in after:
+- Closing the browser
+- Closing the website
+- Restarting their device
+
+They are signed out when they manually log out.
+*/
+
 await setPersistence(auth,browserLocalPersistence);
 
-onAuthStateChanged(auth,user=>{
+/*
+LISTEN FOR AUTHENTICATION STATE
 
+This observer runs when Firebase determines
+whether the user has an active session.
+*/
+
+onAuthStateChanged(
+
+auth,
+
+(user)=>{
 showAuthenticatedHomepage(user);
+},
 
-});
+(error)=>{
+showError(error);
+}
+
+);
 
 }catch(error){
 
-console.error("Exam Pilot authentication error:",error);
-
-window.location.replace("auth.html");
+showError(error);
 
 }
 
@@ -1248,7 +1332,7 @@ window.location.replace("auth.html");
 
 };
 
-/* USER ACCESS FOR OTHER WEBSITE FEATURES */
+/* USER INFORMATION FOR OTHER WEBSITE FEATURES */
 
 window.getExamPilotUser=function(){
 
@@ -1256,7 +1340,15 @@ return currentUser;
 
 };
 
-/* AUTHENTICATION INITIALIZATION */
+/* MANUAL AUTHENTICATION STATUS CHECK */
+
+window.isExamPilotAuthenticated=function(){
+
+return !!currentUser;
+
+};
+
+/* START AUTHENTICATION */
 
 initializeAuthentication();
 
