@@ -1675,6 +1675,37 @@ document.addEventListener("DOMContentLoaded", initialise);
 window.addEventListener("pageshow", ensureStartButtonActive);
 
 </script>
+<script type="module">
 
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+getAuth,
+onAuthStateChanged
+}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+const firebaseConfig={
+apiKey:"AIzaSyD05LRLDK3x4EohzvGFNTwC0P0eaF50HoaE",
+authDomain:"exam-pilot-51fbe.firebaseapp.com",
+projectId:"exam-pilot-51fbe",
+storageBucket:"exam-pilot-51fbe.firebasestorage.app",
+messagingSenderId:"861356898551",
+appId:"1:861356898551:web:002760b4e0838fb39b7bf2"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+
+onAuthStateChanged(auth,user=>{
+
+if(!user){
+location.replace("auth.html");
+}
+
+});
+
+</script>
 </body>
 </html>
