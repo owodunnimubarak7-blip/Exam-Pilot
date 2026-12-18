@@ -326,52 +326,19 @@ input::placeholder{
 /* RESPONSIVE */
 
 @media(max-width:480px){
-
-  body{
-    padding:15px 12px;
-  }
-
-  .container{
-    padding:30px 21px;
-    border-radius:23px;
-  }
-
-  .brand h1{
-    font-size:32px;
-  }
-
-  h2{
-    font-size:25px;
-  }
-
-  .subtitle{
-    font-size:14px;
-  }
-
-  input{
-    font-size:15px;
-    padding:14px;
-  }
-
-  .main-btn{
-    font-size:16px;
-  }
+  body{padding:15px 12px;}
+  .container{padding:30px 21px;border-radius:23px;}
+  .brand h1{font-size:32px;}
+  h2{font-size:25px;}
+  .subtitle{font-size:14px;}
+  input{font-size:15px;padding:14px;}
+  .main-btn{font-size:16px;}
 }
 
 @media(max-width:350px){
-
-  .container{
-    padding:25px 16px;
-  }
-
-  .tabs button{
-    font-size:12px;
-    padding:12px 5px;
-  }
-
-  .brand h1{
-    font-size:29px;
-  }
+  .container{padding:25px 16px;}
+  .tabs button{font-size:12px;padding:12px 5px;}
+  .brand h1{font-size:29px;}
 }
 </style>
 </head>
@@ -381,14 +348,12 @@ input::placeholder{
 <div class="container">
 
   <!-- BRAND -->
-
   <div class="brand">
     <h1>Exam <span>Pilot</span></h1>
     <p>PRACTICE. LEARN. EXCEL.</p>
   </div>
 
   <!-- HEADING -->
-
   <h2 id="heading">Welcome Back!</h2>
 
   <p class="subtitle" id="subtitle">
@@ -396,43 +361,25 @@ input::placeholder{
   </p>
 
   <!-- LOGIN / SIGNUP TABS -->
-
   <div class="tabs">
-
-    <button
-      id="loginTab"
-      class="active"
-      type="button">
-      Login
-    </button>
-
-    <button
-      id="signupTab"
-      type="button">
-      Create Account
-    </button>
-
+    <button id="loginTab" class="active" type="button">Login</button>
+    <button id="signupTab" type="button">Create Account</button>
   </div>
 
   <!-- AUTHENTICATION FORM -->
-
   <form id="authForm">
 
     <div id="nameGroup" style="display:none">
-
       <label for="fullName">Full Name</label>
-
       <input
         id="fullName"
         type="text"
         placeholder="Enter your full name"
         autocomplete="name"
         maxlength="100">
-
     </div>
 
     <label for="email">Email Address</label>
-
     <input
       id="email"
       type="email"
@@ -441,9 +388,7 @@ input::placeholder{
       autocomplete="email">
 
     <label for="password">Password</label>
-
     <div class="password-wrapper">
-
       <input
         id="password"
         type="password"
@@ -458,7 +403,6 @@ input::placeholder{
         id="togglePassword"
         aria-label="Show password"
         aria-pressed="false">
-
         <svg
           id="eyeIcon"
           viewBox="0 0 24 24"
@@ -467,74 +411,42 @@ input::placeholder{
           stroke-width="2"
           stroke-linecap="round"
           stroke-linejoin="round">
-
           <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
           <circle cx="12" cy="12" r="3"/>
-
         </svg>
-
       </button>
-
     </div>
 
     <!-- FORGOT PASSWORD -->
-
     <div class="forgot" id="forgot">
-
-      <button
-        type="button"
-        id="forgotBtn">
-        Forgot password?
-      </button>
-
+      <button type="button" id="forgotBtn">Forgot password?</button>
     </div>
 
     <!-- SUBMIT -->
-
-    <button
-      class="main-btn"
-      id="submitBtn"
-      type="submit">
+    <button class="main-btn" id="submitBtn" type="submit">
       Login to Exam Pilot
     </button>
 
   </form>
 
   <!-- DIVIDER -->
-
-  <div class="divider">
-    OR CONTINUE WITH
-  </div>
+  <div class="divider">OR CONTINUE WITH</div>
 
   <!-- GOOGLE SIGN IN -->
-
-  <button
-    type="button"
-    class="google-btn"
-    id="googleBtn">
-
+  <button type="button" class="google-btn" id="googleBtn">
     <svg viewBox="0 0 48 48" aria-hidden="true">
       <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
       <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.25 5.48-4.73 7.18l7.62 5.91c4.45-4.12 7.15-10.2 7.15-17.56z"/>
       <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.75-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.88.93 7.55 2.56 10.78l7.97-6.19z"/>
       <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.79l-7.62-5.91c-2.12 1.42-4.83 2.26-8.28 2.26-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
     </svg>
-
     <span>Continue with Google</span>
-
   </button>
 
   <!-- STATUS MESSAGE -->
-
-  <div
-    id="message"
-    class="message"
-    role="status"
-    aria-live="polite">
-  </div>
+  <div id="message" class="message" role="status" aria-live="polite"></div>
 
   <!-- FOOTER -->
-
   <p class="note">
     By continuing, you agree to use
     <strong>Exam Pilot</strong> responsibly.<br>
@@ -543,9 +455,7 @@ input::placeholder{
 
 </div>
 
-
 <!-- FIREBASE AUTHENTICATION -->
-
 <script type="module">
 
 import {
@@ -567,10 +477,6 @@ import {
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-/* =========================================
-   1. FIREBASE CONFIGURATION
-========================================= */
-
 const firebaseConfig = {
   apiKey: "AIzaSyD05LRLDK3x4EohzvGFNTCwP0eaF50HoaE",
   authDomain: "exam-pilot-51fbe.firebaseapp.com",
@@ -579,10 +485,6 @@ const firebaseConfig = {
   messagingSenderId: "861356898551",
   appId: "1:861356898551:web:002760b4e0838fb39b7bf2"
 };
-
-/* =========================================
-   2. INITIALIZE FIREBASE
-========================================= */
 
 const app = getApps().length
   ? getApps()[0]
@@ -595,15 +497,7 @@ googleProvider.setCustomParameters({
   prompt: "select_account"
 });
 
-/* =========================================
-   3. ELEMENT SELECTOR
-========================================= */
-
 const $ = id => document.getElementById(id);
-
-/* =========================================
-   4. APPLICATION STATE & LOOP GUARD
-========================================= */
 
 let mode = "login";
 let busy = false;
@@ -611,34 +505,7 @@ let authReady = false;
 let navigatingToApp = false;
 let authListenerStarted = false;
 
-const LOOP_KEY = "exam_pilot_auth_redirects";
-
-function isRedirectLooping() {
-  try {
-    const now = Date.now();
-    const raw = JSON.parse(sessionStorage.getItem(LOOP_KEY) || "[]");
-    const recent = Array.isArray(raw) ? raw.filter(t => now - t < 6000) : [];
-    return recent.length >= 2;
-  } catch {
-    return false;
-  }
-}
-
-function recordRedirectAttempt() {
-  try {
-    const now = Date.now();
-    const raw = JSON.parse(sessionStorage.getItem(LOOP_KEY) || "[]");
-    const recent = Array.isArray(raw) ? raw.filter(t => now - t < 6000) : [];
-    recent.push(now);
-    sessionStorage.setItem(LOOP_KEY, JSON.stringify(recent));
-  } catch {
-    // Ignore storage errors
-  }
-}
-
-/* =========================================
-   5. MESSAGE HANDLING
-========================================= */
+const ENTRY_KEY = "ep_entry_seen";
 
 function showMessage(message, type = "error") {
   $("message").textContent = message;
@@ -650,25 +517,15 @@ function clearMessage() {
   $("message").className = "message";
 }
 
-function redirectToApp(force = false) {
+function redirectToApp() {
   if (navigatingToApp) return;
-
-  if (!force && isRedirectLooping()) {
-    showMessage(
-      "Stopped a redirect loop between auth.html and index.html. Check that auth.guard.js uses the same Firebase project and config.",
-      "error"
-    );
-    return;
-  }
-
   navigatingToApp = true;
-  recordRedirectAttempt();
+  try {
+    sessionStorage.setItem(ENTRY_KEY, "1");
+    sessionStorage.removeItem("exam_pilot_auth_redirects");
+  } catch {}
   window.location.replace("index.html");
 }
-
-/* =========================================
-   6. FIREBASE ERROR HANDLING
-========================================= */
 
 function friendlyError(error) {
   console.error("EXAM PILOT FIREBASE ERROR:", {
@@ -734,10 +591,6 @@ function friendlyError(error) {
     (error?.message || "Please try again.");
 }
 
-/* =========================================
-   7. BUTTON LOADING STATE
-========================================= */
-
 function setBusy(value) {
   busy = value;
 
@@ -756,10 +609,6 @@ function setBusy(value) {
   $("googleBtn").querySelector("span").textContent =
     value ? "Please wait..." : "Continue with Google";
 }
-
-/* =========================================
-   8. LOGIN / SIGNUP MODE
-========================================= */
 
 function setMode(nextMode) {
   if (busy) return;
@@ -797,16 +646,8 @@ function setMode(nextMode) {
   setBusy(false);
 }
 
-/* =========================================
-   9. TAB EVENTS
-========================================= */
-
 $("loginTab").addEventListener("click", () => setMode("login"));
 $("signupTab").addEventListener("click", () => setMode("signup"));
-
-/* =========================================
-   10. SHOW / HIDE PASSWORD
-========================================= */
 
 $("togglePassword").addEventListener("click", () => {
   const input = $("password");
@@ -828,10 +669,6 @@ $("togglePassword").addEventListener("click", () => {
     `;
 });
 
-/* =========================================
-   11. FIREBASE SESSION INITIALIZATION
-========================================= */
-
 async function initializeAuthentication() {
   if (authListenerStarted) return;
   authListenerStarted = true;
@@ -843,6 +680,8 @@ async function initializeAuthentication() {
       const result = await getRedirectResult(auth);
       if (result && result.user) {
         showMessage("Google authentication successful! Opening Exam Pilot...", "success");
+        redirectToApp();
+        return;
       }
     } catch (error) {
       console.error("Google redirect authentication error:", error);
@@ -854,7 +693,14 @@ async function initializeAuthentication() {
       user => {
         authReady = true;
         if (user) {
-          redirectToApp(false);
+          const label = user.displayName || user.email || "your account";
+          showMessage(
+            "Signed in as " + label + ". Click Continue below or sign in with another account.",
+            "info"
+          );
+          $("submitBtn").textContent = "Continue to Exam Pilot";
+          $("email").required = false;
+          $("password").required = false;
         }
       },
       error => {
@@ -870,10 +716,6 @@ async function initializeAuthentication() {
   }
 }
 
-/* =========================================
-   12. EMAIL LOGIN AND ACCOUNT CREATION
-========================================= */
-
 $("authForm").addEventListener("submit", async event => {
   event.preventDefault();
 
@@ -887,6 +729,12 @@ $("authForm").addEventListener("submit", async event => {
   const email = $("email").value.trim().toLowerCase();
   const password = $("password").value;
   const name = $("fullName").value.trim();
+
+  // If already signed in and user clicked Continue without entering new credentials
+  if (auth.currentUser && !email && !password) {
+    redirectToApp();
+    return;
+  }
 
   if (!email || !password) {
     showMessage("Please enter your email and password.", "error");
@@ -910,29 +758,23 @@ $("authForm").addEventListener("submit", async event => {
   try {
     if (mode === "signup") {
       const credential = await createUserWithEmailAndPassword(auth, email, password);
-
       try {
         await updateProfile(credential.user, { displayName: name });
       } catch (profileError) {
         console.error("Profile update warning:", profileError);
       }
-
       showMessage("Your Exam Pilot account has been created successfully!", "success");
     } else {
       await signInWithEmailAndPassword(auth, email, password);
       showMessage("Login successful! Welcome back.", "success");
     }
 
-    redirectToApp(true);
+    redirectToApp();
   } catch (error) {
     showMessage(friendlyError(error), "error");
     setBusy(false);
   }
 });
-
-/* =========================================
-   13. GOOGLE AUTHENTICATION
-========================================= */
 
 $("googleBtn").addEventListener("click", async () => {
   if (busy || navigatingToApp) return;
@@ -954,10 +796,6 @@ $("googleBtn").addEventListener("click", async () => {
     setBusy(false);
   }
 });
-
-/* =========================================
-   14. FORGOT PASSWORD
-========================================= */
 
 $("forgotBtn").addEventListener("click", async () => {
   if (busy || navigatingToApp) return;
@@ -990,10 +828,6 @@ $("forgotBtn").addEventListener("click", async () => {
     $("forgotBtn").disabled = false;
   }
 });
-
-/* =========================================
-   15. START AUTHENTICATION
-========================================= */
 
 initializeAuthentication();
 </script>
