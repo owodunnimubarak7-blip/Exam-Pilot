@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -890,7 +891,7 @@ Start Practice
 <img
 src="https://support.jamb.gov.ng/logo.png"
 alt="JAMB emblem"
-loading="eager"
+loading="lazy"
 referrerpolicy="no-referrer"
 onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"
 >
@@ -908,7 +909,7 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='grid';
 <img
 src="https://waecinternational.org/timetable/images/logo.png"
 alt="WAEC emblem"
-loading="eager"
+loading="lazy"
 referrerpolicy="no-referrer"
 onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"
 >
@@ -925,7 +926,7 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='grid';
 <img
 src="https://d1jcea4y7xhp7l.cloudfront.net/2021/01/neco-timetable-novdec-e1457601333710.jpg"
 alt="NECO emblem"
-loading="eager"
+loading="lazy"
 referrerpolicy="no-referrer"
 onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"
 >
@@ -1099,66 +1100,106 @@ Exam Pilot couldn't verify your account. Please check your internet connection a
 
 <script>
 
-const PAGE_ROUTES={
-home:"index.html",
-practice:"practice.html",
-subjects:"practice.html",
-notes:"study-library.html",
-learn:"study-library.html",
-studyNotes:"study-notes.html",
-analytics:"analytics.html",
-tutor:"ai.html",
-premium:"premium.html",
-more:"more.html",
-profile:"profile.html",
-notifications:"notifications.html",
-settings:"settings.html",
-help:"help.html"
+"use strict";
+
+const PAGE_ROUTES = {
+home: "index.html",
+practice: "practice.html",
+subjects: "practice.html",
+notes: "study-library.html",
+learn: "study-library.html",
+studyNotes: "study-notes.html",
+analytics: "analytics.html",
+tutor: "ai.html",
+premium: "premium.html",
+more: "more.html",
+profile: "profile.html",
+notifications: "notifications.html",
+settings: "settings.html",
+help: "help.html"
 };
 
-function go(page){
-const destination=PAGE_ROUTES[page];
-if(!destination){
+function go(page) {
+
+const destination = PAGE_ROUTES[page];
+
+if (!destination) {
 notify("This page is not available yet.");
 return;
 }
-window.location.href=destination;
+
+window.location.href = destination;
+
 }
 
-function chooseExam(exam){
-const url=new URL("practice.html",window.location.href);
-url.searchParams.set("exam",exam);
-window.location.href=url.toString();
+function chooseExam(exam) {
+
+const url = new URL("practice.html", window.location.href);
+
+url.searchParams.set("exam", exam);
+
+window.location.href = url.href;
+
 }
 
-function subject(name){
-const url=new URL("practice.html",window.location.href);
-url.searchParams.set("subject",name);
-window.location.href=url.toString();
+function subject(name) {
+
+const url = new URL("practice.html", window.location.href);
+
+url.searchParams.set("subject", name);
+
+window.location.href = url.href;
+
 }
 
-let toastTimer;
+let toastTimer = null;
 
-function notify(message){
-const toast=document.getElementById("toast");
-toast.textContent=message;
+function notify(message) {
+
+const toast = document.getElementById("toast");
+
+if (!toast) return;
+
+toast.textContent = message;
+
 toast.classList.add("show");
+
 clearTimeout(toastTimer);
-toastTimer=setTimeout(()=>{
+
+toastTimer = setTimeout(() => {
 toast.classList.remove("show");
-},2500);
+}, 2500);
+
 }
 
-function updatePerformance(data){
+/* PROFILE NAVIGATION */
+
+function handleProfileClick() {
+go("profile");
+}
+
+document.getElementById("profileButton")
+.addEventListener("click", handleProfileClick);
+
+/* BRAND KEYBOARD ACCESSIBILITY */
+
+document.querySelector(".brand")
+.addEventListener("keydown", function(event) {
+
+if (event.key === "Enter" || event.key === " ") {
+event.preventDefault();
+go("home");
+}
+
+});
+
+/* OPTIONAL PERFORMANCE HELPER */
+
+function updatePerformance(data) {
 return data;
 }
 
-function handleProfileClick(){
-try{sessionStorage.removeItem("exam_pilot_auth_redirects");}catch{}
-window.location.href="profile.html";
-}
-
-document.getElementById("profileButton").addEventListener("click",handleProfileClick);
+window.updatePerformance = updatePerformance;
 
 </script>
 
@@ -1178,138 +1219,194 @@ setPersistence,
 browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-const firebaseConfig={
-apiKey:"AIzaSyD05LRLDK3x4EohzvGFNTCwP0eaF50HoaE",
-authDomain:"exam-pilot-51fbe.firebaseapp.com",
-projectId:"exam-pilot-51fbe",
-storageBucket:"exam-pilot-51fbe.firebasestorage.app",
-messagingSenderId:"861356898551",
-appId:"1:861356898551:web:002760b4e0838fb39b7bf2"
+/* FIREBASE CONFIGURATION */
+
+const firebaseConfig = {
+
+apiKey: "AIzaSyD05LRLDK3x4EohzvGFNTCwP0eaF50HoaE",
+
+authDomain: "exam-pilot-51fbe.firebaseapp.com",
+
+projectId: "exam-pilot-51fbe",
+
+storageBucket: "exam-pilot-51fbe.firebasestorage.app",
+
+messagingSenderId: "861356898551",
+
+appId: "1:861356898551:web:002760b4e0838fb39b7bf2"
+
 };
 
-let auth;
-let currentUser=null;
-let redirectingToAuth=false;
+/* ELEMENTS */
 
-const LOOP_KEY="exam_pilot_auth_redirects";
-const ENTRY_KEY="ep_entry_seen";
-const profileName=document.getElementById("profileName");
-const profileGreeting=document.getElementById("profileGreeting");
-const authError=document.getElementById("authError");
-const authErrorMessage=document.getElementById("authErrorMessage");
+const profileName = document.getElementById("profileName");
 
-function isRedirectLooping(){
-try{
-const now=Date.now();
-const raw=JSON.parse(sessionStorage.getItem(LOOP_KEY)||"[]");
-const recent=Array.isArray(raw)?raw.filter(t=>now-t<6000):[];
-return recent.length>=2;
-}catch{
-return false;
-}
-}
+const profileGreeting = document.getElementById("profileGreeting");
 
-function recordRedirectAttempt(){
-try{
-const now=Date.now();
-const raw=JSON.parse(sessionStorage.getItem(LOOP_KEY)||"[]");
-const recent=Array.isArray(raw)?raw.filter(t=>now-t<6000):[];
-recent.push(now);
-sessionStorage.setItem(LOOP_KEY,JSON.stringify(recent));
-}catch{
-// Ignore storage errors
-}
-}
+const profileButton = document.getElementById("profileButton");
 
-function hasSeenEntryAuth(){
-try{
-return sessionStorage.getItem(ENTRY_KEY)==="1";
-}catch{
-return false;
-}
-}
+const authError = document.getElementById("authError");
 
-function showError(error){
-console.error("Exam Pilot authentication error:",error);
-authErrorMessage.textContent=
-"Unable to verify your account. Please check your internet connection and Firebase configuration, then try again.";
-authError.classList.add("show");
+const authErrorMessage = document.getElementById("authErrorMessage");
+
+/* AUTHENTICATION VARIABLES */
+
+let auth = null;
+
+let currentUser = null;
+
+let redirectingToLogin = false;
+
+/* SHOW PAGE */
+
+function revealPage() {
 document.body.classList.add("auth-ready");
 }
 
-function redirectToAuth(){
-if(redirectingToAuth)return;
+/* SHOW AUTHENTICATION ERROR */
 
-if(isRedirectLooping()){
-authErrorMessage.textContent=
-"Sign-in session could not be restored without looping. Please open Login to sign in again.";
+function showError(error) {
+
+console.error("Exam Pilot authentication error:", error);
+
+currentUser = null;
+
+authErrorMessage.textContent =
+"Exam Pilot couldn't connect to Firebase Authentication. Check your internet connection and Firebase configuration, then try again.";
+
 authError.classList.add("show");
-document.body.classList.add("auth-ready");
+
+revealPage();
+
+}
+
+/* REDIRECT TO LOGIN */
+
+function redirectToLogin() {
+
+if (redirectingToLogin) return;
+
+redirectingToLogin = true;
+
+/*
+Avoid redirecting repeatedly if the login page
+is already the current page.
+*/
+
+const currentFile =
+window.location.pathname.split("/").pop() || "index.html";
+
+if (currentFile === "auth.html") {
+redirectingToLogin = false;
+revealPage();
 return;
 }
 
-redirectingToAuth=true;
-recordRedirectAttempt();
 window.location.replace("auth.html");
+
 }
 
-function showAuthenticatedHomepage(user){
-if(!user){
-currentUser=null;
-redirectToAuth();
-return;
-}
+/* DISPLAY STUDENT */
 
-if(!hasSeenEntryAuth()){
-currentUser=user;
-redirectToAuth();
-return;
-}
+function displayUser(user) {
 
-currentUser=user;
-try{sessionStorage.removeItem(LOOP_KEY);}catch{}
+if (!user) return;
 
-const name=
+currentUser = user;
+
+const name =
 user.displayName ||
 (user.email ? user.email.split("@")[0] : "Student");
 
-profileName.textContent=name;
-profileGreeting.textContent="Welcome back";
+profileName.textContent = name;
 
-document.getElementById("profileButton").setAttribute(
+profileGreeting.textContent = "Welcome back";
+
+profileButton.setAttribute(
 "aria-label",
-"Open profile for "+name
+"Open profile for " + name
 );
 
-document.body.classList.add("auth-ready");
+revealPage();
+
 }
 
-async function initializeAuthentication(){
-try{
-const app=getApps().length
+/* HANDLE FIREBASE AUTHENTICATION CHANGES */
+
+function handleAuthState(user) {
+
+if (user) {
+
+console.log("Exam Pilot: Student successfully authenticated.");
+
+displayUser(user);
+
+} else {
+
+console.log("Exam Pilot: No authenticated student.");
+
+currentUser = null;
+
+redirectToLogin();
+
+}
+
+}
+
+/* INITIALIZE FIREBASE */
+
+async function initializeAuthentication() {
+
+try {
+
+/* Reuse an existing Firebase app if available */
+
+const app = getApps().length > 0
 ? getApps()[0]
 : initializeApp(firebaseConfig);
 
-auth=getAuth(app);
-await setPersistence(auth,browserLocalPersistence);
+/* Initialize Firebase Authentication */
+
+auth = getAuth(app);
+
+/* Keep students signed in between visits */
+
+await setPersistence(
+auth,
+browserLocalPersistence
+);
+
+/* Listen for authentication state */
 
 onAuthStateChanged(
 auth,
-(user)=>showAuthenticatedHomepage(user),
-(error)=>showError(error)
+handleAuthState,
+showError
 );
-}catch(error){
+
+} catch (error) {
+
 showError(error);
-}
+
 }
 
-window.getExamPilotUser=function(){
+}
+
+/* GLOBAL FUNCTIONS FOR OTHER EXAM PILOT PAGES */
+
+window.getExamPilotUser = function() {
 return currentUser;
 };
 
-window.isExamPilotAuthenticated=function(){
-return !!currentUser;
+window.isExamPilotAuthenticated = function() {
+return currentUser !== null;
 };
+
+window.getExamPilotAuth = function() {
+return auth;
+};
+
+/* START FIREBASE */
 
 initializeAuthentication();
 
