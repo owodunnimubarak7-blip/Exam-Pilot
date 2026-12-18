@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -43,7 +42,7 @@ outline:3px solid #f2b91b;
 outline-offset:3px
 }
 
-.app{max-width:1120px;margin:auto;overflow:hidden}
+.app{max-width:1120px;margin:auto;overflow-x:clip}
 
 /* HEADER */
 
@@ -1118,58 +1117,49 @@ help:"help.html"
 };
 
 function go(page){
-
 const destination=PAGE_ROUTES[page];
-
 if(!destination){
 notify("This page is not available yet.");
 return;
 }
-
 window.location.href=destination;
-
 }
 
 function chooseExam(exam){
-
 const url=new URL("practice.html",window.location.href);
-
 url.searchParams.set("exam",exam);
-
 window.location.href=url.toString();
-
 }
 
 function subject(name){
-
 const url=new URL("practice.html",window.location.href);
-
 url.searchParams.set("subject",name);
-
 window.location.href=url.toString();
-
 }
 
 let toastTimer;
 
 function notify(message){
-
 const toast=document.getElementById("toast");
-
 toast.textContent=message;
 toast.classList.add("show");
-
 clearTimeout(toastTimer);
-
 toastTimer=setTimeout(()=>{
 toast.classList.remove("show");
 },2500);
-
 }
 
 function updatePerformance(data){
 return data;
 }
+
+window.handleProfileClick=function(){
+if(window.getExamPilotUser && window.getExamPilotUser()){
+window.location.href="profile.html";
+}else{
+window.location.replace("auth.html");
+}
+};
 
 </script>
 
@@ -1189,60 +1179,77 @@ setPersistence,
 browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-/* FIREBASE CONFIGURATION */
-
 const firebaseConfig={
-
-apiKey:"AIzaSyD05LRLDK3x4EohzvGFNTwC0P0eaF50HoaE",
-
+apiKey:"AIzaSyD05LRLDK3x4EohzvGFNTCwP0eaF50HoaE",
 authDomain:"exam-pilot-51fbe.firebaseapp.com",
-
 projectId:"exam-pilot-51fbe",
-
 storageBucket:"exam-pilot-51fbe.firebasestorage.app",
-
 messagingSenderId:"861356898551",
-
 appId:"1:861356898551:web:002760b4e0838fb39b7bf2"
-
 };
-
-/* INITIALIZE FIREBASE */
 
 let auth;
 let currentUser=null;
+let redirectingToAuth=false;
 
+const LOOP_KEY="exam_pilot_auth_redirects";
 const profileName=document.getElementById("profileName");
 const profileGreeting=document.getElementById("profileGreeting");
 const authError=document.getElementById("authError");
 const authErrorMessage=document.getElementById("authErrorMessage");
 
-function showError(error){
-
-console.error("Exam Pilot authentication error:",error);
-
-authErrorMessage.textContent=
-"Unable to verify your account. Please check your internet connection and Firebase configuration, then try again.";
-
-authError.classList.add("show");
-
+function isRedirectLooping(){
+try{
+const now=Date.now();
+const raw=JSON.parse(sessionStorage.getItem(LOOP_KEY)||"[]");
+const recent=Array.isArray(raw)?raw.filter(t=>now-t<6000):[];
+return recent.length>=2;
+}catch{
+return false;
+}
 }
 
-/* AUTHENTICATED HOMEPAGE */
+function recordRedirectAttempt(){
+try{
+const now=Date.now();
+const raw=JSON.parse(sessionStorage.getItem(LOOP_KEY)||"[]");
+const recent=Array.isArray(raw)?raw.filter(t=>now-t<6000):[];
+recent.push(now);
+sessionStorage.setItem(LOOP_KEY,JSON.stringify(recent));
+}catch{
+// Ignore storage errors
+}
+}
+
+function showError(error){
+console.error("Exam Pilot authentication error:",error);
+authErrorMessage.textContent=
+"Unable to verify your account. Please check your internet connection and Firebase configuration, then try again.";
+authError.classList.add("show");
+document.body.classList.add("auth-ready");
+}
 
 function showAuthenticatedHomepage(user){
-
 if(!user){
-
 currentUser=null;
+if(redirectingToAuth)return;
 
-window.location.replace("auth.html");
-
+if(isRedirectLooping()){
+authErrorMessage.textContent=
+"Sign-in session could not be restored without looping. Please open Login to sign in again.";
+authError.classList.add("show");
+document.body.classList.add("auth-ready");
 return;
+}
 
+redirectingToAuth=true;
+recordRedirectAttempt();
+window.location.replace("auth.html");
+return;
 }
 
 currentUser=user;
+try{sessionStorage.removeItem(LOOP_KEY);}catch{}
 
 const name=
 user.displayName ||
@@ -1256,99 +1263,35 @@ document.getElementById("profileButton").setAttribute(
 "Open profile for "+name
 );
 
-/* ONLY SHOW WEBSITE AFTER AUTHENTICATION */
-
 document.body.classList.add("auth-ready");
-
 }
 
-/* AUTHENTICATION INITIALIZATION */
-
 async function initializeAuthentication(){
-
 try{
-
 const app=getApps().length
 ? getApps()[0]
 : initializeApp(firebaseConfig);
 
 auth=getAuth(app);
-
-/*
-PERSISTENT LOGIN
-
-Users remain signed in after:
-- Closing the browser
-- Closing the website
-- Restarting their device
-
-They are signed out when they manually log out.
-*/
-
 await setPersistence(auth,browserLocalPersistence);
 
-/*
-LISTEN FOR AUTHENTICATION STATE
-
-This observer runs when Firebase determines
-whether the user has an active session.
-*/
-
 onAuthStateChanged(
-
 auth,
-
-(user)=>{
-showAuthenticatedHomepage(user);
-},
-
-(error)=>{
-showError(error);
-}
-
+(user)=>showAuthenticatedHomepage(user),
+(error)=>showError(error)
 );
-
 }catch(error){
-
 showError(error);
-
 }
-
 }
-
-/* PROFILE BUTTON */
-
-window.handleProfileClick=function(){
-
-if(currentUser){
-
-window.location.href="profile.html";
-
-}else{
-
-window.location.replace("auth.html");
-
-}
-
-};
-
-/* USER INFORMATION FOR OTHER WEBSITE FEATURES */
 
 window.getExamPilotUser=function(){
-
 return currentUser;
-
 };
-
-/* MANUAL AUTHENTICATION STATUS CHECK */
 
 window.isExamPilotAuthenticated=function(){
-
 return !!currentUser;
-
 };
-
-/* START AUTHENTICATION */
 
 initializeAuthentication();
 
