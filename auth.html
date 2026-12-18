@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#06183c">
+<meta name="description" content="Sign in or create your Exam Pilot account.">
 <title>Login | Exam Pilot</title>
 
 <style>
@@ -40,6 +41,7 @@ margin-top:7px
 }
 
 h2{text-align:center;margin-bottom:8px;font-size:25px}
+
 .subtitle{
 text-align:center;
 color:#718096;
@@ -62,7 +64,8 @@ border:0;
 border-radius:9px;
 font-weight:bold;
 background:transparent;
-color:#52617a
+color:#52617a;
+cursor:pointer
 }
 
 .tabs button.active{
@@ -91,15 +94,12 @@ border-color:#08bd83;
 box-shadow:0 0 0 3px #08bd8320
 }
 
-/* PASSWORD FIELD */
 .password-wrapper{
 position:relative;
 width:100%
 }
 
-.password-wrapper input{
-padding-right:52px
-}
+.password-wrapper input{padding-right:52px}
 
 .toggle-password{
 position:absolute;
@@ -145,9 +145,13 @@ margin-top:22px;
 cursor:pointer
 }
 
-.main-btn:disabled{opacity:.6;cursor:not-allowed}
+.main-btn:disabled{
+opacity:.6;
+cursor:not-allowed
+}
 
 .forgot{text-align:right;margin-top:12px}
+
 .forgot button{
 border:0;
 background:none;
@@ -258,8 +262,8 @@ aria-pressed="false"
 title="Show password"
 >
 
-<!-- Eye icon -->
-<svg id="eyeIcon"
+<svg
+id="eyeIcon"
 viewBox="0 0 24 24"
 fill="none"
 stroke="currentColor"
@@ -274,15 +278,12 @@ aria-hidden="true">
 </svg>
 
 </button>
-
 </div>
 
 <div class="forgot" id="forgot">
-
 <button type="button" id="forgotBtn">
 Forgot password?
 </button>
-
 </div>
 
 <button class="main-btn" id="submitBtn" type="submit">
@@ -291,7 +292,8 @@ Login to Exam Pilot
 
 </form>
 
-<div id="message" class="message" role="status" aria-live="polite"></div>
+<div id="message" class="message"
+role="status" aria-live="polite"></div>
 
 <p class="note">
 By continuing, you agree to use Exam Pilot responsibly.<br>
@@ -311,11 +313,18 @@ createUserWithEmailAndPassword,
 signInWithEmailAndPassword,
 sendPasswordResetEmail,
 updateProfile,
-onAuthStateChanged
+onAuthStateChanged,
+setPersistence,
+browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
+
+/* =================================
+   FIREBASE CONFIGURATION
+================================= */
+
 const firebaseConfig = {
-apiKey: "AIzaSyD05LRLDK3x4EohzvGFNTCwP0eaF50HoaE",
+apiKey: "AIzaSyD05LRLDK3x4EohzvGFNTwC0P0eaF50HoaE",
 authDomain: "exam-pilot-51fbe.firebaseapp.com",
 projectId: "exam-pilot-51fbe",
 storageBucket: "exam-pilot-51fbe.firebasestorage.app",
@@ -326,39 +335,90 @@ appId: "1:861356898551:web:002760b4e0838fb39b7bf2"
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
+
+/* =================================
+   ELEMENTS AND VARIABLES
+================================= */
+
 const $ = id => document.getElementById(id);
 
 let mode = "login";
+let isSubmitting = false;
+let isRedirecting = false;
+let initialUser = null;
 
-/* SHOW / HIDE PASSWORD */
+const form = $("authForm");
+const submitBtn = $("submitBtn");
 
-$("togglePassword").addEventListener("click", () => {
 
-const passwordInput = $("password");
-const eyeButton = $("togglePassword");
-const isHidden = passwordInput.type === "password";
+/* =================================
+   MESSAGE SYSTEM
+================================= */
 
-passwordInput.type = isHidden ? "text" : "password";
+function showMessage(message,type){
 
-eyeButton.setAttribute(
+$("message").textContent = message;
+$("message").className = "message " + type;
+
+}
+
+function clearMessage(){
+
+$("message").textContent = "";
+$("message").className = "message";
+
+}
+
+
+/* =================================
+   REDIRECT SYSTEM
+================================= */
+
+function redirectToHome(){
+
+if(isRedirecting) return;
+
+isRedirecting = true;
+
+window.location.replace("index.html");
+
+}
+
+
+/* =================================
+   PASSWORD VISIBILITY
+================================= */
+
+$("togglePassword").addEventListener("click",()=>{
+
+const password = $("password");
+const button = $("togglePassword");
+
+const isHidden = password.type === "password";
+
+password.type = isHidden ? "text" : "password";
+
+button.setAttribute(
 "aria-label",
 isHidden ? "Hide password" : "Show password"
 );
 
-eyeButton.setAttribute(
+button.setAttribute(
 "aria-pressed",
 String(isHidden)
 );
 
-eyeButton.title = isHidden ? "Hide password" : "Show password";
+button.title = isHidden ? "Hide password" : "Show password";
 
 $("eyeIcon").innerHTML = isHidden
+
 ? `
 <path d="M3 3l18 18"/>
 <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
-<path d="M9.9 5.2A10.5 10.5 0 0 1 12 5c6.4 0 10 7 10 7a15.5 15.5 0 0 1-4 4.7"/>
-<path d="M6.6 6.6C3.7 8.5 2 12 2 12s3.6 7 10 7c1.1 0 2.1-.2 3-.5"/>
+<path d="M9.9 5.2A10.5 10.5 0 0 1 12 5c6.4 0 10 7 10 7s-3.6 7-10 7c-1.1 0-2.1-.2-3-.5"/>
+<path d="M6.6 6.6C3.7 8.5 2 12 2 12s3.6 7 10 7"/>
 `
+
 : `
 <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
 <circle cx="12" cy="12" r="3"/>
@@ -366,49 +426,23 @@ $("eyeIcon").innerHTML = isHidden
 
 });
 
-/* MESSAGES */
 
-function showMessage(text, type) {
-$("message").textContent = text;
-$("message").className = "message " + type;
-}
+/* =================================
+   RESET PASSWORD VISIBILITY
+================================= */
 
-/* LOGIN / SIGNUP MODES */
+function resetPasswordVisibility(){
 
-function setMode(nextMode) {
-
-mode = nextMode;
-
-$("loginTab").classList.toggle("active", mode === "login");
-$("signupTab").classList.toggle("active", mode === "signup");
-
-$("nameGroup").style.display =
-mode === "signup" ? "block" : "none";
-
-$("forgot").style.display =
-mode === "login" ? "block" : "none";
-
-$("heading").textContent =
-mode === "login" ? "Welcome Back!" : "Create Your Account";
-
-$("subtitle").textContent =
-mode === "login"
-? "Sign in to continue your learning journey."
-: "Join Exam Pilot and start preparing today.";
-
-$("submitBtn").textContent =
-mode === "login"
-? "Login to Exam Pilot"
-: "Create My Account";
-
-$("password").autocomplete =
-mode === "login" ? "current-password" : "new-password";
-
-$("password").value = "";
 $("password").type = "password";
 
-$("togglePassword").setAttribute("aria-label","Show password");
-$("togglePassword").setAttribute("aria-pressed","false");
+$("togglePassword").setAttribute(
+"aria-label","Show password"
+);
+
+$("togglePassword").setAttribute(
+"aria-pressed","false"
+);
+
 $("togglePassword").title = "Show password";
 
 $("eyeIcon").innerHTML = `
@@ -416,16 +450,77 @@ $("eyeIcon").innerHTML = `
 <circle cx="12" cy="12" r="3"/>
 `;
 
-$("message").className = "message";
+}
+
+
+/* =================================
+   LOGIN / SIGNUP MODE
+================================= */
+
+function setMode(nextMode){
+
+if(isSubmitting || isRedirecting) return;
+
+mode = nextMode;
+
+$("loginTab").classList.toggle(
+"active",mode === "login"
+);
+
+$("signupTab").classList.toggle(
+"active",mode === "signup"
+);
+
+$("nameGroup").style.display =
+mode === "signup" ? "block" : "none";
+
+$("fullName").required = mode === "signup";
+
+$("forgot").style.display =
+mode === "login" ? "block" : "none";
+
+$("heading").textContent =
+mode === "login"
+? "Welcome Back!"
+: "Create Your Account";
+
+$("subtitle").textContent =
+mode === "login"
+? "Sign in to continue your learning journey."
+: "Join Exam Pilot and start preparing today.";
+
+submitBtn.textContent =
+mode === "login"
+? "Login to Exam Pilot"
+: "Create My Account";
+
+$("password").autocomplete =
+mode === "login"
+? "current-password"
+: "new-password";
+
+$("password").value = "";
+$("fullName").value = "";
+
+resetPasswordVisibility();
+clearMessage();
 
 }
 
-$("loginTab").addEventListener("click", () => setMode("login"));
-$("signupTab").addEventListener("click", () => setMode("signup"));
+$("loginTab").addEventListener(
+"click",()=>setMode("login")
+);
 
-/* FRIENDLY FIREBASE ERRORS */
+$("signupTab").addEventListener(
+"click",()=>setMode("signup")
+);
 
-function friendlyError(error) {
+
+/* =================================
+   FIREBASE ERROR TRANSLATION
+================================= */
+
+function friendlyError(error){
 
 const errors = {
 
@@ -454,41 +549,175 @@ const errors = {
 "Email/Password sign-in is not enabled in Firebase.",
 
 "auth/unauthorized-domain":
-"This website domain is not authorized in Firebase."
+"This website domain is not authorized in Firebase.",
+
+"auth/invalid-api-key":
+"Firebase configuration is incorrect.",
+
+"auth/internal-error":
+"An internal authentication error occurred. Please try again."
 
 };
 
-return errors[error.code] || "Something went wrong. Please try again.";
+return errors[error.code] ||
+"Something went wrong. Please try again.";
 
 }
 
-/* ACCOUNT CREATION AND LOGIN */
 
-$("authForm").addEventListener("submit", async event => {
+/* =================================
+   BUTTON LOADING STATE
+================================= */
+
+function setLoading(loading){
+
+submitBtn.disabled = loading;
+
+if(loading){
+
+submitBtn.textContent = "Please wait...";
+
+}else{
+
+submitBtn.textContent =
+mode === "login"
+? "Login to Exam Pilot"
+: "Create My Account";
+
+}
+
+}
+
+
+/* =================================
+   AUTHENTICATION INITIALIZATION
+================================= */
+
+let authReadyResolve;
+
+const authReady = new Promise(resolve=>{
+authReadyResolve = resolve;
+});
+
+async function initializeAuthentication(){
+
+try{
+
+await setPersistence(
+auth,
+browserLocalPersistence
+);
+
+let firstStateReceived = false;
+
+onAuthStateChanged(auth,user=>{
+
+initialUser = user;
+
+if(!firstStateReceived){
+
+firstStateReceived = true;
+authReadyResolve(user);
+
+}
+
+/*
+Do not redirect while the user
+is actively submitting the form.
+*/
+
+if(user && !isSubmitting){
+
+redirectToHome();
+
+}
+
+});
+
+}catch(error){
+
+console.error("Authentication initialization error:",error);
+
+authReadyResolve(null);
+
+showMessage(
+"Unable to initialize authentication. Check your connection and try again.",
+"error"
+);
+
+}
+
+}
+
+initializeAuthentication();
+
+
+/* =================================
+   LOGIN AND ACCOUNT CREATION
+================================= */
+
+form.addEventListener("submit",async event=>{
 
 event.preventDefault();
+
+if(isSubmitting || isRedirecting) return;
 
 const email = $("email").value.trim();
 const password = $("password").value;
 const name = $("fullName").value.trim();
 
-if (mode === "signup" && !name) {
-showMessage("Please enter your full name.", "error");
+if(mode === "signup" && !name){
+
+showMessage(
+"Please enter your full name.",
+"error"
+);
+
 return;
+
 }
 
-$("submitBtn").disabled = true;
-$("submitBtn").textContent = "Please wait...";
+if(password.length < 6){
 
-try {
+showMessage(
+"Your password must contain at least 6 characters.",
+"error"
+);
 
-if (mode === "signup") {
+return;
+
+}
+
+isSubmitting = true;
+setLoading(true);
+clearMessage();
+
+try{
+
+/* Wait for Firebase's initial session check */
+
+const existingUser = await authReady;
+
+if(existingUser){
+
+redirectToHome();
+return;
+
+}
+
+/* CREATE ACCOUNT */
+
+if(mode === "signup"){
 
 const credential =
-await createUserWithEmailAndPassword(auth, email, password);
+await createUserWithEmailAndPassword(
+auth,
+email,
+password
+);
 
-await updateProfile(credential.user, {
-displayName: name
+await updateProfile(credential.user,{
+displayName:name
 });
 
 showMessage(
@@ -496,9 +725,15 @@ showMessage(
 "success"
 );
 
-} else {
+/* LOGIN */
 
-await signInWithEmailAndPassword(auth, email, password);
+}else{
+
+await signInWithEmailAndPassword(
+auth,
+email,
+password
+);
 
 showMessage(
 "Login successful! Redirecting...",
@@ -507,57 +742,71 @@ showMessage(
 
 }
 
-window.location.replace("index.html");
+/*
+The authentication observer is prevented
+from issuing another redirect while this
+submission is in progress.
+*/
 
-} catch (error) {
+redirectToHome();
 
-showMessage(friendlyError(error), "error");
+}catch(error){
 
-$("submitBtn").disabled = false;
+console.error("Authentication error:",error);
 
-$("submitBtn").textContent =
-mode === "login"
-? "Login to Exam Pilot"
-: "Create My Account";
+showMessage(
+friendlyError(error),
+"error"
+);
+
+isSubmitting = false;
+setLoading(false);
 
 }
 
 });
 
-/* FORGOT PASSWORD */
 
-$("forgotBtn").addEventListener("click", async () => {
+/* =================================
+   FORGOT PASSWORD
+================================= */
+
+$("forgotBtn").addEventListener("click",async()=>{
+
+if(isSubmitting || isRedirecting) return;
 
 const email = $("email").value.trim();
 
-if (!email) {
-showMessage("Enter your email address first.", "error");
-return;
-}
-
-try {
-
-await sendPasswordResetEmail(auth, email);
+if(!email){
 
 showMessage(
-"Password reset link sent. Check your email.",
+"Enter your email address first.",
+"error"
+);
+
+$("email").focus();
+return;
+
+}
+
+try{
+
+await sendPasswordResetEmail(auth,email);
+
+showMessage(
+"Password reset link sent. Check your email inbox.",
 "success"
 );
 
-} catch (error) {
+}catch(error){
 
-showMessage(friendlyError(error), "error");
+console.error("Password reset error:",error);
 
-}
+showMessage(
+friendlyError(error),
+"error"
+);
 
-});
-
-/* AUTHENTICATION STATE */
-
-onAuthStateChanged(auth, user => {
-
-if (user) {
-window.location.replace("index.html");
 }
 
 });
