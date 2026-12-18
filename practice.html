@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#030b29">
-<meta name="description" content="Choose your examination, subjects and practice settings on Exam Pilot.">
 <title>Practice Centre | Exam Pilot</title>
 
 <style>
@@ -124,10 +123,6 @@ select:disabled{opacity:.5;cursor:not-allowed}
   border-top-color:#00ed8b;border-radius:50%;margin:0 auto 15px;
   animation:spin .8s linear infinite
 }
-.auth-error-button{
-  margin-top:18px;padding:12px 20px;border:0;border-radius:10px;
-  background:#00ed8b;color:#002e22;font-weight:bold
-}
 @keyframes spin{to{transform:rotate(360deg)}}
 body.auth-checked #authLoading{display:none}
 @media(max-width:520px){
@@ -147,11 +142,11 @@ body.auth-checked #authLoading{display:none}
 
 <body>
 
-<div id="authLoading" role="status" aria-live="polite">
+<div id="authLoading">
   <div>
     <div class="auth-spinner"></div>
     <strong>EXAM PILOT</strong>
-    <p id="authLoadingMessage">Checking your sign-in session. Please wait...</p>
+    <p>Checking your sign-in session. Please wait...</p>
   </div>
 </div>
 
@@ -165,7 +160,7 @@ body.auth-checked #authLoading{display:none}
       <small>PRACTICE. LEARN. EXCEL.</small>
     </div>
   </div>
-  <button type="button" class="back" onclick="goHome()">← Home</button>
+  <button class="back" onclick="goHome()">← Home</button>
 </header>
 
 <section class="intro">
@@ -295,7 +290,7 @@ body.auth-checked #authLoading{display:none}
   <div class="summary-row"><span>Difficulty</span><strong id="sumDifficulty">All Levels</strong></div>
   <div class="summary-row"><span>Year</span><strong id="sumYear">All Available Years</strong></div>
   <div class="summary-row"><span>Duration</span><strong id="sumDuration">No time limit</strong></div>
-  <button type="button" class="start" id="startButton" onclick="startExam()">🚀 START EXAMINATION</button>
+  <button class="start" id="startButton" onclick="startExam()">🚀 START EXAMINATION</button>
   <p class="help" style="text-align:center;margin-top:13px">Your selected settings will be transferred to the examination engine.</p>
 </section>
 
@@ -306,7 +301,7 @@ body.auth-checked #authLoading{display:none}
 </footer>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="toast" id="toast"></div>
 
 <script>
 "use strict";
@@ -316,7 +311,7 @@ const MAX_SUBJECTS = 4;
 let selectedExam = "JAMB";
 let selectedSubjects = ["English Language"];
 let selectedMode = "practice";
-let toastTimer = null;
+let toastTimer;
 
 /* SUBJECT CATALOGUE */
 const SUBJECTS = {
@@ -415,11 +410,9 @@ const TOPICS = {
 function notify(message,error=false){
   const toast=document.getElementById("toast");
   if(!toast)return;
-
   toast.textContent=message;
   toast.classList.toggle("error",error);
   toast.classList.add("show");
-
   clearTimeout(toastTimer);
   toastTimer=setTimeout(()=>toast.classList.remove("show"),2800);
 }
@@ -431,14 +424,10 @@ function goHome(){
 
 /* EXAMINATION SELECTION */
 function chooseExam(button){
-  if(!button || !SUBJECTS[button.dataset.exam])return;
-
   selectedExam=button.dataset.exam;
-
   document.querySelectorAll(".exam-card").forEach(card=>{
     card.classList.toggle("selected",card===button);
   });
-
   renderSubjects();
   updateSummary();
   notify(selectedExam+" selected.");
@@ -464,7 +453,6 @@ function renderSubjects(){
     button.dataset.subject=name;
     button.textContent=name;
     button.classList.toggle("selected",selectedSubjects.includes(name));
-    button.setAttribute("aria-pressed",String(selectedSubjects.includes(name)));
     button.addEventListener("click",()=>chooseSubject(button));
     container.appendChild(button);
   });
@@ -482,24 +470,18 @@ function chooseSubject(button){
       notify("At least 1 subject must remain selected.",true);
       return;
     }
-
     selectedSubjects=selectedSubjects.filter(s=>s!==subjectName);
+    button.classList.remove("selected");
     notify(subjectName+" removed ("+selectedSubjects.length+"/"+MAX_SUBJECTS+").");
   }else{
     if(selectedSubjects.length>=MAX_SUBJECTS){
       notify("You can combine up to "+MAX_SUBJECTS+" subjects at a time.",true);
       return;
     }
-
     selectedSubjects.push(subjectName);
+    button.classList.add("selected");
     notify(subjectName+" added ("+selectedSubjects.length+"/"+MAX_SUBJECTS+").");
   }
-
-  document.querySelectorAll(".subject-option").forEach(item=>{
-    const isSelected=selectedSubjects.includes(item.dataset.subject);
-    item.classList.toggle("selected",isSelected);
-    item.setAttribute("aria-pressed",String(isSelected));
-  });
 
   renderTopics();
   updateSummary();
@@ -512,7 +494,6 @@ function renderTopics(){
   const primarySubject=selectedSubjects[0];
   const topics=selectedSubjects.length===1?(TOPICS[primarySubject]||[]):[];
 
-  /* Reset the topic whenever the subject combination changes. */
   select.innerHTML="";
 
   const allOption=document.createElement("option");
@@ -527,8 +508,6 @@ function renderTopics(){
     select.appendChild(option);
   });
 
-  select.value="all";
-
   if(selectedSubjects.length>1){
     help.textContent="Combined subject mode ("+selectedSubjects.join(", ")+") uses All Topics across selected subjects.";
   }else{
@@ -542,21 +521,16 @@ function renderTopics(){
 
 /* MODE SELECTION */
 function chooseMode(button){
-  if(!button)return;
-
   selectedMode=button.dataset.mode;
-
   document.querySelectorAll(".mode").forEach(item=>{
     item.classList.toggle("selected",item===button);
-    item.setAttribute("aria-pressed",String(item===button));
   });
 
   const durationField=document.getElementById("durationField");
   const durationSelect=document.getElementById("duration");
 
-  const timed=selectedMode==="timed";
-  durationField.style.opacity=timed?"1":".55";
-  durationSelect.disabled=!timed;
+  durationField.style.opacity=selectedMode==="timed"?"1":".55";
+  durationSelect.disabled=selectedMode!=="timed";
 
   updateSummary();
 }
@@ -581,8 +555,8 @@ function updateSummary(){
     :(topic?.selectedOptions[0]?.textContent||"All Topics"));
   setText("sumMode",selectedMode==="practice"?"Practice Mode":"Timed CBT Mode");
   setText("sumCount",count.value);
-  setText("sumDifficulty",difficulty.selectedOptions[0]?.textContent||"All Levels");
-  setText("sumYear",year.selectedOptions[0]?.textContent||"All Available Years");
+  setText("sumDifficulty",difficulty.selectedOptions[0].textContent);
+  setText("sumYear",year.selectedOptions[0].textContent);
   setText("sumDuration",selectedMode==="practice"
     ?"No time limit":duration.value+" Minutes");
 }
@@ -637,13 +611,13 @@ function startExam(){
   try{
     sessionStorage.setItem("examPilotConfig",JSON.stringify(configuration));
   }catch(error){
-    console.error("Could not save examination configuration:",error);
     button.disabled=false;
     button.textContent="🚀 START EXAMINATION";
     notify("Your browser could not save the examination settings. Please enable site storage and try again.",true);
     return;
   }
 
+  /* The Exam Pilot CBT page is cbt.html */
   window.location.href="cbt.html";
 }
 
@@ -655,9 +629,8 @@ function initialise(){
 
     if(requestedSubject){
       const match=Object.values(SUBJECTS).flat().find(subject=>
-        subject.toLowerCase()===requestedSubject.trim().toLowerCase()
+        subject.toLowerCase()===requestedSubject.toLowerCase()
       );
-
       if(match)selectedSubjects=[match];
     }
   }catch(error){
@@ -668,15 +641,11 @@ function initialise(){
   updateSummary();
 
   const durationEl=document.getElementById("duration");
-  durationEl.disabled=true;
+  durationEl.disabled=selectedMode!=="timed";
   document.getElementById("durationField").style.opacity=".55";
 }
 
-if(document.readyState==="loading"){
-  document.addEventListener("DOMContentLoaded",initialise,{once:true});
-}else{
-  initialise();
-}
+document.addEventListener("DOMContentLoaded",initialise);
 </script>
 
 <!-- FIREBASE AUTHENTICATION GUARD -->
@@ -696,11 +665,11 @@ import {
 
 /*
   IMPORTANT:
-  This configuration must be identical to the Firebase
-  configuration used by index.html and auth.html.
+  These settings must match the Firebase configuration
+  used by index.html and auth.html.
 */
 const firebaseConfig={
-  apiKey:"AIzaSyD05LRLDK3x4EohzvGFNTwC0PeaF50HoaE",
+  apiKey:"AIzaSyD05LRLDK3x4EohzvGFNTwP0eaF50HoaE",
   authDomain:"exam-pilot-51fbe.firebaseapp.com",
   projectId:"exam-pilot-51fbe",
   storageBucket:"exam-pilot-51fbe.firebasestorage.app",
@@ -709,121 +678,78 @@ const firebaseConfig={
 };
 
 const loadingScreen=document.getElementById("authLoading");
-const loadingMessage=document.getElementById("authLoadingMessage");
 
-let redirecting=false;
-let authListenerStarted=false;
-
-/* Show the loading screen message. */
-function setLoadingMessage(message){
-  if(loadingMessage)loadingMessage.textContent=message;
-}
-
-/* Remove the loading screen after Firebase confirms the user. */
 function finishAuthCheck(){
   document.body.classList.add("auth-checked");
 }
 
-/* Display an authentication error instead of leaving an endless spinner. */
 function showAuthError(error){
   console.error("Exam Pilot authentication error:",error);
-
-  if(!loadingScreen)return;
-
-  loadingScreen.innerHTML=`
-    <div>
-      <strong>Unable to verify your sign-in</strong>
-      <p style="color:#a9bddc;font-size:13px;margin-top:10px">
-        Please check your internet connection and try again.
-      </p>
-      <button type="button" class="auth-error-button" id="authRetryButton">
-        Try Again
-      </button>
-    </div>`;
-
-  const retryButton=document.getElementById("authRetryButton");
-
-  if(retryButton){
-    retryButton.addEventListener("click",()=>{
-      window.location.reload();
-    });
+  if(loadingScreen){
+    loadingScreen.innerHTML=`
+      <div>
+        <strong>Unable to verify your sign-in</strong>
+        <p>Please check your internet connection and reload this page.</p>
+        <button onclick="location.reload()" style="
+          margin-top:18px;padding:12px 20px;border:0;border-radius:10px;
+          background:#00ed8b;color:#002e22;font-weight:bold">
+          Try Again
+        </button>
+      </div>`;
   }
 }
 
-/*
-  Preserve the complete destination, including subject parameters.
-  This allows auth.html to send the user back to the exact page
-  they originally requested.
-*/
-function getPracticeReturnUrl(){
-  return "practice.html"+window.location.search+window.location.hash;
-}
-
-/*
-  Redirect only once. This prevents multiple Firebase state
-  notifications from triggering repeated redirects.
-*/
-function redirectToLogin(){
-  if(redirecting)return;
-
-  redirecting=true;
-  setLoadingMessage("Taking you to sign in...");
-
-  const returnUrl=getPracticeReturnUrl();
-
-  const loginUrl="auth.html?returnUrl="+encodeURIComponent(returnUrl);
-
-  window.location.replace(loginUrl);
-}
-
-/* Firebase authentication protection */
 async function protectPracticePage(){
   try{
     /*
-      Reuse the default Firebase app if it already exists.
-      Otherwise, initialise the app using the shared config.
+      Reuse the existing Firebase app if one is already
+      initialised instead of creating a duplicate app.
     */
-    const app=getApps().length>0
-      ?getApp()
-      :initializeApp(firebaseConfig);
-
+    const app=getApps().length?getApp():initializeApp(firebaseConfig);
     const auth=getAuth(app);
 
     /*
-      Set the same local persistence used by the authentication page.
-      Wait for this operation before registering the auth listener.
+      Explicitly use the same persistent sign-in setting
+      as the homepage. Wait for it before checking the user.
     */
     await setPersistence(auth,browserLocalPersistence);
 
-    /*
-      Register the listener only once.
-      Firebase resolves the initial authentication state before
-      calling this listener with the current user or null.
-    */
-    if(authListenerStarted)return;
-    authListenerStarted=true;
+    let firstCheck=true;
 
     onAuthStateChanged(auth,user=>{
-      if(redirecting)return;
+      if(firstCheck){
+        firstCheck=false;
 
-      if(user){
-        /*
-          The user is authenticated.
-          Make the page available.
-        */
-        window.examPilotUser=user;
-        finishAuthCheck();
-      }else{
-        /*
-          Firebase has confirmed that no user is signed in.
-          Send the visitor to the login page and preserve destination.
-        */
-        redirectToLogin();
+        if(user){
+          window.examPilotUser=user;
+          finishAuthCheck();
+        }else{
+          /*
+            Firebase has now completed its initial check.
+            Only now should a genuinely signed-out visitor
+            be sent to the login page.
+          */
+          const returnUrl="practice.html"+window.location.search;
+          window.location.replace(
+            "auth.html?returnUrl="+encodeURIComponent(returnUrl)
+          );
+        }
+
+        return;
       }
 
-    },error=>{
-      showAuthError(error);
-    });
+      /*
+        If the user signs out while this page is open,
+        return them to the login page.
+      */
+      if(!user){
+        window.location.replace(
+          "auth.html?returnUrl="+encodeURIComponent("practice.html")
+        );
+      }else{
+        window.examPilotUser=user;
+      }
+    },showAuthError);
 
   }catch(error){
     showAuthError(error);
