@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="theme-color" content="#10b981">
 <title>Examination | EXAM PILOT</title>
+
+<script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+<script>
+window.MathJax = {
+ tex: {
+  inlineMath: [["$", "$"], ["\\(", "\\)"]],
+  displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+  processEscapes: true
+ },
+ options: {
+  skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+ },
+ startup: {
+  typeset: false
+ }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
 <style>
 :root {
@@ -326,6 +345,14 @@ header a {
 .marking-actions-bar {display:flex;gap:7px;margin-bottom:12px}
 .marking-actions-bar button {font-size:11px}
 .topic-row {display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed var(--border);font-size:11px}
+.marking-section-title {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ font-size:13px;
+ font-weight:800;
+ margin:12px 0 6px;
+}
 
 /* ONE QUESTION MARKING SESSION */
 .review-panel {
@@ -471,20 +498,62 @@ header a {
 }
 .ai-explanation-box {
  font-size:12px;
- line-height:1.7;
+ line-height:1.75;
  overflow-wrap:anywhere;
 }
+.ai-explanation-box p {margin:0 0 10px}
+.ai-explanation-box p:last-child {margin-bottom:0}
+.ai-explanation-box h1,
+.ai-explanation-box h2,
+.ai-explanation-box h3,
 .ai-explanation-box h4 {
  font-size:12px;
  color:var(--purple);
- margin:13px 0 5px;
+ margin:12px 0 6px;
 }
-.ai-explanation-box p {margin:6px 0}
-.ai-explanation-box ul {padding-left:19px;margin:5px 0}
-.ai-explanation-box li {margin:5px 0}
+.ai-explanation-box ul,.ai-explanation-box ol {padding-left:20px;margin:6px 0 10px}
+.ai-explanation-box li {margin:4px 0}
+.ai-explanation-box pre {
+ padding:10px;
+ overflow-x:auto;
+ background:var(--bg);
+ border-radius:8px;
+ margin:8px 0;
+}
+.ai-explanation-box code {
+ font-family:monospace;
+ background:var(--card);
+ padding:2px 5px;
+ border-radius:4px;
+}
+.ai-explanation-box pre code {background:none;padding:0}
+.ai-explanation-box table {
+ border-collapse:collapse;
+ display:block;
+ overflow-x:auto;
+ margin:8px 0;
+}
+.ai-explanation-box td,.ai-explanation-box th {
+ border:1px solid var(--border);
+ padding:7px;
+ text-align:left;
+}
+.ai-explanation-box mjx-container[jax="CHTML"][display="true"] {
+ overflow-x:auto;
+ overflow-y:hidden;
+ margin:8px 0 !important;
+ padding:3px 0;
+}
+.ai-actions-row {
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin-top:11px;
+}
 .ai-button {
- width:100%;
- padding:13px;
+ flex:1;
+ min-width:190px;
+ padding:12px 14px;
  border:0;
  border-radius:9px;
  background:#7c3aed;
@@ -492,11 +561,20 @@ header a {
  font-size:12px;
  font-weight:900;
  cursor:pointer;
- margin-top:11px;
 }
-.ai-button:disabled {opacity:.55;cursor:wait}
+.ai-button:disabled {opacity:.55;cursor:not-allowed}
+.ai-stop-button {
+ padding:12px 14px;
+ border:1px solid var(--danger);
+ border-radius:9px;
+ background:transparent;
+ color:var(--danger);
+ font-size:12px;
+ font-weight:800;
+ cursor:pointer;
+}
 .ai-retry-button {
- padding:9px 12px;
+ padding:8px 11px;
  border:1px solid #8b5cf6;
  border-radius:8px;
  background:transparent;
@@ -505,6 +583,24 @@ header a {
  font-size:11px;
  cursor:pointer;
  margin-top:10px;
+ margin-right:6px;
+}
+.typing {
+ display:flex;
+ gap:5px;
+ padding:6px 0;
+}
+.typing span {
+ width:7px;
+ height:7px;
+ background:var(--purple);
+ border-radius:50%;
+ animation:bounce .8s infinite alternate;
+}
+.typing span:nth-child(2) {animation-delay:.2s}
+.typing span:nth-child(3) {animation-delay:.4s}
+@keyframes bounce {
+ to {opacity:.3;transform:translateY(-5px)}
 }
 .review-navigation {
  display:flex;
@@ -781,8 +877,9 @@ import {
 "use strict";
 
 const CONFIG_KEY = "examPilotConfig";
+const WORKER_URL = "https://exam-pilot-ai.owodunnimubarak7.workers.dev";
+const AI_CACHE_KEY = "exam_pilot_ai_cache_v2";
 const OPTION_LETTERS = ["A","B","C","D","E"];
-const POLLINATION_API_URL = "https://text.pollinations.ai/";
 
 let config = null;
 let activeSubjectsList = [];
@@ -806,9 +903,14 @@ let reviewIndices = [];
 let reviewPosition = 0;
 let aiExplanationCache = {};
 
+let aiBusy = false;
+let activeAIController = null;
+let mathJaxRetryTimer = null;
+let mathJaxAttempts = 0;
+
 try {
  aiExplanationCache = JSON.parse(
-  localStorage.getItem("exam_pilot_ai_cache") || "{}"
+  localStorage.getItem(AI_CACHE_KEY) || "{}"
  );
 } catch {
  aiExplanationCache = {};
@@ -833,6 +935,7 @@ function toggleDarkMode() {
 }
 
 function returnToPractice() {
+ cancelActiveAIStream();
  window.location.href = "practice.html";
 }
 
@@ -936,6 +1039,119 @@ function getNextSubjectName(subject) {
  if (index < 0 || index >= activeSubjectsList.length-1) return null;
 
  return activeSubjectsList[index+1];
+}
+
+/* SAFE MARKDOWN + MATHJAX (FROM AI.html) */
+
+function normalizeMathDelimiters(text) {
+ return String(text || "")
+  .replace(/^\s*\[\s*$/gm, "$$")
+  .replace(/^\s*\]\s*$/gm, "$$");
+}
+
+function protectMath(text) {
+ const blocks = [];
+ const token = idx => `@@EP_MATH_${idx}@@`;
+
+ const codeBlocks = [];
+ let working = normalizeMathDelimiters(text).replace(
+  /```[\s\S]*?```|`[^`\n]+`/g,
+  match => {
+   const i = codeBlocks.length;
+   codeBlocks.push(match);
+   return `@@EP_CODE_${i}@@`;
+  }
+ );
+
+ working = working.replace(
+  /(\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\])/g,
+  match => {
+   const i = blocks.length;
+   blocks.push(match);
+   return token(i);
+  }
+ );
+
+ working = working.replace(
+  /(\\\([\s\S]+?\\\)|(?<!\$)\$(?!\s|\d)[^$\n]+?(?<!\s)\$)/g,
+  match => {
+   const i = blocks.length;
+   blocks.push(match);
+   return token(i);
+  }
+ );
+
+ working = working.replace(/@@EP_CODE_(\d+)@@/g, (_, i) => codeBlocks[Number(i)]);
+
+ return { text: working, blocks };
+}
+
+function restoreMath(html, blocks) {
+ if (!blocks.length) return html;
+ return html.replace(/@@EP_MATH_(\d+)@@/g, (_, i) => {
+  const raw = blocks[Number(i)] || "";
+  return escapeHTML(raw);
+ });
+}
+
+function renderMarkdown(text) {
+ const { text: protectedText, blocks } = protectMath(text || "");
+
+ if (
+  typeof marked !== "undefined" &&
+  typeof marked.parse === "function"
+ ) {
+  const html = marked.parse(protectedText, {
+   gfm:true,
+   breaks:true
+  });
+
+  const restored = restoreMath(html, blocks);
+
+  if (
+   typeof DOMPurify !== "undefined" &&
+   typeof DOMPurify.sanitize === "function"
+  ) {
+   return DOMPurify.sanitize(restored, {
+    ADD_TAGS: ["mjx-container", "svg", "g", "path", "rect", "use"],
+    ADD_ATTR: ["jax", "display", "viewBox", "d", "fill", "stroke", "transform", "aria-hidden"]
+   });
+  }
+
+  return restored;
+ }
+
+ return restoreMath(escapeHTML(protectedText).replace(/\n/g,"<br>"), blocks);
+}
+
+async function typesetMath(target) {
+ if (!target) return;
+
+ const mjx = window.MathJax;
+ if (!mjx || typeof mjx.typesetPromise !== "function") {
+  if (mathJaxAttempts < 40) {
+   mathJaxAttempts += 1;
+   clearTimeout(mathJaxRetryTimer);
+   mathJaxRetryTimer = setTimeout(() => {
+    typesetMath(target);
+   }, 250);
+  }
+  return;
+ }
+
+ mathJaxAttempts = 0;
+
+ try {
+  if (mjx.startup && mjx.startup.promise) {
+   await mjx.startup.promise;
+  }
+  if (typeof mjx.typesetClear === "function") {
+   mjx.typesetClear([target]);
+  }
+  await mjx.typesetPromise([target]);
+ } catch (err) {
+  console.warn("MathJax typeset warning:", err);
+ }
 }
 
 /* SUBJECT NAVIGATION */
@@ -1089,7 +1305,6 @@ async function initialiseExam() {
 
   const requestedCount = Math.max(1,Number(config.questions)||30);
 
-  // Allocate questions fairly without exceeding the requested count.
   const selectedBuckets = buckets.map(bucket => ({
    ...bucket,
    selected:[]
@@ -1097,7 +1312,6 @@ async function initialiseExam() {
 
   let remaining = requestedCount;
 
-  // Round-robin allocation prevents one subject from consuming the entire exam.
   while (remaining > 0) {
    let added = false;
 
@@ -1203,8 +1417,8 @@ function renderActiveQuestion() {
   yearBadge.classList.add("hidden");
  }
 
- document.getElementById("q-text").textContent =
-  `${number.indexInSubject}. ${item.q}`;
+ const qText = document.getElementById("q-text");
+ qText.textContent = `${number.indexInSubject}. ${item.q}`;
 
  const grid = document.getElementById("options-grid");
  grid.innerHTML = "";
@@ -1227,6 +1441,8 @@ function renderActiveQuestion() {
 
   grid.appendChild(button);
  });
+
+ typesetMath(document.getElementById("quiz-box"));
 
  document.getElementById("prev-btn").disabled = currentQ===0;
  document.getElementById("next-btn").disabled = currentQ===questions.length-1;
@@ -1600,7 +1816,14 @@ function renderTopicBreakdown() {
 
 /* ONE QUESTION REVIEW SYSTEM */
 
+function cancelActiveAIStream() {
+ if (aiBusy && activeAIController) {
+  activeAIController.abort();
+ }
+}
+
 function filterReviews(type,button) {
+ cancelActiveAIStream();
  reviewFilter=type;
 
  document.querySelectorAll(".filter-tab").forEach(item=>{
@@ -1640,6 +1863,7 @@ function navigateReview(step) {
 
  if (target<0||target>=reviewIndices.length) return;
 
+ cancelActiveAIStream();
  reviewPosition=target;
  renderSingleReview();
  renderReviewNavigator();
@@ -1651,6 +1875,7 @@ function navigateReview(step) {
 function jumpToReview(position) {
  if (position<0||position>=reviewIndices.length) return;
 
+ cancelActiveAIStream();
  reviewPosition=position;
  renderSingleReview();
  renderReviewNavigator();
@@ -1680,6 +1905,19 @@ function renderReviewNavigator() {
   item.onclick=()=>jumpToReview(position);
 
   grid.appendChild(item);
+ });
+}
+
+function getAICacheKey(index) {
+ const q = questions[index];
+ return JSON.stringify({
+  subject:q.subjectLabel,
+  topic:q.topic,
+  question:q.q,
+  options:q.options,
+  correct:q.correct,
+  explanation:q.exp,
+  userAnswer:userAnswers[index]
  });
 }
 
@@ -1731,7 +1969,6 @@ function renderSingleReview() {
 
  card.append(top,question);
 
- // Display the options individually with clear marking.
  q.options.forEach((option,index)=>{
   const row=document.createElement("div");
   row.className="review-option";
@@ -1798,7 +2035,6 @@ function renderSingleReview() {
  summary.append(yourBox,correctBox);
  card.appendChild(summary);
 
- // Existing question-bank explanation.
  const explanation=document.createElement("div");
  explanation.className="explanation-box";
 
@@ -1812,7 +2048,7 @@ function renderSingleReview() {
  explanation.append(explanationTitle,explanationText);
  card.appendChild(explanation);
 
- // Pilot AI panel: explanation is generated ONLY after button click.
+ /* PILOT AI PANEL (WORKER + SSE STREAMING + MARKDOWN + MATHJAX) */
  const aiPanel=document.createElement("div");
  aiPanel.className="ai-panel";
 
@@ -1829,7 +2065,7 @@ function renderSingleReview() {
  aiName.textContent="PILOT AI";
 
  const aiSubtitle=document.createElement("small");
- aiSubtitle.textContent="Your personal examination learning assistant";
+ aiSubtitle.textContent="Streaming tutor via Exam Pilot Worker • Markdown & LaTeX enabled";
 
  aiTitle.append(aiName,aiSubtitle);
  aiHeader.append(aiIcon,aiTitle);
@@ -1845,18 +2081,43 @@ function renderSingleReview() {
  aiContent.className="ai-explanation-box";
  aiContent.id=`ai-explanation-${globalIndex}`;
 
+ const actionsRow=document.createElement("div");
+ actionsRow.className="ai-actions-row";
+
+ const cacheKey = getAICacheKey(globalIndex);
+ const cachedAnswer = aiExplanationCache[cacheKey];
+
  const aiButton=document.createElement("button");
  aiButton.className="ai-button";
- aiButton.textContent="✦ Get Pilot AI Explanation";
+ aiButton.textContent = cachedAnswer
+  ? "↻ Regenerate Pilot AI Explanation"
+  : "✦ Get Pilot AI Explanation";
 
- aiButton.onclick=()=>fetchAIExplanation(globalIndex,aiContent,aiButton);
+ const stopButton=document.createElement("button");
+ stopButton.className="ai-stop-button hidden";
+ stopButton.textContent="■ Stop";
+ stopButton.onclick=()=>cancelActiveAIStream();
 
- aiBody.append(intro,aiContent,aiButton);
+ aiButton.onclick=()=>fetchAIExplanation(
+  globalIndex,
+  aiContent,
+  aiButton,
+  stopButton,
+  { forceRegenerate: Boolean(aiExplanationCache[cacheKey]) }
+ );
+
+ actionsRow.append(aiButton,stopButton);
+ aiBody.append(intro,aiContent,actionsRow);
  aiPanel.append(aiHeader,aiBody);
 
- card.appendChild(aiPanel);
+ if (cachedAnswer) {
+  renderAIAnswer(aiContent,cachedAnswer);
+ }
 
+ card.appendChild(aiPanel);
  container.appendChild(card);
+
+ typesetMath(card);
 
  document.getElementById("review-position").textContent=
   `Question ${reviewPosition+1} of ${reviewIndices.length}`;
@@ -1874,7 +2135,7 @@ function renderSingleReview() {
   reviewPosition===reviewIndices.length-1?"End of Review":"Next →";
 }
 
-/* PILOT AI EXPLANATION */
+/* PILOT AI STREAMING LOGIC (FROM AI.html) */
 
 function buildAIPrompt(q,userAnswer) {
  const options=q.options.map((option,index)=>
@@ -1886,10 +2147,6 @@ function buildAIPrompt(q,userAnswer) {
   :`${OPTION_LETTERS[userAnswer]||userAnswer+1}. ${q.options[userAnswer]}`;
 
  return `
-You are Pilot AI, the expert educational tutor inside Exam Pilot, a Nigerian examination preparation platform.
-
-Your job is to teach the student, not merely state the answer.
-
 SUBJECT: ${q.subjectLabel}
 TOPIC: ${q.topic}
 QUESTION: ${q.q}
@@ -1910,145 +2167,240 @@ INSTRUCTIONS:
 1. Carefully analyse the question and the supplied answer key.
 2. Explain what the question is asking in simple, student-friendly language.
 3. Explain in detail why the verified correct option is correct.
-4. Explain separately why option A is correct or incorrect.
-5. Explain separately why option B is correct or incorrect.
-6. Explain separately why option C is correct or incorrect.
-7. Explain separately why option D is correct or incorrect.
-8. If there is an option E, explain it too.
-9. Clearly identify the student's mistake, if the student selected a wrong answer.
-10. Give a simple key concept the student should remember.
-11. Give one useful examination tip for similar questions.
-12. Use accurate subject knowledge and Nigerian examination standards.
-13. Never invent facts or pretend an uncertain answer is verified.
-14. If the supplied correct answer appears inconsistent with the question, clearly flag that the answer key needs verification instead of blindly supporting it.
-15. Keep the explanation detailed but easy to understand.
+4. Explain separately why each option (A–E as applicable) is correct or incorrect.
+5. Clearly identify the student's mistake if they selected a wrong answer.
+6. Give a simple key concept to remember and one practical Nigerian examination tip.
+7. If the supplied answer key appears inconsistent with the question, flag that it needs verification.
+8. Use clear Markdown headings and LaTeX math formatting where helpful.
 
 Use these headings:
-WHAT THE QUESTION MEANS
-WHY THE CORRECT ANSWER IS CORRECT
-OPTION-BY-OPTION BREAKDOWN
-YOUR ANSWER ANALYSIS
-KEY CONCEPT TO REMEMBER
-PILOT AI EXAM TIP
-
-Return a well-structured explanation in plain text with clear headings.
+### What the Question Means
+### Why the Correct Answer Is Correct
+### Option-by-Option Breakdown
+### Your Answer Analysis
+### Key Concept to Remember
+### Pilot AI Exam Tip
  `;
 }
 
-async function fetchAIExplanation(index,container,button) {
+async function readAIStream(response,onText) {
+ if (!response.body) {
+  throw new Error("The server did not provide a response stream.");
+ }
+
+ const reader = response.body.getReader();
+ const decoder = new TextDecoder();
+
+ let buffer = "";
+ let fullText = "";
+ let streamError = null;
+
+ function processEvent(eventText) {
+  const lines = eventText.split(/\r?\n/);
+
+  for (const line of lines) {
+   if (!line.startsWith("data:")) continue;
+
+   const data = line.slice(5).trim();
+   if (!data || data === "[DONE]") continue;
+
+   let parsed;
+   try {
+    parsed = JSON.parse(data);
+   } catch {
+    continue;
+   }
+
+   if (parsed.error) {
+    streamError = new Error(
+     parsed.error.message ||
+     parsed.error ||
+     "AI provider returned an error."
+    );
+    continue;
+   }
+
+   const choice = parsed.choices?.[0];
+   const piece = choice?.delta?.content ?? choice?.message?.content;
+
+   if (typeof piece === "string" && piece) {
+    fullText += piece;
+    onText(fullText);
+   } else if (Array.isArray(piece)) {
+    for (const part of piece) {
+     if (part.type === "text" && part.text) {
+      fullText += part.text;
+     }
+    }
+    onText(fullText);
+   }
+  }
+ }
+
+ while (true) {
+  const {value,done} = await reader.read();
+  if (done) break;
+
+  buffer += decoder.decode(value,{stream:true});
+  const events = buffer.split(/\r?\n\r?\n/);
+  buffer = events.pop() || "";
+
+  for (const event of events) {
+   processEvent(event);
+  }
+
+  if (streamError) {
+   await reader.cancel().catch(()=>{});
+   throw streamError;
+  }
+ }
+
+ buffer += decoder.decode();
+ if (buffer.trim()) {
+  processEvent(buffer);
+ }
+
+ if (streamError) throw streamError;
+
+ return fullText;
+}
+
+async function fetchAIExplanation(index,container,button,stopButton,options={}) {
  const q=questions[index];
+ if (!q||!container||!button||aiBusy) return;
 
- if (!q||!container||!button) return;
+ const cacheKey = getAICacheKey(index);
 
- const cacheKey=JSON.stringify({
-  subject:q.subjectLabel,
-  topic:q.topic,
-  question:q.q,
-  options:q.options,
-  correct:q.correct,
-  explanation:q.exp,
-  userAnswer:userAnswers[index]
- });
-
- if (aiExplanationCache[cacheKey]) {
+ if (!options.forceRegenerate && aiExplanationCache[cacheKey]) {
   renderAIAnswer(container,aiExplanationCache[cacheKey]);
   button.textContent="↻ Regenerate Pilot AI Explanation";
   return;
  }
 
- button.disabled=true;
- button.textContent="⏳ Pilot AI is thinking...";
+ aiBusy = true;
+ activeAIController = new AbortController();
 
- container.innerHTML=
-  "<p style='color:var(--purple);padding:8px 0'>Pilot AI is analysing the question and every answer option. Please wait...</p>";
+ button.disabled = true;
+ button.textContent = "⏳ Pilot AI is streaming...";
+ if (stopButton) stopButton.classList.remove("hidden");
+
+ container.innerHTML =
+  '<div class="typing"><span></span><span></span><span></span></div>';
 
  try {
-  const response=await fetch(POLLINATION_API_URL,{
+  const response = await fetch(WORKER_URL,{
    method:"POST",
-   headers:{"Content-Type":"application/json"},
+   headers:{
+    "Content-Type":"application/json",
+    "Accept":"text/event-stream"
+   },
    body:JSON.stringify({
     messages:[
      {
       role:"system",
-      content:"You are Pilot AI, an accurate, patient and highly knowledgeable Nigerian examination tutor. Follow the user's requested structure carefully."
+      content:"You are Pilot AI, an accurate, patient and knowledgeable Nigerian examination tutor inside Exam Pilot. Teach step by step and follow the requested Markdown headings."
      },
      {
       role:"user",
       content:buildAIPrompt(q,userAnswers[index])
      }
     ],
-    model:"openai"
-   })
+    stream:true
+   }),
+   signal:activeAIController.signal
   });
 
   if (!response.ok) {
-   throw new Error(`AI service returned status ${response.status}`);
+   let detail = "";
+   try {
+    const data = await response.json();
+    detail = data.error || data.details || data.message || "";
+   } catch {
+    detail = await response.text().catch(()=>"");
+   }
+   throw new Error(
+    `Worker returned HTTP ${response.status}. ` +
+    (detail || "Check your Cloudflare Worker configuration.")
+   );
   }
 
-  const answer=(await response.text()).trim();
+  const contentType = response.headers.get("content-type") || "";
+  if (contentType.includes("application/json")) {
+   const data = await response.json();
+   if (data.error) throw new Error(data.error);
+   throw new Error("Worker returned JSON instead of a streaming AI response.");
+  }
 
-  if (!answer) throw new Error("The AI returned an empty explanation.");
+  const answer = await readAIStream(response,partialText => {
+   container.innerHTML = renderMarkdown(partialText);
+  });
 
-  aiExplanationCache[cacheKey]=answer;
+  if (!answer.trim()) {
+   throw new Error("Pilot AI returned an empty explanation.");
+  }
 
+  aiExplanationCache[cacheKey] = answer;
   try {
-   localStorage.setItem("exam_pilot_ai_cache",JSON.stringify(aiExplanationCache));
-  } catch(error) {
+   localStorage.setItem(AI_CACHE_KEY,JSON.stringify(aiExplanationCache));
+  } catch (error) {
    console.warn("AI cache could not be saved:",error);
   }
 
   renderAIAnswer(container,answer);
   button.textContent="↻ Regenerate Pilot AI Explanation";
 
- } catch(error) {
-  console.error("Pilot AI explanation error:",error);
-
-  container.innerHTML=
-   "<p style='color:var(--danger)'>Pilot AI could not generate the explanation. Check your internet connection and try again.</p>";
-
-  button.textContent="↻ Try Pilot AI Again";
-
+ } catch (error) {
+  if (error.name === "AbortError") {
+   if (aiExplanationCache[cacheKey]) {
+    renderAIAnswer(container,aiExplanationCache[cacheKey]);
+    button.textContent="↻ Regenerate Pilot AI Explanation";
+   } else {
+    container.innerHTML =
+     "<p style='color:var(--gray)'>Explanation generation was cancelled.</p>";
+    button.textContent="✦ Get Pilot AI Explanation";
+   }
+  } else {
+   console.error("Pilot AI explanation error:",error);
+   container.innerHTML =
+    `<p style='color:var(--danger)'>${escapeHTML(error.message || "Pilot AI could not generate the explanation. Check your connection and try again.")}</p>`;
+   button.textContent="↻ Try Pilot AI Again";
+  }
  } finally {
-  button.disabled=false;
+  aiBusy = false;
+  activeAIController = null;
+  button.disabled = false;
+  if (stopButton) stopButton.classList.add("hidden");
  }
 }
 
 function renderAIAnswer(container,answer) {
  container.innerHTML="";
 
- const wrapper=document.createElement("div");
- wrapper.className="ai-explanation-box";
+ const content=document.createElement("div");
+ content.innerHTML=renderMarkdown(answer);
+ container.appendChild(content);
 
- // Safely render the AI response as text, preserving line breaks.
- const paragraphs=String(answer).split(/\n+/);
+ typesetMath(content);
 
- paragraphs.forEach(line=>{
-  const trimmed=line.trim();
-  if (!trimmed) return;
-
-  const heading=trimmed.replace(/^#+\s*/,"");
-
-  if (
-   /^WHAT THE QUESTION MEANS|^WHY THE CORRECT ANSWER|^OPTION-BY-OPTION|^YOUR ANSWER ANALYSIS|^KEY CONCEPT|^PILOT AI EXAM TIP/i.test(heading)
-  ) {
-   const h=document.createElement("h4");
-   h.textContent=heading.replace(/\*\*/g,"");
-   wrapper.appendChild(h);
-  } else {
-   const p=document.createElement("p");
-   p.textContent=trimmed.replace(/\*\*/g,"").replace(/^[-*]\s*/,"• ");
-   wrapper.appendChild(p);
+ const copyBtn=document.createElement("button");
+ copyBtn.className="ai-retry-button";
+ copyBtn.textContent="Copy";
+ copyBtn.onclick=async ()=>{
+  try {
+   await navigator.clipboard.writeText(answer);
+   copyBtn.textContent="Copied!";
+   setTimeout(()=>{copyBtn.textContent="Copy";},1300);
+  } catch {
+   copyBtn.textContent="Copy unavailable";
   }
- });
+ };
 
- container.appendChild(wrapper);
+ const speakBtn=document.createElement("button");
+ speakBtn.className="ai-retry-button";
+ speakBtn.textContent="🔊 Listen to explanation";
+ speakBtn.onclick=()=>speakText(answer);
 
- const speak=document.createElement("button");
- speak.className="ai-retry-button";
- speak.textContent="🔊 Listen to explanation";
- speak.onclick=()=>speakText(answer);
-
- container.appendChild(speak);
+ container.append(copyBtn,speakBtn);
 }
 
 /* CSV EXPORT */
@@ -2102,7 +2454,12 @@ function speakText(text) {
 
  window.speechSynthesis.cancel();
 
- const utterance=new SpeechSynthesisUtterance(String(text));
+ const cleanText = String(text)
+  .replace(/[#*`]/g,"")
+  .replace(/\$\$[\s\S]+?\$\$/g," formula ")
+  .replace(/\$[^$\n]+\$/g," formula ");
+
+ const utterance=new SpeechSynthesisUtterance(cleanText);
  utterance.rate=1;
  window.speechSynthesis.speak(utterance);
 }
