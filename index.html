@@ -108,7 +108,10 @@ border-radius:40px;
 color:#fff;
 background:var(--navy2);
 box-shadow:inset 0 0 0 1px #25477c;
-text-align:left
+text-align:left;
+position:relative;
+z-index:5;
+touch-action:manipulation
 }
 
 .profile-icon{
@@ -807,7 +810,7 @@ font-weight:800
 </svg>
 </button>
 
-<button type="button" class="profile" id="profileButton" aria-label="Open student profile">
+<button type="button" class="profile" id="profileButton" onclick="openProfilePage()" aria-label="Open student profile">
 
 <span class="profile-icon">
 <svg viewBox="0 0 24 24" fill="currentColor">
@@ -1127,7 +1130,8 @@ notify("This page is not available yet.");
 return;
 }
 
-window.location.href = destination;
+const url = new URL(destination, window.location.href);
+window.location.href = url.href;
 
 }
 
@@ -1173,12 +1177,30 @@ toast.classList.remove("show");
 
 /* PROFILE NAVIGATION */
 
-function handleProfileClick() {
-go("profile");
+function openProfilePage() {
+const user = typeof window.getExamPilotUser === "function"
+  ? window.getExamPilotUser()
+  : null;
+
+const url = new URL("profile.html", window.location.href);
+
+if (user) {
+  try {
+    sessionStorage.setItem("ep_verified_uid", user.uid);
+    sessionStorage.setItem("ep_user_profile", JSON.stringify({
+      uid: user.uid,
+      displayName: user.displayName || "",
+      email: user.email || "",
+      photoURL: user.photoURL || ""
+    }));
+  } catch {}
+  url.searchParams.set("uid", user.uid);
 }
 
-document.getElementById("profileButton")
-.addEventListener("click", handleProfileClick);
+window.location.href = url.href;
+}
+
+window.openProfilePage = openProfilePage;
 
 /* BRAND KEYBOARD ACCESSIBILITY */
 
@@ -1289,6 +1311,7 @@ redirectingToLogin = true;
 
 try {
 sessionStorage.removeItem("ep_verified_uid");
+sessionStorage.removeItem("ep_user_profile");
 } catch {}
 
 const currentFile =
@@ -1300,7 +1323,7 @@ revealPage();
 return;
 }
 
-window.location.replace("auth.html");
+window.location.replace(new URL("auth.html", window.location.href).href);
 
 }
 
@@ -1314,6 +1337,12 @@ currentUser = user;
 
 try {
 sessionStorage.setItem("ep_verified_uid", user.uid);
+sessionStorage.setItem("ep_user_profile", JSON.stringify({
+uid: user.uid,
+displayName: user.displayName || "",
+email: user.email || "",
+photoURL: user.photoURL || ""
+}));
 } catch {}
 
 const name =
