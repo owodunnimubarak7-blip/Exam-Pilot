@@ -847,6 +847,8 @@ let currentChatId = null;
 let selectedImage = null;
 let busy = false;
 let activeController = null;
+let mathJaxRetryTimer = null;
+let mathJaxAttempts = 0;
 
 /* =========================================
    ERROR DISPLAY
@@ -1270,12 +1272,24 @@ async function typesetMath(target) {
 
   const mjx = window.MathJax;
   if (!mjx || typeof mjx.typesetPromise !== "function") {
+    if (mathJaxAttempts < 40) {
+      mathJaxAttempts += 1;
+      clearTimeout(mathJaxRetryTimer);
+      mathJaxRetryTimer = setTimeout(() => {
+        typesetMath(target);
+      }, 250);
+    }
     return;
   }
+
+  mathJaxAttempts = 0;
 
   try {
     if (mjx.startup && mjx.startup.promise) {
       await mjx.startup.promise;
+    }
+    if (typeof mjx.typesetClear === "function") {
+      mjx.typesetClear([target]);
     }
     await mjx.typesetPromise([target]);
   } catch (err) {
@@ -2141,6 +2155,10 @@ if (conversations.length) {
 
 renderHistory();
 renderCurrentChat();
+
+window.addEventListener("load", () => {
+  typesetMath(chatElement);
+});
 
 console.log("Pilot AI interface initialised.");
 
