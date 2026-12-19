@@ -1,4 +1,16 @@
-// tracker.js — Exam Pilot Shared Progress Tracker (CBT Practice + Study Portal)
+
+/* =========================================================
+   EXAM PILOT — SHARED STUDENT PROGRESS TRACKER
+   Version: 2.0
+   Handles:
+   - JAMB, WAEC and NECO practice
+   - CBT results
+   - Study sessions
+   - Student progress and history
+   - Multiple browser tabs
+   - Firebase authentication
+   ========================================================= */
+
 import {
   initializeApp,
   getApps
@@ -11,6 +23,10 @@ import {
   browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
+/* =========================================================
+   1. FIREBASE CONFIGURATION
+   ========================================================= */
+
 export const firebaseConfig = {
   apiKey: "AIzaSyD05LRLDK3x4EohzvGFNTCwP0eaF50HoaE",
   authDomain: "exam-pilot-51fbe.firebaseapp.com",
@@ -20,200 +36,322 @@ export const firebaseConfig = {
   appId: "1:861356898551:web:002760b4e0838fb39b7bf2"
 };
 
-const app = getApps().length > 0 ? getApps()[0] : initializeApp(firebaseConfig);
+const app = getApps().length
+  ? getApps()[0]
+  : initializeApp(firebaseConfig);
+
 export const auth = getAuth(app);
+
+/* =========================================================
+   2. STORAGE CONFIGURATION
+   ========================================================= */
 
 const PRACTICE_PREFIX = "ep_practice_";
 const STUDY_PREFIX = "ep_study_";
-const LAST_UID_KEY = "ep_last_uid";
-const SESSION_UID_KEY = "ep_verified_uid";
-const MAX_RECORDS = 300;
 
-let cachedUid = null;
-let authWaitPromise = null;
+const MAX_RECORDS = 1000;
 
-function isStorageAvailable(storage) {
+let currentUser = null;
+let authReady = false;
+let authPromise = null;
+let persistencePromise = null;
+
+const isBrowser = typeof window !== "undefined";
+
+/* =========================================================
+   3. GENERAL UTILITIES
+   ========================================================= */
+
+function makeId(prefix) {
+  if (typeof crypto !== "undefined" &&
+      typeof crypto.randomUUID === "function") {
+    return prefix + "_" + crypto.randomUUID();
+  }
+
+  return prefix + "_" +
+    Date.now() + "_" +
+    Math.random().toString(36).slice(2, 12);
+}
+
+function cleanText(value, fallback, maxLength = 150) {
+  const result = String(value ?? fallback)
+    .trim()
+    .slice(0, maxLength);
+
+  return result || fallback;
+}
+
+function cleanNumber(value, fallback = 0) {
+  const number = Number(value);
+
+  return Number.isFinite(number)
+    ? number
+    : fallback;
+}
+
+function normalizeExam(exam, fallback = "JAMB") {
+  const value = cleanText(exam, fallback, 30).toUpperCase();
+
+  return ["JAMB", "WAEC", "NECO", "ALL"].includes(value)
+    ? value
+    : fallback;
+}
+
+function storageAvailable() {
   try {
-    const testKey = "__ep_test__";
-    storage.setItem(testKey, "1");
-    storage.removeItem(testKey);
+    const key = "__ep_storage_test__";
+
+    localStorage.setItem(key, "1");
+    localStorage.removeItem(key);
+
     return true;
   } catch {
     return false;
   }
 }
 
-function saveUid(uid) {
-  if (!uid || typeof uid !== "string") return;
-  cachedUid = uid;
-  try {
-    if (isStorageAvailable(sessionStorage)) {
-      sessionStorage.setItem(SESSION_UID_KEY, uid);
-    }
-  } catch {}
-  try {
-    if (isStorageAvailable(localStorage)) {
-      localStorage.setItem(LAST_UID_KEY, uid);
-    }
-  } catch {}
+function storageKey(type, uid) {
+  return (type === "practice" ? PRACTICE_PREFIX : STUDY_PREFIX) + uid;
+}
+
+/* =========================================================
+   4. FIREBASE AUTHENTICATION
+   ========================================================= */
+
+function initializePersistence() {
+  if (!persistencePromise) {
+    persistencePromise = setPersistence(
+      auth,
+      browserLocalPersistence
+    ).catch(error => {
+      console.warn(
+        "Exam Pilot: Firebase persistence warning:",
+        error
+      );
+      return false;
+    });
+  }
+
+  return persistencePromise;
 }
 
 export function getActiveUid() {
-  if (auth.currentUser?.uid) {
-    saveUid(auth.currentUser.uid);
-    return auth.currentUser.uid;
-  }
-  if (cachedUid) return cachedUid;
+  // Never use an old saved UID as proof of authentication.
+  return auth.currentUser?.uid || null;
+}
 
-  try {
-    const sessionUid = sessionStorage.getItem(SESSION_UID_KEY);
-    if (sessionUid) {
-      cachedUid = sessionUid;
-      return sessionUid;
-    }
-  } catch {}
-
-  try {
-    const localUid = localStorage.getItem(LAST_UID_KEY);
-    if (localUid) {
-      cachedUid = localUid;
-      return localUid;
-    }
-  } catch {}
-
-  return null;
+export function getCurrentUser() {
+  return auth.currentUser || currentUser || null;
 }
 
 export async function waitForUser() {
-  if (!authWaitPromise) {
-    authWaitPromise = (async () => {
-      try {
-        await setPersistence(auth, browserLocalPersistence);
-      } catch (err) {
-        console.warn("Exam Pilot tracker: persistence warning:", err);
-      }
+  if (authReady) {
+    return auth.currentUser || null;
+  }
+
+  if (!authPromise) {
+    authPromise = (async () => {
+      await initializePersistence();
 
       if (typeof auth.authStateReady === "function") {
-        try {
-          await auth.authStateReady();
-        } catch (err) {
-          console.warn("Exam Pilot tracker: authStateReady warning:", err);
-        }
+        await auth.authStateReady();
       }
 
       return new Promise(resolve => {
-        let settled = false;
-        const finish = user => {
-          if (settled) return;
-          settled = true;
-          if (user?.uid) saveUid(user.uid);
-          resolve(user || null);
-        };
-
-        const unsub = onAuthStateChanged(
+        const unsubscribe = onAuthStateChanged(
           auth,
           user => {
-            unsub();
-            finish(user);
+            currentUser = user || null;
+            authReady = true;
+
+            unsubscribe();
+            resolve(user || null);
           },
-          err => {
-            console.error("Exam Pilot tracker: auth listener error:", err);
-            unsub();
-            finish(auth.currentUser || null);
+          error => {
+            console.error(
+              "Exam Pilot: Authentication error:",
+              error
+            );
+
+            currentUser = null;
+            authReady = true;
+
+            unsubscribe();
+            resolve(null);
           }
         );
-
-        // Safety timeout so callers never hang indefinitely
-        setTimeout(() => {
-          unsub();
-          finish(auth.currentUser || null);
-        }, 6000);
       });
     })();
   }
 
-  const user = await authWaitPromise;
-  if (user?.uid) return user;
-  if (auth.currentUser?.uid) {
-    saveUid(auth.currentUser.uid);
-    return auth.currentUser;
-  }
-  return null;
+  return authPromise;
 }
 
+// Keep the user state updated when login/logout happens.
 onAuthStateChanged(auth, user => {
-  if (user?.uid) {
-    saveUid(user.uid);
-  }
+  currentUser = user || null;
+  authReady = true;
+
+  notifyProgress({
+    uid: user?.uid || null,
+    authenticationChanged: true
+  });
 });
+
+/* =========================================================
+   5. READ AND WRITE PROGRESS
+   ========================================================= */
 
 function readList(key) {
   try {
     const raw = localStorage.getItem(key);
+
     if (!raw) return [];
+
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch (err) {
-    console.warn("Exam Pilot tracker: read error for", key, err);
+
+    if (!Array.isArray(parsed)) return [];
+
+    return parsed.filter(item =>
+      item &&
+      typeof item === "object" &&
+      typeof item.id === "string"
+    );
+  } catch (error) {
+    console.error(
+      "Exam Pilot: Could not read progress:",
+      error
+    );
+
     return [];
   }
 }
 
-function writeList(key, list) {
+function writeList(key, records) {
   try {
-    const trimmed = list.slice(-MAX_RECORDS);
-    localStorage.setItem(key, JSON.stringify(trimmed));
+    const trimmed = records.slice(-MAX_RECORDS);
+
+    localStorage.setItem(
+      key,
+      JSON.stringify(trimmed)
+    );
+
     return true;
-  } catch (err) {
-    console.error("Exam Pilot tracker: write error for", key, err);
+  } catch (error) {
+    console.error(
+      "Exam Pilot: Could not save progress:",
+      error
+    );
+
     return false;
   }
 }
 
-function normalizeExam(exam, fallback = "JAMB") {
-  const cleaned = String(exam || fallback).trim().toUpperCase();
-  if (["JAMB", "WAEC", "NECO", "ALL"].includes(cleaned)) return cleaned;
-  return fallback;
+function notifyProgress(detail = {}) {
+  if (!isBrowser) return;
+
+  window.dispatchEvent(
+    new CustomEvent("ep:progress-updated", {
+      detail: {
+        ...detail,
+        updatedAt: new Date().toISOString()
+      }
+    })
+  );
 }
+
+/* =========================================================
+   6. RECORD CBT / PRACTICE PROGRESS
+   ========================================================= */
 
 export async function recordPracticeSession({
   exam = "JAMB",
   subject = "General",
   score = 0,
   total = 0,
-  durationSec = 0
+  durationSec = 0,
+  mode = "Practice",
+  year = null,
+  difficulty = "All",
+  completed = true
 } = {}) {
-  const user = await waitForUser();
-  const uid = user?.uid || getActiveUid();
+
+  await waitForUser();
+
+  const uid = getActiveUid();
+
   if (!uid) {
-    console.warn("Exam Pilot tracker: skipped practice record (no uid).");
+    console.warn(
+      "Exam Pilot: Practice not saved. Student is not authenticated."
+    );
     return null;
   }
 
-  const cleanTotal = Math.max(0, Number(total) || 0);
-  const cleanScore = Math.max(0, Math.min(cleanTotal || Infinity, Number(score) || 0));
-  const percentage = cleanTotal > 0 ? Math.round((cleanScore / cleanTotal) * 100) : 0;
+  const cleanTotal = Math.max(
+    0,
+    Math.floor(cleanNumber(total))
+  );
+
+  const cleanScore = Math.max(
+    0,
+    Math.min(
+      cleanTotal,
+      Math.floor(cleanNumber(score))
+    )
+  );
+
+  const percentage = cleanTotal > 0
+    ? Math.round((cleanScore / cleanTotal) * 100)
+    : 0;
 
   const record = {
-    id: "prac_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+    id: makeId("prac"),
     type: "practice",
-    exam: normalizeExam(exam, "JAMB"),
-    subject: String(subject || "General").trim() || "General",
+
+    exam: normalizeExam(exam),
+
+    subject: cleanText(subject, "General"),
+
     score: cleanScore,
     total: cleanTotal,
     percentage,
-    durationSec: Math.max(0, Math.round(Number(durationSec) || 0)),
-    completedAt: new Date().toISOString()
+
+    durationSec: Math.max(
+      0,
+      Math.round(cleanNumber(durationSec))
+    ),
+
+    mode: cleanText(mode, "Practice"),
+    year: year === null ? null : cleanText(year, "", 20),
+    difficulty: cleanText(difficulty, "All"),
+
+    completed: Boolean(completed),
+
+    completedAt: new Date().toISOString(),
+    timestamp: Date.now()
   };
 
-  const key = PRACTICE_PREFIX + uid;
-  const list = readList(key);
-  list.push(record);
+  const key = storageKey("practice", uid);
+  const records = readList(key);
 
-  if (!writeList(key, list)) return null;
-  window.dispatchEvent(new CustomEvent("ep:progress-updated", { detail: { uid, record } }));
+  records.push(record);
+
+  if (!writeList(key, records)) {
+    return null;
+  }
+
+  notifyProgress({
+    uid,
+    type: "practice",
+    record
+  });
+
   return record;
 }
+
+/* =========================================================
+   7. RECORD STUDY PROGRESS
+   ========================================================= */
 
 export async function recordStudySession({
   portal = "Study Portal",
@@ -223,63 +361,250 @@ export async function recordStudySession({
   minutes = 5,
   completed = true
 } = {}) {
-  const user = await waitForUser();
-  const uid = user?.uid || getActiveUid();
+
+  await waitForUser();
+
+  const uid = getActiveUid();
+
   if (!uid) {
-    console.warn("Exam Pilot tracker: skipped study record (no uid).");
+    console.warn(
+      "Exam Pilot: Study not saved. Student is not authenticated."
+    );
     return null;
   }
 
+  const cleanMinutes = Math.max(
+    1,
+    Math.round(cleanNumber(minutes, 1))
+  );
+
   const record = {
-    id: "study_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+    id: makeId("study"),
     type: "study",
-    portal: String(portal || "Study Portal").trim() || "Study Portal",
+
+    portal: cleanText(portal, "Study Portal"),
     exam: normalizeExam(exam, "ALL"),
-    subject: String(subject || "General").trim() || "General",
-    topic: String(topic || "Study Topic").trim() || "Study Topic",
-    minutes: Math.max(1, Math.round(Number(minutes) || 1)),
+
+    subject: cleanText(subject, "General"),
+    topic: cleanText(topic, "Study Topic"),
+
+    minutes: cleanMinutes,
     completed: Boolean(completed),
-    completedAt: new Date().toISOString()
+
+    completedAt: new Date().toISOString(),
+    timestamp: Date.now()
   };
 
-  const key = STUDY_PREFIX + uid;
-  const list = readList(key);
-  list.push(record);
+  const key = storageKey("study", uid);
+  const records = readList(key);
 
-  if (!writeList(key, list)) return null;
-  window.dispatchEvent(new CustomEvent("ep:progress-updated", { detail: { uid, record } }));
+  records.push(record);
+
+  if (!writeList(key, records)) {
+    return null;
+  }
+
+  notifyProgress({
+    uid,
+    type: "study",
+    record
+  });
+
   return record;
 }
 
+/* =========================================================
+   8. GET STUDENT PROGRESS
+   ========================================================= */
+
 export function getUserProgress(uid = getActiveUid()) {
-  if (!uid) return { practice: [], study: [] };
+  if (!uid) {
+    return {
+      practice: [],
+      study: []
+    };
+  }
+
   return {
-    practice: readList(PRACTICE_PREFIX + uid),
-    study: readList(STUDY_PREFIX + uid)
+    practice: readList(
+      storageKey("practice", uid)
+    ),
+
+    study: readList(
+      storageKey("study", uid)
+    )
   };
 }
 
+/* =========================================================
+   9. CALCULATE STUDENT STATISTICS
+   ========================================================= */
+
+export function getProgressStats(uid = getActiveUid()) {
+  const data = getUserProgress(uid);
+
+  const practice = data.practice;
+  const study = data.study;
+
+  const totalQuestions = practice.reduce(
+    (sum, item) => sum + (Number(item.total) || 0),
+    0
+  );
+
+  const correctAnswers = practice.reduce(
+    (sum, item) => sum + (Number(item.score) || 0),
+    0
+  );
+
+  const incorrectAnswers = Math.max(
+    0,
+    totalQuestions - correctAnswers
+  );
+
+  const totalPracticeSessions = practice.length;
+
+  const totalStudySessions = study.length;
+
+  const totalStudyMinutes = study.reduce(
+    (sum, item) => sum + (
+      item.completed ? Number(item.minutes) || 0 : 0
+    ),
+    0
+  );
+
+  const averageScore = totalQuestions > 0
+    ? Math.round(
+        (correctAnswers / totalQuestions) * 100
+      )
+    : 0;
+
+  return {
+    totalQuestions,
+    correctAnswers,
+    incorrectAnswers,
+
+    totalPracticeSessions,
+    totalStudySessions,
+
+    totalStudyMinutes,
+
+    averageScore,
+
+    totalSessions:
+      totalPracticeSessions + totalStudySessions,
+
+    practice,
+    study
+  };
+}
+
+/* =========================================================
+   10. FILTER PRACTICE HISTORY
+   ========================================================= */
+
+export function getPracticeHistory({
+  uid = getActiveUid(),
+  exam = "ALL",
+  subject = "ALL"
+} = {}) {
+
+  const records = getUserProgress(uid).practice;
+
+  return records.filter(record => {
+    const examMatches =
+      exam === "ALL" ||
+      record.exam === normalizeExam(exam);
+
+    const subjectMatches =
+      subject === "ALL" ||
+      record.subject.toLowerCase() ===
+        String(subject).toLowerCase();
+
+    return examMatches && subjectMatches;
+  }).sort((a, b) => b.timestamp - a.timestamp);
+}
+
+/* =========================================================
+   11. CLEAR STUDENT PROGRESS
+   ========================================================= */
+
 export function clearUserProgress(uid = getActiveUid()) {
   if (!uid) return false;
+
   try {
-    localStorage.removeItem(PRACTICE_PREFIX + uid);
-    localStorage.removeItem(STUDY_PREFIX + uid);
-    window.dispatchEvent(new CustomEvent("ep:progress-updated", { detail: { uid, cleared: true } }));
+    localStorage.removeItem(
+      storageKey("practice", uid)
+    );
+
+    localStorage.removeItem(
+      storageKey("study", uid)
+    );
+
+    notifyProgress({
+      uid,
+      cleared: true
+    });
+
     return true;
-  } catch (err) {
-    console.error("Exam Pilot tracker: clear error:", err);
+
+  } catch (error) {
+    console.error(
+      "Exam Pilot: Could not clear progress:",
+      error
+    );
+
     return false;
   }
 }
 
-if (typeof window !== "undefined") {
+/* =========================================================
+   12. CROSS-TAB PROGRESS NOTIFICATIONS
+   ========================================================= */
+
+if (isBrowser) {
+  window.addEventListener("storage", event => {
+    if (
+      event.key &&
+      (
+        event.key.startsWith(PRACTICE_PREFIX) ||
+        event.key.startsWith(STUDY_PREFIX)
+      )
+    ) {
+      notifyProgress({
+        crossTab: true,
+        key: event.key
+      });
+    }
+  });
+
+  /* =======================================================
+     13. PUBLIC EXAM PILOT TRACKER API
+     ======================================================= */
+
   window.ExamPilotTracker = {
     auth,
+
     waitForUser,
     getActiveUid,
+    getCurrentUser,
+
     recordPracticeSession,
     recordStudySession,
+
     getUserProgress,
+    getProgressStats,
+    getPracticeHistory,
+
     clearUserProgress
   };
 }
+
+/* =========================================================
+   14. INITIALISE TRACKER
+   ========================================================= */
+
+initializePersistence();
+
+console.info(
+  "Exam Pilot Progress Tracker v2.0 loaded successfully."
+);
