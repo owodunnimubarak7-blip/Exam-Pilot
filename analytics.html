@@ -4,423 +4,400 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#06183c">
-<title>Track Progress | Exam Pilot</title>
+<title>Progress | Exam Pilot</title>
 
 <style>
 :root{
   --navy:#06183c;
-  --navy2:#0b214b;
   --green:#08bd83;
-  --green2:#0bd99a;
   --blue:#1559dc;
-  --purple:#7548dc;
-  --amber:#d99b00;
-  --red:#b42318;
-  --ink:#101d3b;
-  --muted:#60708d;
-  --page:#f5f8fe;
-  --line:#dce5f2;
-  --white:#fff;
-  --shadow:0 5px 18px rgba(16,43,85,.08);
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --ink:#0f1d36;
+  --muted:#63738b;
+  --line:#e3e9f2;
+  --warn:#d97706;
+  --danger:#b42318;
+  --radius:16px;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
 body{
-  min-height:100vh;
-  background:var(--page);
-  color:var(--ink);
   font-family:Inter,"Segoe UI",Arial,sans-serif;
-  padding-bottom:92px;
+  background:var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+  padding-bottom:84px;
   visibility:hidden;
 }
-body.auth-ready{visibility:visible}
-button{font:inherit;border:0;cursor:pointer}
+body.ready{visibility:visible}
+button{font:inherit;border:0;cursor:pointer;background:none}
 
-.app{max-width:1100px;margin:auto}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
 
-/* HEADER */
-.header{
+/* TOP BAR */
+.topbar{
   background:var(--navy);
   color:#fff;
-  padding:20px 24px;
+  padding:16px 0;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.topbar-inner{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:14px;
+  gap:12px;
 }
-.header h1{font-size:24px;font-weight:900;letter-spacing:-.8px}
-.header h1 span{color:var(--green)}
-.header small{display:block;color:#b8c9e6;font-size:12px;margin-top:4px}
-.header-actions{display:flex;gap:10px}
-.btn-home{
+.brand-title{font-size:20px;font-weight:900;letter-spacing:-.4px}
+.brand-title span{color:var(--green)}
+.student-sub{font-size:12px;color:#c2d1eb;margin-top:2px}
+.home-btn{
   background:var(--green);
   color:#042b2a;
-  padding:10px 16px;
-  border-radius:10px;
   font-weight:800;
   font-size:13px;
+  padding:9px 15px;
+  border-radius:10px;
 }
 
-/* CONTAINER */
-.content{padding:22px 18px}
-
-/* FILTER BAR */
-.toolbar{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:14px;
+/* FILTERS */
+.filters{
   display:flex;
   flex-wrap:wrap;
   align-items:center;
   justify-content:space-between;
-  gap:12px;
-  margin-bottom:20px;
-  box-shadow:var(--shadow);
+  gap:10px;
+  margin:18px 0;
 }
-.pill-group{display:flex;flex-wrap:wrap;gap:6px}
-.pill{
-  padding:8px 14px;
-  border-radius:30px;
-  background:#edf3ff;
-  color:#254378;
-  font-size:13px;
-  font-weight:800;
-  transition:.15s;
+.seg{
+  display:inline-flex;
+  background:#e9eff7;
+  padding:4px;
+  border-radius:12px;
+  gap:3px;
 }
-.pill.active{background:var(--navy);color:#fff}
-.util-actions{display:flex;gap:8px;flex-wrap:wrap}
-.btn-ghost{
-  padding:8px 12px;
-  border-radius:10px;
-  background:#f1f5fb;
-  color:#344767;
+.seg button{
+  padding:7px 12px;
+  border-radius:9px;
   font-size:12px;
   font-weight:700;
+  color:#485873;
 }
-.btn-danger{
+.seg button.active{
+  background:#fff;
+  color:var(--navy);
+  box-shadow:0 1px 4px rgba(15,29,54,.12);
+}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tool-btn{
   padding:8px 12px;
   border-radius:10px;
-  background:#fff0f0;
-  color:var(--red);
   font-size:12px;
   font-weight:700;
+  background:#fff;
+  color:var(--ink);
+  border:1px solid var(--line);
 }
+.tool-btn.danger{color:var(--danger);border-color:#f3d2cf;background:#fff8f8}
 
-/* KPI CARDS */
-.kpi-grid{
+/* STATS */
+.stats{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:14px;
-  margin-bottom:22px;
+  gap:12px;
+  margin-bottom:18px;
 }
-.kpi{
-  background:#fff;
+.stat{
+  background:var(--card);
   border:1px solid var(--line);
-  border-radius:18px;
-  padding:18px 16px;
-  box-shadow:var(--shadow);
+  border-radius:var(--radius);
+  padding:16px;
 }
-.kpi-label{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px}
-.kpi-value{font-size:28px;font-weight:900;color:var(--navy);line-height:1.1}
-.kpi-sub{font-size:12px;color:#087f5b;font-weight:700;margin-top:6px}
-.kpi.purple .kpi-sub{color:var(--purple)}
-.kpi.blue .kpi-sub{color:var(--blue)}
-.kpi.amber .kpi-sub{color:#a87400}
+.stat small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.stat strong{display:block;font-size:26px;font-weight:900;color:var(--navy);margin:6px 0 2px}
+.stat span{font-size:12px;color:#087f5b;font-weight:700}
 
-/* PANELS */
-.grid-two{
-  display:grid;
-  grid-template-columns:1.2fr .8fr;
-  gap:18px;
-  margin-bottom:22px;
-}
-.panel{
-  background:#fff;
+/* CARDS */
+.card{
+  background:var(--card);
   border:1px solid var(--line);
-  border-radius:20px;
-  padding:20px;
-  box-shadow:var(--shadow);
-  margin-bottom:20px;
+  border-radius:var(--radius);
+  padding:18px;
+  margin-bottom:16px;
 }
-.panel-head{
+.card-head{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:10px;
-  margin-bottom:16px;
+  margin-bottom:14px;
 }
-.panel-head h2{font-size:18px;font-weight:850}
-.badge{
-  font-size:11px;
-  font-weight:800;
-  padding:5px 11px;
-  border-radius:20px;
-  background:#eaf2ff;
+.card-head h2{font-size:16px;font-weight:800}
+.pill-count{
+  font-size:12px;
+  font-weight:700;
   color:var(--blue);
+  background:#eef4ff;
+  padding:4px 10px;
+  border-radius:99px;
 }
 
-/* SUBJECT BARS */
-.subject-list{display:grid;gap:14px}
-.sub-row{
-  border:1px solid #e7edf7;
-  border-radius:14px;
-  padding:13px 14px;
-  background:#fafcff;
+/* SUBJECTS */
+.subjects{display:grid;gap:12px}
+.subject-item{
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fcfdff;
 }
-.sub-top{
+.subject-top{
   display:flex;
   justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  margin-bottom:8px;
+  align-items:baseline;
+  gap:10px;
+  margin-bottom:7px;
 }
-.sub-title{font-weight:800;font-size:15px}
-.sub-meta{font-size:12px;color:var(--muted);margin-top:2px}
-.sub-score{font-weight:900;font-size:15px}
-.bar-track{
-  width:100%;
-  height:9px;
+.subject-name{font-weight:800;font-size:14px}
+.subject-pct{font-weight:900;font-size:14px;color:var(--navy)}
+.track{
+  height:8px;
+  background:#e7edf6;
   border-radius:99px;
-  background:#e3ebf7;
   overflow:hidden;
 }
-.bar-fill{
+.fill{
   height:100%;
+  background:var(--green);
   border-radius:99px;
-  background:linear-gradient(90deg,#08bd83,#1559dc);
-  transition:width .35s ease;
+  transition:width .3s ease;
 }
-.bar-fill.warn{background:linear-gradient(90deg,#f59e0b,#dc2626)}
-.sub-actions{
+.fill.low{background:var(--warn)}
+.subject-foot{
   display:flex;
+  justify-content:space-between;
+  align-items:center;
   gap:8px;
-  margin-top:10px;
-}
-.mini-link{
+  margin-top:8px;
   font-size:12px;
-  font-weight:800;
-  padding:6px 11px;
-  border-radius:8px;
-  background:#e8f2ff;
+  color:var(--muted);
+  flex-wrap:wrap;
+}
+.links{display:flex;gap:10px}
+.links a{
   color:var(--blue);
+  font-weight:700;
+  text-decoration:none;
 }
-.mini-link.study{background:#f0eaff;color:var(--purple)}
+.links a:hover{text-decoration:underline}
 
-/* FOCUS RECOMMENDATIONS */
-.focus-list{display:grid;gap:11px}
-.focus-card{
-  border-radius:14px;
-  padding:14px;
-  background:#fff8eb;
-  border:1px solid #f7dc9c;
-}
-.focus-card.good{background:#e7fff5;border-color:#a8ebd0}
-.focus-card strong{display:block;font-size:14px;margin-bottom:4px}
-.focus-card p{font-size:13px;color:#3d4e6b;line-height:1.45;margin-bottom:10px}
-.focus-cta{
-  background:var(--navy);
-  color:#fff;
-  padding:8px 13px;
-  border-radius:9px;
-  font-size:12px;
-  font-weight:800;
-}
-
-/* ACTIVITY LOG */
-.log-list{display:grid;gap:10px}
-.log-item{
+/* FOCUS BANNER */
+.coach{
   display:flex;
   align-items:center;
   justify-content:space-between;
+  gap:14px;
+  padding:14px 16px;
+  border-radius:12px;
+  background:#eefcf6;
+  border:1px solid #bcead6;
+  margin-bottom:16px;
+  flex-wrap:wrap;
+}
+.coach.warn{background:#fff8eb;border-color:#f4d59a}
+.coach strong{display:block;font-size:14px;margin-bottom:2px}
+.coach p{font-size:13px;color:#3c4d68}
+.coach-btn{
+  background:var(--navy);
+  color:#fff;
+  padding:9px 14px;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:800;
+  text-decoration:none;
+}
+
+/* HISTORY */
+.history{display:grid;gap:8px}
+.row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
   gap:12px;
-  padding:13px 14px;
-  border:1px solid #e6ecf5;
-  border-radius:13px;
+  padding:11px 12px;
+  border-radius:12px;
+  border:1px solid var(--line);
 }
-.log-left{display:flex;align-items:center;gap:12px;min-width:0}
-.tag{
-  flex:none;
-  padding:6px 10px;
-  border-radius:9px;
-  font-size:11px;
-  font-weight:900;
-}
-.tag.practice{background:#e1fbf2;color:#077a55}
-.tag.study{background:#f0eaff;color:#6235c9}
-.log-info{min-width:0}
-.log-info strong{
-  display:block;
+.row-left{min-width:0}
+.row-title{
   font-size:14px;
+  font-weight:700;
   white-space:nowrap;
   overflow:hidden;
   text-overflow:ellipsis;
 }
-.log-info small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
-.log-right{text-align:right;flex:none}
-.log-right strong{display:block;font-size:15px;color:var(--navy)}
-.log-right small{font-size:11px;color:var(--muted)}
+.row-meta{font-size:12px;color:var(--muted);margin-top:2px}
+.row-right{text-align:right;flex:none}
+.row-score{font-size:14px;font-weight:800;color:var(--navy)}
+.row-sub{font-size:11px;color:var(--muted)}
 
 .empty{
   text-align:center;
-  padding:32px 16px;
+  padding:28px 12px;
   color:var(--muted);
 }
-.empty h3{color:var(--ink);margin-bottom:8px;font-size:18px}
-.empty p{font-size:14px;line-height:1.5;margin-bottom:16px}
-.empty-btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.empty p{margin:6px 0 14px;font-size:14px}
+.toast{
+  position:fixed;
+  bottom:78px;
+  left:50%;
+  transform:translateX(-50%) translateY(16px);
+  background:var(--navy);
+  color:#fff;
+  padding:10px 16px;
+  border-radius:10px;
+  font-size:13px;
+  opacity:0;
+  pointer-events:none;
+  transition:.25s;
+  z-index:40;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* BOTTOM NAV */
 .bottom-nav{
   position:fixed;
-  z-index:10;
   bottom:0;
   left:0;
   width:100%;
-  background:rgba(255,255,255,.97);
-  backdrop-filter:blur(16px);
+  background:#fff;
   border-top:1px solid var(--line);
   display:flex;
   justify-content:space-around;
-  padding:9px 4px max(9px,env(safe-area-inset-bottom));
+  padding:8px 4px max(8px,env(safe-area-inset-bottom));
+  z-index:20;
 }
-.nav-item{
-  color:#65748e;
-  background:none;
+.nav-btn{
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:4px;
+  gap:3px;
   font-size:10px;
-  min-width:48px;
+  color:#66768f;
+  min-width:52px;
 }
-.nav-item svg{width:21px;height:21px}
-.nav-item.active{color:#087f5b;font-weight:800}
+.nav-btn.active{color:#087f5b;font-weight:800}
+.nav-btn svg{width:20px;height:20px}
 
-@media(max-width:780px){
-  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .grid-two{grid-template-columns:1fr}
-}
-@media(max-width:480px){
-  .header{padding:16px}
-  .header h1{font-size:20px}
-  .kpi-value{font-size:24px}
+@media(max-width:720px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 </head>
 
 <body>
-<div class="app">
-
-<header class="header">
-  <div>
-    <h1>Exam <span>Pilot</span> • Progress</h1>
-    <small id="studentLabel">Loading student analytics...</small>
-  </div>
-  <div class="header-actions">
-    <button type="button" class="btn-home" onclick="location.href='index.html'">Home</button>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div>
+      <div class="brand-title">Exam <span>Pilot</span></div>
+      <div class="student-sub" id="studentSub">Checking account...</div>
+    </div>
+    <button type="button" class="home-btn" onclick="location.href='index.html'">Home</button>
   </div>
 </header>
 
-<main class="content">
+<main class="wrap">
 
-  <!-- FILTERS -->
-  <div class="toolbar">
-    <div class="pill-group" id="sourceFilters">
-      <button type="button" class="pill active" data-source="all">All Activity</button>
-      <button type="button" class="pill" data-source="practice">CBT Practice</button>
-      <button type="button" class="pill" data-source="study">Study Portal</button>
+  <div class="filters">
+    <div class="seg" id="sourceSeg">
+      <button type="button" class="active" data-source="all">All</button>
+      <button type="button" data-source="practice">CBT</button>
+      <button type="button" data-source="study">Study Portal</button>
     </div>
 
-    <div class="pill-group" id="examFilters">
-      <button type="button" class="pill active" data-exam="ALL">All Exams</button>
-      <button type="button" class="pill" data-exam="JAMB">JAMB</button>
-      <button type="button" class="pill" data-exam="WAEC">WAEC</button>
-      <button type="button" class="pill" data-exam="NECO">NECO</button>
+    <div class="seg" id="examSeg">
+      <button type="button" class="active" data-exam="ALL">All Exams</button>
+      <button type="button" data-exam="JAMB">JAMB</button>
+      <button type="button" data-exam="WAEC">WAEC</button>
+      <button type="button" data-exam="NECO">NECO</button>
     </div>
 
-    <div class="util-actions">
-      <button type="button" class="btn-ghost" id="demoBtn">+ Sample Progress</button>
-      <button type="button" class="btn-danger" id="resetBtn">Reset Data</button>
+    <div class="tools">
+      <button type="button" class="tool-btn" id="sampleBtn">+ Sample Data</button>
+      <button type="button" class="tool-btn danger" id="clearBtn">Clear</button>
     </div>
   </div>
 
-  <!-- KPI SUMMARY -->
-  <section class="kpi-grid">
-    <div class="kpi">
-      <div class="kpi-label">CBT Accuracy</div>
-      <div class="kpi-value" id="kpiAccuracy">0%</div>
-      <div class="kpi-sub" id="kpiQuestions">0 questions answered</div>
+  <section class="stats">
+    <div class="stat">
+      <small>CBT Accuracy</small>
+      <strong id="statAccuracy">0%</strong>
+      <span id="statQuestions">0/0 answered</span>
     </div>
-
-    <div class="kpi purple">
-      <div class="kpi-label">Study Portal Topics</div>
-      <div class="kpi-value" id="kpiTopics">0</div>
-      <div class="kpi-sub" id="kpiStudyMins">0 mins read</div>
+    <div class="stat">
+      <small>Study Topics</small>
+      <strong id="statTopics">0</strong>
+      <span id="statMinutes">0 mins read</span>
     </div>
-
-    <div class="kpi blue">
-      <div class="kpi-label">Total Sessions</div>
-      <div class="kpi-value" id="kpiSessions">0</div>
-      <div class="kpi-sub" id="kpiSplit">0 tests • 0 study</div>
+    <div class="stat">
+      <small>Total Sessions</small>
+      <strong id="statSessions">0</strong>
+      <span id="statSplit">0 CBT • 0 Study</span>
     </div>
-
-    <div class="kpi amber">
-      <div class="kpi-label">Active Streak</div>
-      <div class="kpi-value" id="kpiStreak">0d</div>
-      <div class="kpi-sub" id="kpiLastActive">No sessions yet</div>
+    <div class="stat">
+      <small>Study Streak</small>
+      <strong id="statStreak">0d</strong>
+      <span id="statLast">No activity yet</span>
     </div>
   </section>
 
-  <!-- SUBJECT MASTERY & RECOMMENDATIONS -->
-  <div class="grid-two">
-    <section class="panel">
-      <div class="panel-head">
-        <h2>Subject Mastery</h2>
-        <span class="badge" id="subjectCountBadge">0 Subjects</span>
-      </div>
-      <div class="subject-list" id="subjectList"></div>
-    </section>
-
-    <section class="panel">
-      <div class="panel-head">
-        <h2>Smart Next Steps</h2>
-        <span class="badge">Auto-Coach</span>
-      </div>
-      <div class="focus-list" id="focusList"></div>
-    </section>
-  </div>
-
-  <!-- UNIFIED ACTIVITY TIMELINE -->
-  <section class="panel">
-    <div class="panel-head">
-      <h2>Recent Practice &amp; Study Portal Activity</h2>
-      <span class="badge" id="activityCountBadge">0 Records</span>
+  <section class="coach" id="coachBox">
+    <div>
+      <strong id="coachTitle">Start tracking your preparation</strong>
+      <p id="coachText">Finish a CBT test or read a topic in the Study Portal to see tailored recommendations.</p>
     </div>
-    <div class="log-list" id="activityList"></div>
+    <a class="coach-btn" id="coachLink" href="practice.html">Start Practice</a>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Subject Progress</h2>
+      <span class="pill-count" id="subjectCount">0 subjects</span>
+    </div>
+    <div class="subjects" id="subjectList"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Recent Activity</h2>
+      <span class="pill-count" id="activityCount">0 items</span>
+    </div>
+    <div class="history" id="activityList"></div>
   </section>
 
 </main>
-</div>
 
-<nav class="bottom-nav" aria-label="Main navigation">
-  <button type="button" class="nav-item" onclick="location.href='index.html'">
+<div class="toast" id="toast"></div>
+
+<nav class="bottom-nav" aria-label="Navigation">
+  <button type="button" class="nav-btn" onclick="location.href='index.html'">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>
     Home
   </button>
-  <button type="button" class="nav-item" onclick="location.href='practice.html'">
+  <button type="button" class="nav-btn" onclick="location.href='practice.html'">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg>
     Practice
   </button>
-  <button type="button" class="nav-item" onclick="location.href='study-library.html'">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></svg>
+  <button type="button" class="nav-btn" onclick="location.href='study-library.html'">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/></svg>
     Learn
   </button>
-  <button type="button" class="nav-item" onclick="location.href='study-notes.html'">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>
-    Study Notes
+  <button type="button" class="nav-btn" onclick="location.href='study-notes.html'">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/></svg>
+    Notes
   </button>
-  <button type="button" class="nav-item active" onclick="location.href='analytics.html'">
+  <button type="button" class="nav-btn active" onclick="location.href='analytics.html'">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 2 6-7"/></svg>
     Progress
   </button>
@@ -437,279 +414,260 @@ import {
 
 const $ = id => document.getElementById(id);
 
-let currentUser = null;
+let uid = null;
 let sourceFilter = "all";
 let examFilter = "ALL";
+let toastTimer = null;
 
-function escapeHtml(str) {
-  return String(str)
+function toast(msg) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+function esc(v) {
+  return String(v ?? "")
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 }
 
-function calculateStreak(isoDates) {
-  if (!isoDates.length) return 0;
-  const days = new Set(
-    isoDates.map(d => new Date(d).toISOString().slice(0, 10))
-  );
-  let streak = 0;
-  const cursor = new Date();
-  // Allow streak to continue if user practiced today or yesterday
-  const todayKey = cursor.toISOString().slice(0, 10);
-  if (!days.has(todayKey)) {
-    cursor.setDate(cursor.getDate() - 1);
-  }
-  while (days.has(cursor.toISOString().slice(0, 10))) {
-    streak++;
-    cursor.setDate(cursor.getDate() - 1);
-  }
-  return streak;
-}
-
-function formatDate(iso) {
-  if (!iso) return "";
+function fmtDate(iso) {
   const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
   return d.toLocaleDateString(undefined, { month: "short", day: "numeric" }) +
     " • " +
     d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
 }
 
-function renderDashboard() {
-  if (!currentUser) return;
-  const raw = getUserProgress(currentUser.uid);
+function calcStreak(dates) {
+  if (!dates.length) return 0;
+  const days = new Set(
+    dates
+      .map(d => new Date(d))
+      .filter(d => !Number.isNaN(d.getTime()))
+      .map(d => d.toISOString().slice(0, 10))
+  );
+  let streak = 0;
+  const cur = new Date();
+  if (!days.has(cur.toISOString().slice(0, 10))) {
+    cur.setDate(cur.getDate() - 1);
+  }
+  while (days.has(cur.toISOString().slice(0, 10))) {
+    streak++;
+    cur.setDate(cur.getDate() - 1);
+  }
+  return streak;
+}
 
-  const practice = raw.practice.filter(item =>
+function render() {
+  if (!uid) return;
+  const raw = getUserProgress(uid);
+
+  const practice = raw.practice.filter(x =>
     (sourceFilter === "all" || sourceFilter === "practice") &&
-    (examFilter === "ALL" || item.exam === examFilter)
+    (examFilter === "ALL" || x.exam === examFilter)
   );
 
-  const study = raw.study.filter(item =>
+  const study = raw.study.filter(x =>
     (sourceFilter === "all" || sourceFilter === "study") &&
-    (examFilter === "ALL" || item.exam === examFilter || item.exam === "ALL")
+    (examFilter === "ALL" || x.exam === examFilter || x.exam === "ALL")
   );
 
-  // KPIs
-  const totalCorrect = practice.reduce((s, x) => s + (Number(x.score) || 0), 0);
-  const totalQs = practice.reduce((s, x) => s + (Number(x.total) || 0), 0);
-  const accuracy = totalQs > 0 ? Math.round((totalCorrect / totalQs) * 100) : 0;
+  const correct = practice.reduce((a, b) => a + (Number(b.score) || 0), 0);
+  const totalQ = practice.reduce((a, b) => a + (Number(b.total) || 0), 0);
+  const accuracy = totalQ > 0 ? Math.round((correct / totalQ) * 100) : 0;
+  const mins = study.reduce((a, b) => a + (Number(b.minutes) || 0), 0);
 
-  const studyMinutes = study.reduce((s, x) => s + (Number(x.minutes) || 0), 0);
-  const allCombined = [...practice, ...study].sort(
-    (a, b) => new Date(b.completedAt) - new Date(a.completedAt)
-  );
+  const combined = [
+    ...practice.map(x => ({ ...x, _kind: "practice" })),
+    ...study.map(x => ({ ...x, _kind: "study" }))
+  ].sort((a, b) => new Date(b.completedAt) - new Date(a.completedAt));
 
-  $("kpiAccuracy").textContent = accuracy + "%";
-  $("kpiQuestions").textContent = `${totalCorrect}/${totalQs} questions correct`;
-  $("kpiTopics").textContent = String(study.length);
-  $("kpiStudyMins").textContent = `${studyMinutes} mins in study portal`;
-  $("kpiSessions").textContent = String(allCombined.length);
-  $("kpiSplit").textContent = `${practice.length} CBT tests • ${study.length} study sessions`;
+  $("statAccuracy").textContent = `${accuracy}%`;
+  $("statQuestions").textContent = `${correct}/${totalQ} answered`;
+  $("statTopics").textContent = String(study.length);
+  $("statMinutes").textContent = `${mins} mins read`;
+  $("statSessions").textContent = String(combined.length);
+  $("statSplit").textContent = `${practice.length} CBT • ${study.length} Study`;
 
   const allDates = [...raw.practice, ...raw.study].map(x => x.completedAt);
-  const streak = calculateStreak(allDates);
-  $("kpiStreak").textContent = streak + "d";
-  $("kpiLastActive").textContent = allCombined[0]
-    ? "Last: " + new Date(allCombined[0].completedAt).toLocaleDateString()
-    : "Start a session today";
+  const streak = calcStreak(allDates);
+  $("statStreak").textContent = `${streak}d`;
+  $("statLast").textContent = combined[0]
+    ? `Last: ${new Date(combined[0].completedAt).toLocaleDateString()}`
+    : "No activity yet";
 
-  // Group by Subject across both Practice and Study Portal
-  const map = new Map();
+  // Subject breakdown
+  const bySubject = new Map();
   for (const p of practice) {
-    const key = p.subject;
-    const entry = map.get(key) || { subject: key, correct: 0, total: 0, tests: 0, studyCount: 0, studyMins: 0 };
-    entry.correct += p.score;
-    entry.total += p.total;
-    entry.tests += 1;
-    map.set(key, entry);
+    const cur = bySubject.get(p.subject) || { subject: p.subject, correct: 0, total: 0, tests: 0, topics: 0, mins: 0 };
+    cur.correct += Number(p.score) || 0;
+    cur.total += Number(p.total) || 0;
+    cur.tests += 1;
+    bySubject.set(p.subject, cur);
   }
-  for (const st of study) {
-    const key = st.subject;
-    const entry = map.get(key) || { subject: key, correct: 0, total: 0, tests: 0, studyCount: 0, studyMins: 0 };
-    entry.studyCount += 1;
-    entry.studyMins += st.minutes;
-    map.set(key, entry);
+  for (const s of study) {
+    const cur = bySubject.get(s.subject) || { subject: s.subject, correct: 0, total: 0, tests: 0, topics: 0, mins: 0 };
+    cur.topics += 1;
+    cur.mins += Number(s.minutes) || 0;
+    bySubject.set(s.subject, cur);
   }
 
-  const subjects = Array.from(map.values()).map(s => {
-    const testPct = s.total > 0 ? Math.round((s.correct / s.total) * 100) : null;
-    // Mastery blends CBT accuracy with study portal completion progress
-    const studyBonus = Math.min(100, s.studyCount * 20);
-    const mastery = testPct !== null ? testPct : studyBonus;
-    return { ...s, testPct, mastery };
-  }).sort((a, b) => a.mastery - b.mastery);
+  const subjects = Array.from(bySubject.values())
+    .map(s => {
+      const pct = s.total > 0 ? Math.round((s.correct / s.total) * 100) : null;
+      const bar = pct !== null ? pct : Math.min(100, s.topics * 25);
+      return { ...s, pct, bar };
+    })
+    .sort((a, b) => a.bar - b.bar);
 
-  $("subjectCountBadge").textContent = `${subjects.length} Subject${subjects.length === 1 ? "" : "s"}`;
+  $("subjectCount").textContent = `${subjects.length} subject${subjects.length === 1 ? "" : "s"}`;
 
   if (!subjects.length) {
-    $("subjectList").innerHTML = `
-      <div class="empty">
-        <h3>No Subject Data Yet</h3>
-        <p>Complete a practice quiz or read a topic in the Study Portal to see your subject breakdown here.</p>
-        <div class="empty-btns">
-          <button type="button" class="btn-home" onclick="location.href='practice.html'">Start Practice</button>
-          <button type="button" class="btn-ghost" onclick="location.href='study-library.html'">Open Study Portal</button>
-        </div>
-      </div>`;
+    $("subjectList").innerHTML = `<div class="empty"><p>No subject progress yet for this filter.</p></div>`;
   } else {
     $("subjectList").innerHTML = subjects.map(s => {
-      const scoreText = s.testPct !== null
-        ? `${s.testPct}% CBT (${s.correct}/${s.total})`
-        : `${s.studyCount} Study Topic${s.studyCount === 1 ? "" : "s"}`;
-      const warnClass = s.testPct !== null && s.testPct < 55 ? "warn" : "";
-      const encodedSub = encodeURIComponent(s.subject);
+      const isLow = s.pct !== null && s.pct < 55;
+      const label = s.pct !== null ? `${s.pct}%` : `${s.topics} topic${s.topics === 1 ? "" : "s"}`;
+      const enc = encodeURIComponent(s.subject);
       return `
-        <div class="sub-row">
-          <div class="sub-top">
-            <div>
-              <div class="sub-title">${escapeHtml(s.subject)}</div>
-              <div class="sub-meta">${s.tests} CBT test(s) • ${s.studyCount} study topic(s) (${s.studyMins}m)</div>
-            </div>
-            <div class="sub-score">${escapeHtml(scoreText)}</div>
+        <div class="subject-item">
+          <div class="subject-top">
+            <span class="subject-name">${esc(s.subject)}</span>
+            <span class="subject-pct">${esc(label)}</span>
           </div>
-          <div class="bar-track">
-            <div class="bar-fill ${warnClass}" style="width:${Math.max(6, s.mastery)}%"></div>
+          <div class="track"><div class="fill ${isLow ? "low" : ""}" style="width:${Math.max(5, s.bar)}%"></div></div>
+          <div class="subject-foot">
+            <span>${s.tests} CBT • ${s.topics} study (${s.mins}m)</span>
+            <span class="links">
+              <a href="practice.html?subject=${enc}">Practice</a>
+              <a href="study-notes.html?subject=${enc}">Notes</a>
+            </span>
           </div>
-          <div class="sub-actions">
-            <button type="button" class="mini-link" onclick="location.href='practice.html?subject=${encodedSub}'">Practice ${escapeHtml(s.subject)}</button>
-            <button type="button" class="mini-link study" onclick="location.href='study-notes.html?subject=${encodedSub}'">Read Notes</button>
-          </div>
-        </div>`;
+        </div>
+      `;
     }).join("");
   }
 
-  // Smart Next Steps
-  const weak = subjects.filter(s => s.testPct !== null && s.testPct < 60);
-  const studyOnly = subjects.filter(s => s.testPct === null && s.studyCount > 0);
-
-  if (!subjects.length) {
-    $("focusList").innerHTML = `
-      <div class="focus-card">
-        <strong>Ready to Begin</strong>
-        <p>Take a quick 10-question practice test or read one note in the Study Portal to unlock personalized coaching.</p>
-        <button type="button" class="focus-cta" onclick="location.href='practice.html'">Take First Test</button>
-      </div>`;
+  // Coach banner
+  const weak = subjects.find(s => s.pct !== null && s.pct < 60);
+  const coach = $("coachBox");
+  if (weak) {
+    coach.classList.add("warn");
+    $("coachTitle").textContent = `Focus on ${weak.subject} (${weak.pct}%)`;
+    $("coachText").textContent = `Review ${weak.subject} notes in the Study Portal, then take another CBT drill.`;
+    $("coachLink").textContent = "Open Notes";
+    $("coachLink").href = `study-notes.html?subject=${encodeURIComponent(weak.subject)}`;
+  } else if (subjects.length) {
+    coach.classList.remove("warn");
+    $("coachTitle").textContent = "Steady progress across your subjects";
+    $("coachText").textContent = "Keep pairing Study Portal reading with timed CBT sessions to protect your streak.";
+    $("coachLink").textContent = "Practice Now";
+    $("coachLink").href = "practice.html";
   } else {
-    const cards = [];
-    if (weak.length) {
-      const target = weak[0];
-      cards.push(`
-        <div class="focus-card">
-          <strong>Boost ${escapeHtml(target.subject)} (${target.testPct}%)</strong>
-          <p>Your accuracy in ${escapeHtml(target.subject)} is below 60%. Review the study notes first, then retake a timed drill.</p>
-          <button type="button" class="focus-cta" onclick="location.href='study-notes.html?subject=${encodeURIComponent(target.subject)}'">Review ${escapeHtml(target.subject)} Notes</button>
-        </div>`);
-    }
-    if (studyOnly.length) {
-      const target = studyOnly[0];
-      cards.push(`
-        <div class="focus-card">
-          <strong>Test Your ${escapeHtml(target.subject)} Reading</strong>
-          <p>You studied ${target.studyCount} topic(s) in ${escapeHtml(target.subject)} via the Study Portal. Take a CBT quiz to lock it in.</p>
-          <button type="button" class="focus-cta" onclick="location.href='practice.html?subject=${encodeURIComponent(target.subject)}'">Start ${escapeHtml(target.subject)} CBT</button>
-        </div>`);
-    }
-    if (!cards.length) {
-      const best = subjects[subjects.length - 1];
-      cards.push(`
-        <div class="focus-card good">
-          <strong>Strong Momentum in ${escapeHtml(best.subject)}!</strong>
-          <p>You're scoring ${best.testPct}% and keeping your study portal active. Push your streak one more day.</p>
-          <button type="button" class="focus-cta" onclick="location.href='practice.html'">Keep Practicing</button>
-        </div>`);
-    }
-    $("focusList").innerHTML = cards.join("");
+    coach.classList.remove("warn");
+    $("coachTitle").textContent = "Start tracking your preparation";
+    $("coachText").textContent = "Finish a CBT test or read a topic in the Study Portal to see tailored recommendations.";
+    $("coachLink").textContent = "Start Practice";
+    $("coachLink").href = "practice.html";
   }
 
-  // Activity Log
-  $("activityCountBadge").textContent = `${allCombined.length} Record${allCombined.length === 1 ? "" : "s"}`;
-  if (!allCombined.length) {
-    $("activityList").innerHTML = `<div class="empty"><p>No matching activity for this filter.</p></div>`;
+  // Activity list
+  $("activityCount").textContent = `${combined.length} item${combined.length === 1 ? "" : "s"}`;
+  if (!combined.length) {
+    $("activityList").innerHTML = `<div class="empty"><p>No activity recorded yet.</p></div>`;
   } else {
-    $("activityList").innerHTML = allCombined.slice(0, 25).map(item => {
-      if (item.type === "practice") {
+    $("activityList").innerHTML = combined.slice(0, 25).map(item => {
+      if (item._kind === "practice") {
         return `
-          <div class="log-item">
-            <div class="log-left">
-              <span class="tag practice">CBT • ${escapeHtml(item.exam)}</span>
-              <div class="log-info">
-                <strong>${escapeHtml(item.subject)}</strong>
-                <small>${formatDate(item.completedAt)}</small>
-              </div>
+          <div class="row">
+            <div class="row-left">
+              <div class="row-title">CBT • ${esc(item.exam)} — ${esc(item.subject)}</div>
+              <div class="row-meta">${fmtDate(item.completedAt)}</div>
             </div>
-            <div class="log-right">
-              <strong>${item.score}/${item.total} (${item.percentage}%)</strong>
-              <small>${Math.max(1, Math.round(item.durationSec / 60))} min</small>
+            <div class="row-right">
+              <div class="row-score">${item.score}/${item.total} (${item.percentage}%)</div>
+              <div class="row-sub">${Math.max(1, Math.round((item.durationSec || 0) / 60))} min</div>
             </div>
-          </div>`;
+          </div>
+        `;
       }
       return `
-        <div class="log-item">
-          <div class="log-left">
-            <span class="tag study">PORTAL</span>
-            <div class="log-info">
-              <strong>${escapeHtml(item.subject)} — ${escapeHtml(item.topic)}</strong>
-              <small>${escapeHtml(item.portal)} • ${formatDate(item.completedAt)}</small>
-            </div>
+        <div class="row">
+          <div class="row-left">
+            <div class="row-title">Study • ${esc(item.subject)} — ${esc(item.topic)}</div>
+            <div class="row-meta">${esc(item.portal)} • ${fmtDate(item.completedAt)}</div>
           </div>
-          <div class="log-right">
-            <strong>Completed</strong>
-            <small>${item.minutes} min read</small>
+          <div class="row-right">
+            <div class="row-score">Completed</div>
+            <div class="row-sub">${item.minutes} min read</div>
           </div>
-        </div>`;
+        </div>
+      `;
     }).join("");
   }
 }
 
-// Filter listeners
-$("sourceFilters").addEventListener("click", e => {
+$("sourceSeg").addEventListener("click", e => {
   const btn = e.target.closest("[data-source]");
   if (!btn) return;
   sourceFilter = btn.dataset.source;
-  $("sourceFilters").querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p === btn));
-  renderDashboard();
+  $("sourceSeg").querySelectorAll("button").forEach(b => b.classList.toggle("active", b === btn));
+  render();
 });
 
-$("examFilters").addEventListener("click", e => {
+$("examSeg").addEventListener("click", e => {
   const btn = e.target.closest("[data-exam]");
   if (!btn) return;
   examFilter = btn.dataset.exam;
-  $("examFilters").querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p === btn));
-  renderDashboard();
+  $("examSeg").querySelectorAll("button").forEach(b => b.classList.toggle("active", b === btn));
+  render();
 });
 
-// Sample progress button for instant testing on mobile
-$("demoBtn").addEventListener("click", () => {
-  recordPracticeSession({ exam: "JAMB", subject: "Economics", score: 17, total: 20, durationSec: 540 });
-  recordPracticeSession({ exam: "JAMB", subject: "Use of English", score: 11, total: 20, durationSec: 600 });
-  recordStudySession({ portal: "Study Library", exam: "JAMB", subject: "Government", topic: "United Nations Principal Organs", minutes: 12 });
-  recordStudySession({ portal: "Study Notes", exam: "WAEC", subject: "Literature", topic: "To Kill a Mockingbird Summary", minutes: 9 });
-  renderDashboard();
-});
+$("sampleBtn").addEventListener("click", async () => {
+  $("sampleBtn").disabled = true;
+  const r1 = await recordPracticeSession({ exam: "JAMB", subject: "Economics", score: 17, total: 20, durationSec: 540 });
+  const r2 = await recordPracticeSession({ exam: "JAMB", subject: "Use of English", score: 10, total: 20, durationSec: 600 });
+  const r3 = await recordStudySession({ portal: "Study Library", exam: "JAMB", subject: "Government", topic: "UN Principal Organs", minutes: 12 });
+  const r4 = await recordStudySession({ portal: "Study Notes", exam: "WAEC", subject: "Literature", topic: "An Inspector Calls", minutes: 8 });
+  $("sampleBtn").disabled = false;
 
-$("resetBtn").addEventListener("click", () => {
-  if (!currentUser) return;
-  if (confirm("Clear all recorded CBT and Study Portal progress for this account?")) {
-    clearUserProgress(currentUser.uid);
-    renderDashboard();
+  if (!r1 && !r2 && !r3 && !r4) {
+    toast("Sign in first so progress can save to your account.");
+    return;
   }
+  render();
+  toast("Sample CBT & Study Portal progress added.");
 });
 
-// Boot with Firebase Auth check
-async function init() {
-  currentUser = await waitForUser();
-  if (!currentUser) {
+$("clearBtn").addEventListener("click", () => {
+  if (!uid) return;
+  if (!confirm("Clear all progress for this account?")) return;
+  clearUserProgress(uid);
+  render();
+  toast("Progress cleared.");
+});
+
+window.addEventListener("ep:progress-updated", render);
+
+async function boot() {
+  const user = await waitForUser();
+  if (!user) {
     location.replace(new URL("auth.html", window.location.href).href);
     return;
   }
-  const name = currentUser.displayName || currentUser.email?.split("@")[0] || "Student";
-  $("studentLabel").textContent = `${name} • CBT & Study Portal Analytics`;
-  document.body.classList.add("auth-ready");
-  renderDashboard();
+  uid = user.uid;
+  const name = user.displayName || user.email?.split("@")[0] || "Student";
+  $("studentSub").textContent = `${name} • Progress Tracker`;
+  document.body.classList.add("ready");
+  render();
 }
 
-init();
+boot();
 </script>
 </body>
 </html>
