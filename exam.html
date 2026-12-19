@@ -563,16 +563,6 @@ header a {
  cursor:pointer;
 }
 .ai-button:disabled {opacity:.55;cursor:not-allowed}
-.ai-stop-button {
- padding:12px 14px;
- border:1px solid var(--danger);
- border-radius:9px;
- background:transparent;
- color:var(--danger);
- font-size:12px;
- font-weight:800;
- cursor:pointer;
-}
 .ai-retry-button {
  padding:8px 11px;
  border:1px solid #8b5cf6;
@@ -935,7 +925,6 @@ function toggleDarkMode() {
 }
 
 function returnToPractice() {
- cancelActiveAIStream();
  window.location.href = "practice.html";
 }
 
@@ -1816,14 +1805,7 @@ function renderTopicBreakdown() {
 
 /* ONE QUESTION REVIEW SYSTEM */
 
-function cancelActiveAIStream() {
- if (aiBusy && activeAIController) {
-  activeAIController.abort();
- }
-}
-
 function filterReviews(type,button) {
- cancelActiveAIStream();
  reviewFilter=type;
 
  document.querySelectorAll(".filter-tab").forEach(item=>{
@@ -1863,7 +1845,6 @@ function navigateReview(step) {
 
  if (target<0||target>=reviewIndices.length) return;
 
- cancelActiveAIStream();
  reviewPosition=target;
  renderSingleReview();
  renderReviewNavigator();
@@ -1875,7 +1856,6 @@ function navigateReview(step) {
 function jumpToReview(position) {
  if (position<0||position>=reviewIndices.length) return;
 
- cancelActiveAIStream();
  reviewPosition=position;
  renderSingleReview();
  renderReviewNavigator();
@@ -2039,7 +2019,7 @@ function renderSingleReview() {
  explanation.className="explanation-box";
 
  const explanationTitle=document.createElement("strong");
- explanationTitle.textContent="📖 Question Bank Explanation";
+ explanationTitle.textContent="📖 Explanations";
 
  const explanationText=document.createElement("p");
  explanationText.style.marginTop="5px";
@@ -2093,20 +2073,14 @@ function renderSingleReview() {
   ? "↻ Regenerate Pilot AI Explanation"
   : "✦ Get Pilot AI Explanation";
 
- const stopButton=document.createElement("button");
- stopButton.className="ai-stop-button hidden";
- stopButton.textContent="■ Stop";
- stopButton.onclick=()=>cancelActiveAIStream();
-
  aiButton.onclick=()=>fetchAIExplanation(
   globalIndex,
   aiContent,
   aiButton,
-  stopButton,
   { forceRegenerate: Boolean(aiExplanationCache[cacheKey]) }
  );
 
- actionsRow.append(aiButton,stopButton);
+ actionsRow.append(aiButton);
  aiBody.append(intro,aiContent,actionsRow);
  aiPanel.append(aiHeader,aiBody);
 
@@ -2139,35 +2113,35 @@ function renderSingleReview() {
 
 function buildAIPrompt(q,userAnswer) {
  const options=q.options.map((option,index)=>
-  `${OPTION_LETTERS[index]||index+1}. ${option}`
+  `${OPTION_LETTERS[index]||index+1}. ${String(option || "").trim()}`
  ).join("\n");
 
  const userChoice=userAnswer===null
   ?"The student did not answer this question."
-  :`${OPTION_LETTERS[userAnswer]||userAnswer+1}. ${q.options[userAnswer]}`;
+  :`${OPTION_LETTERS[userAnswer]||userAnswer+1}. ${String(q.options[userAnswer] || "").trim()}`;
 
  return `
-SUBJECT: ${q.subjectLabel}
-TOPIC: ${q.topic}
-QUESTION: ${q.q}
+SUBJECT: ${String(q.subjectLabel || "General").trim()}
+TOPIC: ${String(q.topic || "General").trim()}
+QUESTION: ${String(q.q || "").trim()}
 
 OPTIONS:
 ${options}
 
 VERIFIED CORRECT OPTION:
-${OPTION_LETTERS[q.correct]}. ${q.options[q.correct]}
+${OPTION_LETTERS[q.correct]}. ${String(q.options[q.correct] || "").trim()}
 
 STUDENT'S ANSWER:
 ${userChoice}
 
-QUESTION BANK EXPLANATION:
-${q.exp}
+EXPLANATIONS:
+${String(q.exp || "").trim()}
 
 INSTRUCTIONS:
 1. Carefully analyse the question and the supplied answer key.
 2. Explain what the question is asking in simple, student-friendly language.
 3. Explain in detail why the verified correct option is correct.
-4. Explain separately why each option (A–E as applicable) is correct or incorrect.
+4. Explain separately why each option (A-E as applicable) is correct or incorrect.
 5. Clearly identify the student's mistake if they selected a wrong answer.
 6. Give a simple key concept to remember and one practical Nigerian examination tip.
 7. If the supplied answer key appears inconsistent with the question, flag that it needs verification.
@@ -2180,7 +2154,20 @@ Use these headings:
 ### Your Answer Analysis
 ### Key Concept to Remember
 ### Pilot AI Exam Tip
- `;
+ `.trim();
+}
+
+function buildWorkerMessages(promptText) {
+ return [
+  {
+   role:"system",
+   content:"You are Pilot AI, an accurate, patient and knowledgeable Nigerian examination tutor inside Exam Pilot. Teach step by step and follow the requested Markdown headings."
+  },
+  {
+   role:"user",
+   content:String(promptText || "").trim()
+  }
+ ];
 }
 
 async function readAIStream(response,onText) {
@@ -2265,7 +2252,74 @@ async function readAIStream(response,onText) {
  return fullText;
 }
 
-async function fetchAIExplanation(index,container,button,stopButton,options={}) {
+async function requestWorkerExplanation(promptText,signal) {
+ const messages = buildWorkerMessages(promptText);
+
+ // Primary attempt: strict OpenAI-compatible payload with streaming
+ let response = await fetch(WORKER_URL,{
+  method:"POST",
+  headers:{
+   "Content-Type":"application/json",
+   "Accept":"text/event-stream"
+  },
+  body:JSON.stringify({
+   messages,
+   stream:true
+  }),
+  signal
+ });
+
+ // If Worker rejects stream:true with HTTP 400, retry once without stream flag
+ if (response.status === 400) {
+  const fallbackResponse = await fetch(WORKER_URL,{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json"
+   },
+   body:JSON.stringify({
+    messages
+   }),
+   signal
+  });
+  if (fallbackResponse.ok) {
+   response = fallbackResponse;
+  }
+ }
+
+ if (!response.ok) {
+  let detail = "";
+  try {
+   const data = await response.json();
+   detail = data.error?.message || data.error || data.details || data.message || "";
+  } catch {
+   detail = await response.text().catch(()=>"");
+  }
+  throw new Error(
+   `Worker returned HTTP ${response.status}. ` +
+   (detail || "Check your Cloudflare Worker message validation.")
+  );
+ }
+
+ const contentType = (response.headers.get("content-type") || "").toLowerCase();
+
+ if (contentType.includes("application/json")) {
+  const data = await response.json();
+  if (data.error) {
+   throw new Error(data.error.message || data.error);
+  }
+  const text =
+   data.choices?.[0]?.message?.content ??
+   data.reply ??
+   data.response ??
+   data.text ??
+   "";
+  return String(text || "");
+ }
+
+ return response;
+}
+
+async function fetchAIExplanation(index,container,button,options={}) {
  const q=questions[index];
  if (!q||!container||!button||aiBusy) return;
 
@@ -2282,60 +2336,25 @@ async function fetchAIExplanation(index,container,button,stopButton,options={}) 
 
  button.disabled = true;
  button.textContent = "⏳ Pilot AI is streaming...";
- if (stopButton) stopButton.classList.remove("hidden");
 
  container.innerHTML =
   '<div class="typing"><span></span><span></span><span></span></div>';
 
  try {
-  const response = await fetch(WORKER_URL,{
-   method:"POST",
-   headers:{
-    "Content-Type":"application/json",
-    "Accept":"text/event-stream"
-   },
-   body:JSON.stringify({
-    messages:[
-     {
-      role:"system",
-      content:"You are Pilot AI, an accurate, patient and knowledgeable Nigerian examination tutor inside Exam Pilot. Teach step by step and follow the requested Markdown headings."
-     },
-     {
-      role:"user",
-      content:buildAIPrompt(q,userAnswers[index])
-     }
-    ],
-    stream:true
-   }),
-   signal:activeAIController.signal
-  });
+  const promptText = buildAIPrompt(q,userAnswers[index]);
+  const result = await requestWorkerExplanation(promptText,activeAIController.signal);
 
-  if (!response.ok) {
-   let detail = "";
-   try {
-    const data = await response.json();
-    detail = data.error || data.details || data.message || "";
-   } catch {
-    detail = await response.text().catch(()=>"");
-   }
-   throw new Error(
-    `Worker returned HTTP ${response.status}. ` +
-    (detail || "Check your Cloudflare Worker configuration.")
-   );
+  let answer = "";
+  if (typeof result === "string") {
+   answer = result.trim();
+   container.innerHTML = renderMarkdown(answer);
+  } else {
+   answer = (await readAIStream(result,partialText => {
+    container.innerHTML = renderMarkdown(partialText);
+   })).trim();
   }
 
-  const contentType = response.headers.get("content-type") || "";
-  if (contentType.includes("application/json")) {
-   const data = await response.json();
-   if (data.error) throw new Error(data.error);
-   throw new Error("Worker returned JSON instead of a streaming AI response.");
-  }
-
-  const answer = await readAIStream(response,partialText => {
-   container.innerHTML = renderMarkdown(partialText);
-  });
-
-  if (!answer.trim()) {
+  if (!answer) {
    throw new Error("Pilot AI returned an empty explanation.");
   }
 
@@ -2369,7 +2388,6 @@ async function fetchAIExplanation(index,container,button,stopButton,options={}) 
   aiBusy = false;
   activeAIController = null;
   button.disabled = false;
-  if (stopButton) stopButton.classList.add("hidden");
  }
 }
 
