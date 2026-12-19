@@ -1,1680 +1,1868 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Examination | EXAM PILOT</title>
-    <meta name="theme-color" content="#10b981">
-    <style>
-        :root {
-            --success-bg: #f0fdf4;
-            --success-border: #22c55e;
-            --success-text: #166534;
-            --danger-bg: #fef2f2;
-            --danger-border: #ef4444;
-            --danger-text: #991b1b;
-            --warning-bg: #fffbeb;
-            --warning-border: #f59e0b;
-            --warning-text: #92400e;
-            --primary: #10b981;
-            --primary-dark: #059669;
-            --primary-glow: rgba(16, 185, 129, 0.25);
-            --dark: #0f172a;
-            --gray: #64748b;
-            --card-border: rgba(16, 185, 129, 0.15);
-            --bg-main: #f1f5f9;
-            --card-bg: rgba(255, 255, 255, 0.92);
-            --text-main: #0f172a;
-            --option-border: #cbd5e1;
-            --option-hover: #ecfdf5;
-            --instruction-bg: #f8fafc;
-            --instruction-text: #475569;
-            --jump-btn-bg: #e2e8f0;
-            --jump-btn-text: #0f172a;
-            --card-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#10b981">
+<title>Examination | EXAM PILOT</title>
 
-        [data-theme="dark"] {
-            --bg-main: #020617;
-            --card-bg: rgba(15, 23, 42, 0.88);
-            --text-main: #f8fafc;
-            --dark: #f8fafc;
-            --gray: #94a3b8;
-            --option-border: #334155;
-            --option-hover: #064e3b;
-            --instruction-bg: #0f172a;
-            --instruction-text: #cbd5e1;
-            --success-bg: rgba(6, 78, 59, 0.42);
-            --success-text: #a7f3d0;
-            --success-border: #059669;
-            --danger-bg: rgba(127, 29, 29, 0.42);
-            --danger-text: #fecaca;
-            --danger-border: #dc2626;
-            --warning-bg: rgba(120, 53, 15, 0.42);
-            --warning-text: #fcd34a;
-            --warning-border: #d97706;
-            --jump-btn-bg: #1e293b;
-            --jump-btn-text: #f8fafc;
-            --card-border: rgba(255, 255, 255, 0.08);
-            --primary-glow: rgba(16, 185, 129, 0.4);
-        }
+<style>
+:root {
+ --primary:#10b981;
+ --primary-dark:#059669;
+ --bg:#f1f5f9;
+ --card:#fff;
+ --text:#0f172a;
+ --gray:#64748b;
+ --border:#cbd5e1;
+ --soft:#f8fafc;
+ --success:#166534;
+ --danger:#dc2626;
+ --warning:#f59e0b;
+}
+[data-theme="dark"] {
+ --bg:#020617;
+ --card:#0f172a;
+ --text:#f8fafc;
+ --gray:#94a3b8;
+ --border:#334155;
+ --soft:#172033;
+ --success:#86efac;
+ --danger:#fca5a5;
+}
+* {box-sizing:border-box;margin:0;padding:0;outline:none}
+body {
+ background:var(--bg);
+ color:var(--text);
+ font-family:system-ui,-apple-system,sans-serif;
+ height:100dvh;
+ display:flex;
+ flex-direction:column;
+ overflow:hidden;
+}
+header {
+ height:52px;
+ flex-shrink:0;
+ background:#0f172a;
+ color:white;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:8px 15px;
+}
+header h1 {font-size:15px;letter-spacing:.5px}
+header a {
+ color:#a7f3d0;
+ text-decoration:none;
+ font-size:12px;
+ padding:6px 9px;
+ background:#ffffff12;
+ border-radius:7px;
+}
+.header-controls {display:flex;gap:5px}
+.icon-btn {
+ background:#ffffff15;
+ color:white;
+ border:1px solid #ffffff25;
+ padding:7px 10px;
+ border-radius:8px;
+ cursor:pointer;
+}
+.main-viewport {
+ flex:1;
+ width:100%;
+ max-width:700px;
+ margin:auto;
+ padding:12px;
+ display:flex;
+ flex-direction:column;
+ overflow:hidden;
+}
+.progress-wrapper {margin-bottom:9px;flex-shrink:0}
+.progress-info {
+ display:flex;
+ justify-content:space-between;
+ gap:5px;
+ font-size:11px;
+ color:var(--gray);
+ font-weight:700;
+ margin-bottom:5px;
+}
+.progress-bar {
+ height:6px;
+ background:var(--border);
+ border-radius:20px;
+ overflow:hidden;
+}
+#progress-fill {
+ height:100%;
+ width:0;
+ background:var(--primary);
+ transition:width .3s;
+}
+.subject-switcher-bar {
+ display:flex;
+ gap:6px;
+ overflow-x:auto;
+ margin-bottom:9px;
+ padding-bottom:3px;
+ flex-shrink:0;
+}
+.subject-tab-btn {
+ border:1px solid var(--border);
+ background:var(--soft);
+ color:var(--text);
+ padding:7px 11px;
+ border-radius:8px;
+ font-size:11px;
+ font-weight:700;
+ white-space:nowrap;
+ cursor:pointer;
+}
+.subject-tab-btn.active {background:var(--primary);color:white}
+.grand-card {
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:15px;
+ padding:15px;
+ flex:1;
+ display:flex;
+ flex-direction:column;
+ overflow:hidden;
+ min-height:0;
+}
+.hidden {display:none!important}
+.badge-controls {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:10px;
+}
+.timer-badge {
+ background:#047857;
+ color:white;
+ padding:6px 10px;
+ border-radius:8px;
+ font-size:12px;
+ font-weight:800;
+}
+.toggle-jump-btn {
+ background:var(--soft);
+ color:var(--text);
+ border:1px solid var(--primary);
+ border-radius:8px;
+ padding:6px 10px;
+ cursor:pointer;
+ font-size:11px;
+ font-weight:700;
+}
+.instruction-tag {
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ background:var(--soft);
+ padding:9px;
+ border-left:4px solid var(--primary);
+ border-radius:7px;
+ margin-bottom:12px;
+ font-size:12px;
+ font-weight:700;
+}
+.year-pill {color:var(--primary);white-space:nowrap}
+.question-area {position:relative;padding-right:38px;margin-bottom:14px}
+.question-text {font-size:16px;font-weight:750;line-height:1.5}
+.audio-speech-btn {
+ position:absolute;
+ right:0;
+ top:0;
+ border:0;
+ background:var(--primary);
+ color:white;
+ border-radius:50%;
+ width:32px;
+ height:32px;
+ cursor:pointer;
+}
+.options-container {
+ display:flex;
+ flex-direction:column;
+ gap:9px;
+ flex:1;
+ overflow-y:auto;
+ padding:2px 3px 10px 0;
+}
+.option-btn {
+ display:flex;
+ gap:10px;
+ align-items:flex-start;
+ width:100%;
+ padding:12px;
+ text-align:left;
+ border:1px solid var(--border);
+ border-radius:10px;
+ background:var(--card);
+ color:var(--text);
+ font-size:13px;
+ font-weight:600;
+ cursor:pointer;
+ line-height:1.4;
+}
+.option-btn.selected {
+ border:2px solid var(--primary);
+ background:rgba(16,185,129,.12);
+}
+.opt-letter {
+ min-width:23px;
+ height:23px;
+ border-radius:6px;
+ background:var(--soft);
+ display:grid;
+ place-items:center;
+ font-weight:800;
+ font-size:11px;
+}
+.option-btn.selected .opt-letter {background:var(--primary);color:white}
+.next-subject-banner {margin-bottom:9px}
+.next-subject-btn {
+ width:100%;
+ padding:9px;
+ border:1px solid var(--primary);
+ background:#10b98120;
+ color:var(--primary);
+ border-radius:9px;
+ font-weight:800;
+ cursor:pointer;
+}
+.control-panel {display:flex;gap:6px}
+.action-btn,.flag-btn {
+ flex:1;
+ border:0;
+ padding:11px 7px;
+ border-radius:9px;
+ background:var(--primary);
+ color:white;
+ font-size:12px;
+ font-weight:800;
+ cursor:pointer;
+}
+.nav-btn {background:var(--soft);color:var(--primary);border:1px solid var(--border)}
+.submit-btn-style {background:#dc2626;color:white}
+.flag-btn {background:#fffbeb;color:#92400e;border:1px solid #f59e0b}
+.flag-btn.flagged {background:#f59e0b;color:white}
+.action-btn:disabled {opacity:.4;cursor:not-allowed}
+.jump-grid-container {
+ position:absolute;
+ bottom:65px;
+ left:12px;
+ right:12px;
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:12px;
+ z-index:50;
+ max-height:250px;
+ overflow-y:auto;
+ box-shadow:0 8px 25px #0003;
+}
+.jump-grid-header {display:flex;justify-content:space-between;margin-bottom:9px}
+.jump-grid {display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.jump-item {
+ text-align:center;
+ padding:9px 2px;
+ border-radius:6px;
+ background:var(--soft);
+ color:var(--text);
+ cursor:pointer;
+ font-size:12px;
+ font-weight:800;
+}
+.jump-item.active {background:var(--primary);color:white}
+.jump-item.answered {background:#dcfce7;color:#166534}
+.jump-item.flagged:after {content:"🚩";font-size:8px}
+.shortcuts-hint {font-size:10px;color:var(--gray);margin-top:9px;text-align:center}
+.scrollable-result-view {overflow-y:auto;flex:1;padding-bottom:10px}
+.marking-hero {
+ text-align:center;
+ padding:17px;
+ border-radius:13px;
+ background:#10b98115;
+ border:1px solid #10b98140;
+ margin-bottom:12px;
+}
+.marking-kicker {font-size:10px;color:var(--primary);font-weight:900}
+.marking-hero h2 {font-size:17px;margin-top:6px}
+.score-display {font-size:35px;font-weight:900;color:var(--primary);margin:8px}
+.accuracy-track {height:8px;background:var(--border);border-radius:20px;overflow:hidden}
+.accuracy-fill {height:100%;background:var(--primary)}
+.stats-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.stat-card {background:var(--soft);border:1px solid var(--border);padding:10px 3px;text-align:center;border-radius:10px}
+.stat-value {font-size:18px;font-weight:900;color:var(--primary)}
+.wrong-val {color:var(--danger)}
+.empty-val {color:var(--warning)}
+.stat-label {font-size:9px;color:var(--gray);font-weight:800}
+.subject-scores-panel,.topic-breakdown {
+ background:var(--soft);
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:12px;
+ margin-bottom:12px;
+}
+.subject-scores-panel h4,.topic-breakdown h4 {font-size:12px;color:var(--primary);margin-bottom:9px}
+.subject-score-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.subject-score-card {padding:10px;background:var(--card);border:1px solid var(--border);border-radius:8px}
+.subject-score-top {display:flex;justify-content:space-between;gap:5px;font-size:12px;font-weight:800}
+.subject-score-pct {color:var(--primary)}
+.subject-score-fraction {font-size:17px;font-weight:900;margin-top:5px}
+.subject-score-sub {font-size:10px;color:var(--gray)}
+.marking-actions-bar {display:flex;gap:7px;margin-bottom:12px}
+.marking-actions-bar button {font-size:11px}
+.topic-row {display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed var(--border);font-size:11px}
+.marking-section-title {display:flex;justify-content:space-between;font-size:11px;font-weight:900;margin:13px 0 8px}
+.filter-tabs {display:flex;gap:6px}
+.filter-tab {
+ flex:1;
+ border:1px solid var(--border);
+ background:var(--soft);
+ color:var(--text);
+ padding:8px;
+ border-radius:8px;
+ font-size:11px;
+ font-weight:800;
+ cursor:pointer;
+}
+.filter-tab.active {background:var(--primary);color:white}
+.review-card {
+ padding:12px;
+ margin-top:10px;
+ background:var(--soft);
+ border:1px solid var(--border);
+ border-left:4px solid var(--border);
+ border-radius:10px;
+ font-size:12px;
+}
+.review-card.is-correct {border-left-color:#22c55e}
+.review-card.is-wrong {border-left-color:#ef4444}
+.review-card.is-unanswered {border-left-color:#f59e0b}
+.review-meta-row {display:flex;justify-content:space-between;gap:7px;flex-wrap:wrap;margin-bottom:9px}
+.choice-badge {font-size:10px;font-weight:900}
+.badge-correct {color:#16a34a}
+.badge-wrong {color:#dc2626}
+.badge-unanswered {color:#d97706}
+.answer-compare-grid {display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}
+.answer-box {padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--card);overflow-wrap:anywhere}
+.answer-box small {display:block;color:var(--gray);font-size:9px;font-weight:900;margin-bottom:4px}
+.correct-box {border-color:#22c55e}
+.wrong-box {border-color:#ef4444}
+.explanation-box,.ai-explanation-box {
+ padding:10px;
+ border-radius:8px;
+ margin-top:8px;
+ line-height:1.5;
+ overflow-wrap:anywhere;
+}
+.explanation-box {background:#dcfce7;color:#166534}
+.ai-explanation-box {background:#f3e8ff;color:#6b21a8}
+.modal-overlay {
+ position:fixed;
+ inset:0;
+ background:#0009;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ z-index:1000;
+}
+.modal {width:90%;max-width:330px;background:var(--card);color:var(--text);padding:20px;border-radius:14px}
+.modal h3 {margin-bottom:8px}
+.modal p {font-size:12px;color:var(--gray);margin-bottom:15px}
+.modal-actions {display:flex;gap:8px}
+.loading-view {flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.spinner {width:35px;height:35px;border:3px solid #10b98130;border-top-color:var(--primary);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:12px}
+@keyframes spin {to{transform:rotate(360deg)}}
+@media(max-width:480px) {
+ .subject-score-grid {grid-template-columns:1fr}
+ .question-text {font-size:15px}
+ .stats-grid {gap:4px}
+ .stat-label {font-size:8px}
+ .answer-compare-grid {grid-template-columns:1fr}
+}
+</style>
 
-        * {
-            box-sizing: border-box;
-            outline: none;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            background-color: var(--bg-main);
-            background-image: radial-gradient(var(--primary-glow) 1px, transparent 1px);
-            background-size: 24px 24px;
-            font-family: system-ui, -apple-system, sans-serif;
-            color: var(--text-main);
-            transition: background-color 0.3s, color 0.3s;
-            height: 100vh;
-            height: 100dvh;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-
-        header {
-            background: rgba(15, 23, 42, 0.94);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            color: white;
-            padding: 8px 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 50px;
-            flex-shrink: 0;
-        }
-
-        header h1 {
-            font-size: 0.95rem;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            background: linear-gradient(135deg, #ffffff 0%, #a7f3d0 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        header a {
-            color: #94a3b8;
-            text-decoration: none;
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 5px 8px;
-            border-radius: 6px;
-            background: rgba(255,255,255,0.05);
-        }
-
-        .header-controls {
-            display: flex;
-            gap: 5px;
-        }
-
-        .icon-btn {
-            background: rgba(255,255,255,0.08);
-            color: white;
-            border: 1px solid rgba(255,255,255,0.12);
-            padding: 5px 9px;
-            border-radius: 8px;
-            font-size: 0.8rem;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        .icon-btn:hover { background: rgba(16, 185, 129, 0.25); }
-
-        .main-viewport {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            padding: 12px;
-            max-width: 660px;
-            width: 100%;
-            margin: 0 auto;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .progress-wrapper {
-            margin-bottom: 8px;
-            flex-shrink: 0;
-        }
-        .progress-info {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 4px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: var(--gray);
-        }
-        .progress-bar {
-            width: 100%;
-            background: var(--option-border);
-            height: 6px;
-            border-radius: 999px;
-            overflow: hidden;
-        }
-        #progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--primary), #34d399);
-            width: 0%;
-            transition: width 0.4s ease;
-        }
-
-        /* SUBJECT SWITCHER BAR ON TOP OF QUESTIONS PAGE */
-        .subject-switcher-bar {
-            display: flex;
-            gap: 6px;
-            overflow-x: auto;
-            padding-bottom: 4px;
-            margin-bottom: 10px;
-            flex-shrink: 0;
-            scrollbar-width: thin;
-        }
-        .subject-tab-btn {
-            background: var(--instruction-bg);
-            color: var(--text-main);
-            border: 1px solid var(--option-border);
-            padding: 6px 11px;
-            border-radius: 9px;
-            font-size: 0.74rem;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: all 0.15s ease;
-        }
-        .subject-tab-btn:hover {
-            border-color: var(--primary);
-        }
-        .subject-tab-btn.active {
-            background: linear-gradient(135deg, var(--primary), #059669);
-            color: white;
-            border-color: var(--primary);
-            box-shadow: 0 2px 10px rgba(16, 185, 129, 0.25);
-        }
-
-        .grand-card {
-            background: var(--card-bg);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            padding: 16px;
-            border-radius: 16px;
-            border: 1px solid var(--card-border);
-            box-shadow: var(--card-shadow);
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .badge-controls {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-            flex-shrink: 0;
-            gap: 6px;
-        }
-
-        .timer-badge {
-            background: linear-gradient(135deg, #065f46, var(--primary));
-            color: white;
-            padding: 4px 10px;
-            border-radius: 8px;
-            font-size: 0.78rem;
-            font-weight: 700;
-        }
-
-        .toggle-jump-btn {
-            background: var(--card-bg);
-            color: var(--text-main);
-            border: 1px dashed var(--primary);
-            padding: 4px 10px;
-            border-radius: 8px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .instruction-tag {
-            background: var(--instruction-bg);
-            color: var(--instruction-text);
-            font-size: 0.78rem;
-            padding: 7px 12px;
-            border-radius: 8px;
-            margin-bottom: 10px;
-            border-left: 4px solid var(--primary);
-            line-height: 1.4;
-            font-weight: 600;
-            flex-shrink: 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .year-pill {
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--primary-dark);
-            padding: 2px 8px;
-            border-radius: 999px;
-            font-size: 0.7rem;
-            font-weight: 800;
-            white-space: nowrap;
-        }
-        [data-theme="dark"] .year-pill { color: #6ee7b7; }
-
-        .question-area {
-            position: relative;
-            padding-right: 40px;
-            margin-bottom: 12px;
-            flex-shrink: 0;
-        }
-
-        .question-text {
-            font-size: 1.02rem;
-            color: var(--text-main);
-            font-weight: 700;
-            line-height: 1.45;
-        }
-
-        .audio-speech-btn {
-            position: absolute;
-            right: 0;
-            top: 0;
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 32px;
-            height: 32px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.9rem;
-            cursor: pointer;
-        }
-
-        .options-container {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            flex: 1;
-            overflow-y: auto;
-            padding-right: 4px;
-            margin-bottom: 10px;
-        }
-
-        .option-btn {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            width: 100%;
-            padding: 11px 14px;
-            border: 1px solid var(--option-border);
-            border-radius: 10px;
-            background: var(--card-bg);
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            font-weight: 600;
-            text-align: left;
-            color: var(--text-main);
-            line-height: 1.35;
-        }
-        .option-btn:hover {
-            border-color: var(--primary);
-            background: var(--option-hover);
-        }
-        .option-btn.selected {
-            border-color: var(--primary);
-            background: var(--option-hover);
-            color: var(--primary-dark);
-            border-width: 2px;
-        }
-        [data-theme="dark"] .option-btn.selected { color: #a7f3d0; }
-
-        .opt-letter {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 22px;
-            height: 22px;
-            border-radius: 6px;
-            background: var(--jump-btn-bg);
-            color: var(--jump-btn-text);
-            font-size: 0.75rem;
-            font-weight: 800;
-            flex-shrink: 0;
-        }
-        .option-btn.selected .opt-letter {
-            background: var(--primary);
-            color: white;
-        }
-
-        .next-subject-banner {
-            margin-bottom: 8px;
-            flex-shrink: 0;
-        }
-
-        .next-subject-btn {
-            width: 100%;
-            padding: 9px 12px;
-            border-radius: 10px;
-            border: 1px solid rgba(16, 185, 129, 0.45);
-            background: rgba(16, 185, 129, 0.16);
-            color: var(--primary-dark);
-            font-size: 0.8rem;
-            font-weight: 800;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            transition: all 0.15s ease;
-        }
-        [data-theme="dark"] .next-subject-btn {
-            color: #6ee7b7;
-            background: rgba(16, 185, 129, 0.18);
-        }
-        .next-subject-btn:hover {
-            background: var(--primary);
-            color: white;
-        }
-
-        .control-panel {
-            display: flex;
-            justify-content: space-between;
-            gap: 6px;
-            flex-shrink: 0;
-        }
-
-        .action-btn {
-            background: linear-gradient(135deg, var(--primary), #34d399);
-            color: white;
-            border: none;
-            padding: 10px;
-            border-radius: 10px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-            flex: 1;
-        }
-
-        .submit-btn-style { background: linear-gradient(135deg, #dc2626, #ef4444); }
-
-        .flag-btn {
-            background: var(--warning-bg);
-            color: var(--warning-text);
-            border: 1px solid var(--warning-border);
-            padding: 10px 10px;
-            border-radius: 10px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-            flex: 1;
-        }
-        .flag-btn.flagged {
-            background: var(--warning-border);
-            color: white;
-        }
-
-        .nav-btn {
-            background: var(--instruction-bg);
-            color: var(--primary);
-            border: 1px solid var(--option-border);
-            flex: 0.75;
-        }
-
-        .action-btn:disabled, .nav-btn:disabled {
-            background: var(--jump-btn-bg) !important;
-            color: var(--gray) !important;
-            border-color: transparent !important;
-            cursor: not-allowed;
-        }
-
-        .jump-grid-container {
-            position: absolute;
-            bottom: 60px;
-            left: 12px;
-            right: 12px;
-            background: var(--instruction-bg);
-            border-radius: 12px;
-            border: 1px solid var(--option-border);
-            padding: 12px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            z-index: 50;
-            max-height: 260px;
-            overflow-y: auto;
-        }
-        .jump-grid-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 8px;
-        }
-        .jump-grid-label {
-            font-size: 0.7rem;
-            font-weight: 800;
-            color: var(--primary);
-            text-transform: uppercase;
-        }
-        .jump-grid {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 6px;
-        }
-        .jump-item {
-            position: relative;
-            padding: 8px 0;
-            text-align: center;
-            border-radius: 6px;
-            background-color: var(--jump-btn-bg);
-            color: var(--jump-btn-text);
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .jump-item.active {
-            background: var(--primary);
-            color: white;
-        }
-        .jump-item.answered {
-            background: var(--success-bg);
-            color: var(--success-text);
-            border: 1px solid var(--success-border);
-        }
-        .jump-item.flagged::after {
-            content: '🚩';
-            font-size: 7px;
-            position: absolute;
-            top: 1px;
-            right: 2px;
-        }
-
-        /* =====================================================
-           RESULTS & MARKING / EXPLANATION PAGE
-        ===================================================== */
-        .scrollable-result-view {
-            overflow-y: auto;
-            flex: 1;
-            padding-right: 4px;
-            padding-bottom: 12px;
-        }
-
-        .marking-hero {
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(5, 150, 105, 0.04));
-            border: 1px solid rgba(16, 185, 129, 0.28);
-            border-radius: 16px;
-            padding: 16px;
-            margin-bottom: 12px;
-            text-align: center;
-        }
-
-        .marking-kicker {
-            display: inline-block;
-            font-size: 0.68rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--primary);
-            background: rgba(16, 185, 129, 0.14);
-            padding: 3px 10px;
-            border-radius: 999px;
-            margin-bottom: 6px;
-        }
-
-        .marking-hero h2 {
-            font-size: 1.15rem;
-            font-weight: 800;
-            margin-bottom: 4px;
-        }
-
-        .score-display {
-            font-size: 2.35rem;
-            line-height: 1.1;
-            background: linear-gradient(135deg, var(--primary), #34d399);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-weight: 900;
-            margin: 8px 0 6px;
-        }
-
-        .accuracy-track {
-            width: 100%;
-            height: 8px;
-            border-radius: 999px;
-            background: var(--option-border);
-            overflow: hidden;
-            margin: 10px 0 8px;
-        }
-
-        .accuracy-fill {
-            height: 100%;
-            border-radius: 999px;
-            background: linear-gradient(90deg, #10b981, #34d399);
-            transition: width 0.5s ease;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-        .stat-card {
-            background: var(--instruction-bg);
-            padding: 10px 6px;
-            border-radius: 12px;
-            border: 1px solid var(--option-border);
-            text-align: center;
-        }
-        .stat-value {
-            font-size: 1.15rem;
-            font-weight: 900;
-            color: var(--primary);
-        }
-        .stat-value.wrong-val { color: #ef4444; }
-        .stat-value.empty-val { color: #f59e0b; }
-        .stat-label {
-            font-size: 0.65rem;
-            color: var(--gray);
-            text-transform: uppercase;
-            font-weight: 800;
-            margin-top: 2px;
-        }
-
-        .subject-scores-panel {
-            background: var(--instruction-bg);
-            border: 1px solid var(--option-border);
-            border-radius: 12px;
-            padding: 12px;
-            margin-bottom: 12px;
-            text-align: left;
-        }
-        .subject-scores-panel h4 {
-            font-size: 0.74rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--primary);
-            margin-bottom: 10px;
-        }
-        .subject-score-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 8px;
-        }
-        @media (max-width: 480px) {
-            .subject-score-grid { grid-template-columns: 1fr; }
-        }
-        .subject-score-card {
-            background: var(--card-bg);
-            border: 1px solid var(--option-border);
-            border-radius: 10px;
-            padding: 10px 12px;
-        }
-        .subject-score-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 4px;
-        }
-        .subject-score-name {
-            font-size: 0.82rem;
-            font-weight: 800;
-            color: var(--text-main);
-        }
-        .subject-score-pct {
-            font-size: 0.72rem;
-            font-weight: 800;
-            color: var(--primary);
-            background: rgba(16, 185, 129, 0.14);
-            padding: 2px 7px;
-            border-radius: 999px;
-        }
-        .subject-score-fraction {
-            font-size: 1.05rem;
-            font-weight: 900;
-            color: var(--text-main);
-        }
-        .subject-score-sub {
-            font-size: 0.68rem;
-            color: var(--gray);
-            margin-top: 2px;
-        }
-
-        .marking-actions-bar {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-
-        .topic-breakdown {
-            background: var(--instruction-bg);
-            border: 1px solid var(--option-border);
-            border-radius: 12px;
-            padding: 12px;
-            margin-bottom: 12px;
-            text-align: left;
-        }
-        .topic-breakdown h4 {
-            font-size: 0.74rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--primary);
-            margin-bottom: 8px;
-        }
-        .topic-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.78rem;
-            padding: 5px 0;
-            border-bottom: 1px dashed var(--option-border);
-        }
-        .topic-row:last-child { border-bottom: none; }
-
-        .marking-section-title {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.76rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--gray);
-            margin: 12px 0 6px;
-        }
-
-        .filter-tabs {
-            display: flex;
-            gap: 6px;
-            margin-bottom: 8px;
-        }
-        .filter-tab {
-            flex: 1;
-            padding: 7px 6px;
-            border-radius: 9px;
-            border: 1px solid var(--option-border);
-            background: var(--instruction-bg);
-            color: var(--text-main);
-            font-size: 0.72rem;
-            font-weight: 700;
-            cursor: pointer;
-            text-align: center;
-            transition: all 0.15s ease;
-        }
-        .filter-tab.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
-
-        .review-card {
-            margin-top: 10px;
-            background: var(--instruction-bg);
-            border: 1px solid var(--option-border);
-            border-left: 4px solid var(--option-border);
-            padding: 14px;
-            border-radius: 12px;
-            text-align: left;
-        }
-        .review-card.is-correct { border-left-color: #22c55e; }
-        .review-card.is-wrong { border-left-color: #ef4444; }
-        .review-card.is-unanswered { border-left-color: #f59e0b; }
-
-        .review-meta-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 8px;
-            flex-wrap: wrap;
-        }
-
-        .choice-badge {
-            display: inline-block;
-            padding: 3px 8px;
-            border-radius: 999px;
-            font-size: 0.68rem;
-            font-weight: 800;
-            text-transform: uppercase;
-        }
-        .badge-correct { background: var(--success-bg); color: var(--success-text); border: 1px solid var(--success-border); }
-        .badge-wrong { background: var(--danger-bg); color: var(--danger-text); border: 1px solid var(--danger-border); }
-        .badge-unanswered { background: var(--warning-bg); color: var(--warning-text); border: 1px solid var(--warning-border); }
-
-        .answer-compare-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin: 8px 0;
-        }
-        @media (max-width: 480px) {
-            .answer-compare-grid { grid-template-columns: 1fr; }
-        }
-
-        .answer-box {
-            padding: 8px 10px;
-            border-radius: 9px;
-            border: 1px solid var(--option-border);
-            background: var(--card-bg);
-            font-size: 0.78rem;
-            line-height: 1.35;
-        }
-        .answer-box small {
-            display: block;
-            font-size: 0.65rem;
-            text-transform: uppercase;
-            font-weight: 800;
-            color: var(--gray);
-            margin-bottom: 2px;
-        }
-        .answer-box.correct-box {
-            border-color: var(--success-border);
-            background: var(--success-bg);
-            color: var(--success-text);
-        }
-        .answer-box.wrong-box {
-            border-color: var(--danger-border);
-            background: var(--danger-bg);
-            color: var(--danger-text);
-        }
-
-        .explanation-box, .ai-explanation-box {
-            margin-top: 8px;
-            padding: 11px 12px;
-            border-radius: 10px;
-            font-size: 0.8rem;
-            line-height: 1.5;
-        }
-        .explanation-box {
-            background: var(--success-bg);
-            border: 1px solid rgba(34, 197, 94, 0.25);
-            border-left: 4px solid var(--success-border);
-            color: var(--success-text);
-        }
-        .explanation-label {
-            display: block;
-            font-size: 0.68rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 3px;
-            opacity: 0.9;
-        }
-        .ai-explanation-box {
-            background: rgba(168, 85, 247, 0.1);
-            border-left: 4px solid #a855f7;
-            color: #6b21a8;
-        }
-        [data-theme="dark"] .ai-explanation-box {
-            background: rgba(168, 85, 247, 0.2);
-            color: #f3e8ff;
-        }
-
-        .hidden { display: none !important; }
-
-        .modal-overlay {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(4px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-        }
-        .modal {
-            background: var(--card-bg);
-            padding: 20px;
-            border-radius: 16px;
-            max-width: 320px;
-            width: 90%;
-            text-align: center;
-            border: 1px solid var(--card-border);
-        }
-        .modal h3 { margin-bottom: 8px; font-size: 1.1rem; }
-        .modal p { font-size: 0.85rem; color: var(--gray); margin-bottom: 16px; }
-        .modal-actions { display: flex; gap: 8px; }
-
-        .loading-view {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            flex: 1;
-            text-align: center;
-        }
-        .spinner {
-            width: 36px; height: 36px;
-            border: 3px solid rgba(16, 185, 129, 0.2);
-            border-top-color: var(--primary);
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-            margin-bottom: 12px;
-        }
-        @keyframes spin { to { transform: rotate(360deg); } }
-
-        .shortcuts-hint { font-size: 0.65rem; color: var(--gray); text-align: center; margin-top: 8px; }
-    </style>
-
-    <!-- Included Subject Scripts (Loaded in Head) -->
-    <script src="english.js"></script>
-    <script src="government.js"></script>
-    <script src="economics.js"></script>
-    <script src="literature.js"></script>
-    <script src="civic.js"></script>
-    <script src="biology.js"></script>
-    <script src="chemistry.js"></script>
-    <script src="physics.js"></script>
+<!-- Subject question banks -->
+<script src="english.js"></script>
+<script src="government.js"></script>
+<script src="economics.js"></script>
+<script src="literature.js"></script>
+<script src="civic.js"></script>
+<script src="biology.js"></script>
+<script src="chemistry.js"></script>
+<script src="physics.js"></script>
 </head>
+
 <body data-theme="dark">
 
 <header>
-    <h1>EXAM PILOT</h1>
-    <div style="display: flex; align-items: center; gap: 6px;">
-        <a href="practice.html">⚙️ Setup</a>
-        <div class="header-controls">
-            <button class="icon-btn" title="Toggle Dark Mode" onclick="toggleDarkMode()">🌓</button>
-            <button class="icon-btn" title="Pause/Resume Timer" onclick="toggleTimer()">⏱️</button>
-        </div>
-    </div>
+<h1>EXAM PILOT</h1>
+<div style="display:flex;align-items:center;gap:6px">
+<a href="practice.html">⚙️ Setup</a>
+<div class="header-controls">
+<button class="icon-btn" onclick="toggleDarkMode()">🌓</button>
+<button class="icon-btn" onclick="toggleTimer()">⏱️</button>
+</div>
+</div>
 </header>
 
 <div class="main-viewport">
-    <div class="progress-wrapper" id="progress-wrapper-box">
-        <div class="progress-info">
-            <span id="progress-text">Loading Examination...</span>
-            <span id="answered-count">Answered: 0/0</span>
-            <span id="progress-percent">0%</span>
-        </div>
-        <div class="progress-bar"><div id="progress-fill"></div></div>
-    </div>
 
-    <!-- Subject Tabs on Top of Questions Page -->
-    <div id="subject-switcher-bar" class="subject-switcher-bar hidden"></div>
+<div class="progress-wrapper" id="progress-wrapper-box">
+<div class="progress-info">
+<span id="progress-text">Loading Examination...</span>
+<span id="answered-count">Answered: 0/0</span>
+<span id="progress-percent">0%</span>
+</div>
+<div class="progress-bar"><div id="progress-fill"></div></div>
+</div>
 
-    <!-- Loading Card -->
-    <div id="loading-box" class="grand-card">
-        <div class="loading-view">
-            <div class="spinner"></div>
-            <h3 style="margin-bottom: 4px;">Preparing Examination</h3>
-            <p id="loadingText" style="font-size: 0.8rem; color: var(--gray);">Loading questions from your practice settings...</p>
-        </div>
-    </div>
+<div id="subject-switcher-bar" class="subject-switcher-bar hidden"></div>
 
-    <!-- Active Quiz Card -->
-    <div id="quiz-box" class="grand-card hidden">
-        <div class="badge-controls">
-            <button class="toggle-jump-btn" id="navigator-toggle-btn" onclick="toggleJumpGrid()">🧩 Navigator</button>
-            <div class="timer-badge" id="timer-badge">⏱️ 30:00</div>
-        </div>
+<div id="loading-box" class="grand-card">
+<div class="loading-view">
+<div class="spinner"></div>
+<h3>Preparing Examination</h3>
+<p id="loadingText" style="font-size:12px;color:var(--gray);margin-top:8px">Loading questions...</p>
+</div>
+</div>
 
-        <div class="instruction-tag">
-            <span id="instruction-box">Topic</span>
-            <span id="year-badge" class="year-pill hidden"></span>
-        </div>
+<div id="quiz-box" class="grand-card hidden">
 
-        <div class="question-area">
-            <div class="question-text" id="q-text">Loading Questions...</div>
-            <button class="audio-speech-btn" title="Read Question Aloud" onclick="speakQuestion()">🔊</button>
-        </div>
+<div class="badge-controls">
+<button class="toggle-jump-btn" onclick="toggleJumpGrid()">🧩 Navigator</button>
+<div class="timer-badge" id="timer-badge">⏱️ 30:00</div>
+</div>
 
-        <div id="options-grid" class="options-container"></div>
+<div class="instruction-tag">
+<span id="instruction-box">Topic</span>
+<span id="year-badge" class="year-pill hidden"></span>
+</div>
 
-        <div id="next-subject-banner" class="next-subject-banner hidden">
-            <button type="button" id="next-subject-btn" class="next-subject-btn" onclick="goToNextSubject()">
-                Next Subject →
-            </button>
-        </div>
+<div class="question-area">
+<div class="question-text" id="q-text">Loading Questions...</div>
+<button class="audio-speech-btn" onclick="speakQuestion()">🔊</button>
+</div>
 
-        <div class="control-panel">
-            <button id="prev-btn" class="action-btn nav-btn" onclick="navigateQuestion(-1)">←</button>
-            <button id="flag-btn" class="flag-btn" onclick="toggleFlag()">🚩 Flag</button>
-            <button id="submit-shortcut-btn" class="action-btn submit-btn-style" onclick="showSubmitModal()">Submit</button>
-            <button id="next-btn" class="action-btn nav-btn" onclick="navigateQuestion(1)">→</button>
-        </div>
+<div id="options-grid" class="options-container"></div>
 
-        <div id="jump-grid-wrapper" class="jump-grid-container hidden">
-            <div class="jump-grid-header">
-                <span class="jump-grid-label" id="quick-jump-label">Quick Jump</span>
-                <button class="toggle-jump-btn" onclick="toggleJumpGrid()">Close</button>
-            </div>
-            <div id="jump-box-grid" class="jump-grid"></div>
-            <div class="shortcuts-hint">Keys 1–5 or A–E Select Options | Left/Right Navigate</div>
-        </div>
-    </div>
+<div id="next-subject-banner" class="next-subject-banner hidden">
+<button class="next-subject-btn" id="next-subject-btn" onclick="goToNextSubject()">Next Subject →</button>
+</div>
 
-    <!-- Redesigned Marking & Explanation Panel -->
-    <div id="result-box" class="grand-card hidden">
-        <div class="scrollable-result-view">
-            <div class="marking-hero">
-                <div class="marking-kicker">✦ Official Marking &amp; Diagnostics</div>
-                <h2 id="marking-subject-heading">Examination Completed</h2>
-                <div class="score-display" id="final-score">0 / 0</div>
-                <div class="accuracy-track">
-                    <div class="accuracy-fill" id="accuracy-fill" style="width: 0%;"></div>
-                </div>
-                <p id="performance-msg" style="color: var(--gray); font-size: 0.82rem; font-weight: 600;"></p>
-            </div>
+<div class="control-panel">
+<button id="prev-btn" class="action-btn nav-btn" onclick="navigateQuestion(-1)">←</button>
+<button id="flag-btn" class="flag-btn" onclick="toggleFlag()">🚩 Flag</button>
+<button class="action-btn submit-btn-style" onclick="showSubmitModal()">Submit</button>
+<button id="next-btn" class="action-btn nav-btn" onclick="navigateQuestion(1)">→</button>
+</div>
 
-            <div class="stats-grid">
-                <div class="stat-card"><div class="stat-value" id="stat-correct">0</div><div class="stat-label">Correct</div></div>
-                <div class="stat-card"><div class="stat-value wrong-val" id="stat-wrong">0</div><div class="stat-label">Wrong</div></div>
-                <div class="stat-card"><div class="stat-value empty-val" id="stat-unanswered">0</div><div class="stat-label">Empty</div></div>
-                <div class="stat-card"><div class="stat-value" id="stat-time">0:00</div><div class="stat-label">Time Used</div></div>
-            </div>
+<div id="jump-grid-wrapper" class="jump-grid-container hidden">
+<div class="jump-grid-header">
+<strong id="quick-jump-label">Quick Jump</strong>
+<button class="toggle-jump-btn" onclick="toggleJumpGrid()">Close</button>
+</div>
+<div id="jump-box-grid" class="jump-grid"></div>
+<div class="shortcuts-hint">Keys 1–5 or A–E select options | Arrow keys navigate</div>
+</div>
 
-            <!-- Individual Subject Scores -->
-            <div id="subject-scores-box" class="subject-scores-panel"></div>
+</div>
 
-            <div class="marking-actions-bar">
-                <button class="action-btn" style="flex: 1.2;" onclick="returnToPractice()">⚙️ New Session</button>
-                <button class="action-btn nav-btn" style="flex: 1;" onclick="exportResults()">📥 Export CSV</button>
-            </div>
+<div id="result-box" class="grand-card hidden">
+<div class="scrollable-result-view">
 
-            <div id="topic-breakdown-box" class="topic-breakdown"></div>
+<div class="marking-hero">
+<div class="marking-kicker">✦ OFFICIAL MARKING & DIAGNOSTICS</div>
+<h2 id="marking-subject-heading">Examination Completed</h2>
+<div class="score-display" id="final-score">0 / 0</div>
+<div class="accuracy-track"><div class="accuracy-fill" id="accuracy-fill"></div></div>
+<p id="performance-msg" style="font-size:12px;color:var(--gray);margin-top:8px"></p>
+<p id="tracking-status" style="font-size:11px;margin-top:8px"></p>
+</div>
 
-            <div class="marking-section-title">
-                <span>Marked Questions &amp; Explanations</span>
-                <span id="marking-filter-count">0 items</span>
-            </div>
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-value" id="stat-correct">0</div><div class="stat-label">CORRECT</div></div>
+<div class="stat-card"><div class="stat-value wrong-val" id="stat-wrong">0</div><div class="stat-label">WRONG</div></div>
+<div class="stat-card"><div class="stat-value empty-val" id="stat-unanswered">0</div><div class="stat-label">EMPTY</div></div>
+<div class="stat-card"><div class="stat-value" id="stat-time">0:00</div><div class="stat-label">TIME USED</div></div>
+</div>
 
-            <div class="filter-tabs">
-                <button class="filter-tab active" onclick="filterReviews('all', this)">All</button>
-                <button class="filter-tab" onclick="filterReviews('wrong', this)">Missed</button>
-                <button class="filter-tab" onclick="filterReviews('flagged', this)">Flagged</button>
-            </div>
+<div id="subject-scores-box" class="subject-scores-panel"></div>
 
-            <div id="review-cards-container"></div>
-        </div>
-    </div>
+<div class="marking-actions-bar">
+<button class="action-btn" onclick="returnToPractice()">⚙️ New Session</button>
+<button class="action-btn nav-btn" onclick="exportResults()">📥 Export CSV</button>
+</div>
+
+<div id="topic-breakdown-box" class="topic-breakdown"></div>
+
+<div class="marking-section-title">
+<span>Marked Questions & Explanations</span>
+<span id="marking-filter-count">0 items</span>
+</div>
+
+<div class="filter-tabs">
+<button class="filter-tab active" onclick="filterReviews('all',this)">All</button>
+<button class="filter-tab" onclick="filterReviews('wrong',this)">Missed</button>
+<button class="filter-tab" onclick="filterReviews('flagged',this)">Flagged</button>
+</div>
+
+<div id="review-cards-container"></div>
+
+</div>
+</div>
 </div>
 
 <div class="modal-overlay hidden" id="submit-modal">
-    <div class="modal">
-        <h3>Submit Examination?</h3>
-        <p id="submit-modal-msg">Are you sure you want to finish and grade your examination?</p>
-        <div class="modal-actions">
-            <button class="action-btn nav-btn" onclick="closeSubmitModal()">Cancel</button>
-            <button class="action-btn submit-btn-style" onclick="confirmSubmit()">Submit</button>
-        </div>
-    </div>
+<div class="modal">
+<h3>Submit Examination?</h3>
+<p id="submit-modal-msg"></p>
+<div class="modal-actions">
+<button class="action-btn nav-btn" onclick="closeSubmitModal()">Cancel</button>
+<button class="action-btn submit-btn-style" onclick="confirmSubmit()">Submit</button>
+</div>
+</div>
 </div>
 
-<script>
-    "use strict";
+<!-- MAIN EXAMINATION MODULE -->
+<script type="module">
 
-    const CONFIG_KEY = "examPilotConfig";
-    const OPTION_LETTERS = ["A", "B", "C", "D", "E"];
-    const POLLINATION_API_URL = 'https://text.pollinations.ai/';
+import {
+ recordPracticeSession,
+ waitForUser,
+ getActiveUid
+} from "./tracker.js";
 
-    let config = null;
-    let activeSubjectsList = [];
-    let questions = [];
-    let currentQ = 0;
-    let userAnswers = [];
-    let flaggedQuestions = new Set();
+"use strict";
 
-    let timerInterval = null;
-    let totalDuration = 1800;
-    let timeRemaining = 1800;
-    let timerPaused = false;
-    let startedAt = null;
-    let aiExplanationCache = JSON.parse(localStorage.getItem("exam_pilot_ai_cache") || "{}");
+const CONFIG_KEY = "examPilotConfig";
+const OPTION_LETTERS = ["A","B","C","D","E"];
+const POLLINATION_API_URL = "https://text.pollinations.ai/";
 
-    function toggleDarkMode() {
-        const body = document.body;
-        const currentTheme = body.getAttribute("data-theme");
-        body.setAttribute("data-theme", currentTheme === "dark" ? "light" : "dark");
+let config = null;
+let activeSubjectsList = [];
+let questions = [];
+let currentQ = 0;
+let userAnswers = [];
+let flaggedQuestions = new Set();
+
+let timerInterval = null;
+let totalDuration = 1800;
+let timeRemaining = 1800;
+let timerPaused = false;
+let startedAt = null;
+
+let submissionStarted = false;
+let resultSaved = false;
+let finalStatistics = null;
+
+let aiExplanationCache = {};
+
+try {
+ aiExplanationCache = JSON.parse(
+  localStorage.getItem("exam_pilot_ai_cache") || "{}"
+ );
+} catch {
+ aiExplanationCache = {};
+}
+
+/* =========================
+   GENERAL FUNCTIONS
+========================= */
+
+function escapeHTML(value) {
+ return String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
+ }[char]));
+}
+
+function toggleDarkMode() {
+ const body = document.body;
+ body.dataset.theme =
+  body.dataset.theme === "dark" ? "light" : "dark";
+}
+
+function returnToPractice() {
+ window.location.href = "practice.html";
+}
+
+function toggleJumpGrid() {
+ document.getElementById("jump-grid-wrapper")
+  .classList.toggle("hidden");
+}
+
+function toggleTimer() {
+ timerPaused = !timerPaused;
+}
+
+function shuffleArray(arr) {
+ for (let i = arr.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [arr[i],arr[j]] = [arr[j],arr[i]];
+ }
+ return arr;
+}
+
+function normalizeQuestion(item, assignedSubject) {
+
+ const subject = assignedSubject ||
+  item.subjectLabel ||
+  item.subject ||
+  config.subject ||
+  "General";
+
+ const topic = item.topic || item.t || subject;
+
+ const options = item.options || item.a || [];
+
+ const correct = Number(
+  item.correct !== undefined ? item.correct : item.c
+ );
+
+ return {
+  subjectLabel: subject,
+  topic,
+  exam: item.exam || null,
+  year: item.year || item.y || null,
+  q: item.q || "",
+  options: Array.isArray(options) ? options : [],
+  correct,
+  exp:
+   item.explanation?.correctReason ||
+   item.exp ||
+   item.e ||
+   "Review your study notes for a detailed explanation."
+ };
+}
+
+function getSubjectIndices(subject) {
+ return questions
+  .map((q,i) => q.subjectLabel === subject ? i : -1)
+  .filter(i => i !== -1);
+}
+
+function getSubjectQuestionNumber(globalIdx) {
+ const subject = questions[globalIdx]?.subjectLabel;
+ const indices = getSubjectIndices(subject);
+ const position = indices.indexOf(globalIdx);
+
+ return {
+  indexInSubject: position + 1,
+  totalInSubject: indices.length
+ };
+}
+
+function getNextSubjectName(subject) {
+ const index = activeSubjectsList.indexOf(subject);
+
+ if (index < 0 || index >= activeSubjectsList.length - 1) {
+  return null;
+ }
+
+ return activeSubjectsList[index + 1];
+}
+
+/* =========================
+   SUBJECT NAVIGATION
+========================= */
+
+function updateNextSubjectButton() {
+ const banner = document.getElementById("next-subject-banner");
+ const currentSubject = questions[currentQ]?.subjectLabel;
+ const indices = getSubjectIndices(currentSubject);
+ const nextSubject = getNextSubjectName(currentSubject);
+
+ if (
+  indices.length &&
+  indices[indices.length - 1] === currentQ &&
+  nextSubject
+ ) {
+  document.getElementById("next-subject-btn").textContent =
+   `Next Subject: ${nextSubject} →`;
+
+  banner.classList.remove("hidden");
+ } else {
+  banner.classList.add("hidden");
+ }
+}
+
+function goToNextSubject() {
+ const next = getNextSubjectName(
+  questions[currentQ]?.subjectLabel
+ );
+
+ if (next) jumpToSubject(next);
+}
+
+function jumpToSubject(subject) {
+ const indices = getSubjectIndices(subject);
+ if (!indices.length) return;
+
+ currentQ = indices[0];
+
+ document.getElementById("jump-grid-wrapper")
+  .classList.add("hidden");
+
+ renderEverything();
+}
+
+function renderEverything() {
+ renderSubjectSwitcher();
+ renderActiveQuestion();
+ renderNavigatorGrid();
+ updateProgressIndicators();
+}
+
+function renderSubjectSwitcher() {
+ const bar = document.getElementById("subject-switcher-bar");
+
+ if (!activeSubjectsList.length) {
+  bar.classList.add("hidden");
+  return;
+ }
+
+ bar.classList.remove("hidden");
+ bar.innerHTML = "";
+
+ activeSubjectsList.forEach(subject => {
+  const indices = getSubjectIndices(subject);
+  const answered = indices.filter(
+   i => userAnswers[i] !== null
+  ).length;
+
+  const btn = document.createElement("button");
+  btn.className =
+   "subject-tab-btn " +
+   (subject === questions[currentQ]?.subjectLabel ? "active" : "");
+
+  btn.textContent = `${subject} (${answered}/${indices.length})`;
+  btn.onclick = () => jumpToSubject(subject);
+
+  bar.appendChild(btn);
+ });
+}
+
+/* =========================
+   LOAD EXAMINATION
+========================= */
+
+async function initialiseExam() {
+
+ try {
+
+  await waitForUser();
+
+  const savedConfig = sessionStorage.getItem(CONFIG_KEY);
+
+  if (!savedConfig) {
+   throw new Error(
+    "No examination settings found. Please return to the Practice Centre."
+   );
+  }
+
+  config = JSON.parse(savedConfig);
+
+  const targetSubjects =
+   Array.isArray(config.subjects) && config.subjects.length
+    ? config.subjects
+    : [config.subject];
+
+  document.getElementById("loadingText").textContent =
+   `Loading ${targetSubjects.join(" + ")} questions...`;
+
+  const registry = window.ExamPilot?.subjectBanks || {};
+
+  const normalizeKey = value =>
+   String(value || "").toLowerCase().replace(/[^a-z0-9]/g,"");
+
+  const buckets = [];
+
+  for (const subject of targetSubjects) {
+
+   let bank = registry[subject];
+
+   if (!bank) {
+    const key = Object.keys(registry).find(
+     k => normalizeKey(k) === normalizeKey(subject)
+    );
+
+    if (key) bank = registry[key];
+   }
+
+   if (!bank || !Array.isArray(bank.questions)) {
+    console.warn("Exam Pilot: Question bank unavailable:",subject);
+    continue;
+   }
+
+   let pool = bank.questions
+    .map(item => normalizeQuestion(item,subject))
+    .filter(q =>
+     q.q &&
+     q.options.length >= 2 &&
+     Number.isInteger(q.correct) &&
+     q.correct >= 0 &&
+     q.correct < q.options.length
+    );
+
+   if (config.exam) {
+    const filtered = pool.filter(
+     q => !q.exam ||
+      String(q.exam).toUpperCase() ===
+      String(config.exam).toUpperCase()
+    );
+
+    if (filtered.length) pool = filtered;
+   }
+
+   if (config.year && config.year !== "all") {
+    const filtered = pool.filter(
+     q => String(q.year) === String(config.year)
+    );
+
+    if (filtered.length) pool = filtered;
+   }
+
+   if (
+    targetSubjects.length === 1 &&
+    config.topic &&
+    config.topic !== "all"
+   ) {
+    const filtered = pool.filter(
+     q => q.topic.toLowerCase().includes(
+      String(config.topic).toLowerCase()
+     )
+    );
+
+    if (filtered.length) pool = filtered;
+   }
+
+   shuffleArray(pool);
+
+   if (pool.length) {
+    buckets.push({subject,pool});
+   }
+  }
+
+  if (!buckets.length) {
+   throw new Error(
+    "No valid questions found. Check that your subject scripts are loaded and their question format is correct."
+   );
+  }
+
+  const requestedCount = Math.max(
+   1,
+   Number(config.questions) || 30
+  );
+
+  const base = Math.floor(requestedCount / buckets.length);
+  let remainder = requestedCount % buckets.length;
+
+  questions = [];
+  activeSubjectsList = [];
+
+  buckets.forEach(bucket => {
+
+   const quota = base + (remainder > 0 ? 1 : 0);
+
+   if (remainder > 0) remainder--;
+
+   const selected = bucket.pool.slice(0,quota);
+
+   if (selected.length) {
+    questions.push(...selected);
+    activeSubjectsList.push(bucket.subject);
+   }
+  });
+
+  if (!questions.length) {
+   throw new Error("No examination questions available.");
+  }
+
+  userAnswers = new Array(questions.length).fill(null);
+  flaggedQuestions.clear();
+  currentQ = 0;
+
+  totalDuration =
+   config.mode === "timed" && Number(config.duration) > 0
+    ? Number(config.duration) * 60
+    : 1800;
+
+  timeRemaining = totalDuration;
+
+  if (config.mode === "timed" && Number(config.duration) > 0) {
+   document.getElementById("timer-badge").textContent =
+    `⏱️ ${Math.floor(timeRemaining/60)}:00`;
+  } else {
+   document.getElementById("timer-badge").textContent =
+    "⏱️ Untimed Practice";
+  }
+
+  startedAt = Date.now();
+
+  document.getElementById("loading-box").classList.add("hidden");
+  document.getElementById("quiz-box").classList.remove("hidden");
+
+  renderEverything();
+
+  if (config.mode === "timed" && Number(config.duration) > 0) {
+   startTimer();
+  }
+
+ } catch (error) {
+
+  console.error("Exam Pilot loading error:",error);
+
+  const message = document.getElementById("loadingText");
+
+  message.textContent = error.message;
+
+  const button = document.createElement("button");
+  button.className = "action-btn";
+  button.style.marginTop = "15px";
+  button.textContent = "Return to Practice Centre";
+  button.onclick = returnToPractice;
+
+  message.appendChild(button);
+ }
+}
+
+/* =========================
+   TIMER
+========================= */
+
+function startTimer() {
+
+ clearInterval(timerInterval);
+
+ timerInterval = setInterval(() => {
+
+  if (timerPaused || submissionStarted) return;
+
+  timeRemaining = Math.max(0,timeRemaining - 1);
+
+  const mins = Math.floor(timeRemaining/60);
+  const secs = timeRemaining%60;
+
+  document.getElementById("timer-badge").textContent =
+   `⏱️ ${mins}:${String(secs).padStart(2,"0")}`;
+
+  if (timeRemaining <= 0) {
+   clearInterval(timerInterval);
+   calculateResults("time_expired");
+  }
+
+ },1000);
+}
+
+/* =========================
+   QUESTION DISPLAY
+========================= */
+
+function renderActiveQuestion() {
+
+ const item = questions[currentQ];
+ if (!item) return;
+
+ const number = getSubjectQuestionNumber(currentQ);
+
+ document.getElementById("instruction-box").textContent =
+  `${item.subjectLabel} • Q${number.indexInSubject}/${number.totalInSubject} (${item.topic})`;
+
+ const yearBadge = document.getElementById("year-badge");
+
+ if (item.year) {
+  yearBadge.textContent = `📅 ${item.year}`;
+  yearBadge.classList.remove("hidden");
+ } else {
+  yearBadge.classList.add("hidden");
+ }
+
+ document.getElementById("q-text").textContent =
+  `${number.indexInSubject}. ${item.q}`;
+
+ const grid = document.getElementById("options-grid");
+ grid.innerHTML = "";
+
+ item.options.forEach((option,index) => {
+
+  const button = document.createElement("button");
+
+  button.className =
+   "option-btn " +
+   (userAnswers[currentQ] === index ? "selected" : "");
+
+  const letter = document.createElement("span");
+  letter.className = "opt-letter";
+  letter.textContent = OPTION_LETTERS[index] || index+1;
+
+  const content = document.createElement("span");
+  content.textContent = option;
+
+  button.append(letter,content);
+  button.onclick = () => selectOptionIndex(index);
+
+  grid.appendChild(button);
+ });
+
+ document.getElementById("prev-btn").disabled = currentQ === 0;
+ document.getElementById("next-btn").disabled =
+  currentQ === questions.length - 1;
+
+ const flag = document.getElementById("flag-btn");
+
+ flag.className = flaggedQuestions.has(currentQ)
+  ? "flag-btn flagged"
+  : "flag-btn";
+
+ updateNextSubjectButton();
+}
+
+function selectOptionIndex(index) {
+ if (!questions[currentQ]) return;
+
+ if (
+  index < 0 ||
+  index >= questions[currentQ].options.length
+ ) return;
+
+ userAnswers[currentQ] = index;
+ renderEverything();
+}
+
+function navigateQuestion(step) {
+
+ const target = currentQ + step;
+
+ if (target < 0 || target >= questions.length) return;
+
+ currentQ = target;
+ renderEverything();
+}
+
+function updateProgressIndicators() {
+
+ const total = questions.length;
+
+ if (!total) return;
+
+ const answered = userAnswers.filter(
+  answer => answer !== null
+ ).length;
+
+ const percentage = Math.round(
+  ((currentQ + 1)/total)*100
+ );
+
+ document.getElementById("progress-text").textContent =
+  `Overall ${currentQ+1}/${total}`;
+
+ document.getElementById("answered-count").textContent =
+  `Answered: ${answered}/${total}`;
+
+ document.getElementById("progress-percent").textContent =
+  `${percentage}%`;
+
+ document.getElementById("progress-fill").style.width =
+  `${percentage}%`;
+
+ const subject = questions[currentQ]?.subjectLabel;
+
+ document.getElementById("quick-jump-label").textContent =
+  `${subject} (${getSubjectIndices(subject).length} Questions)`;
+}
+
+function renderNavigatorGrid() {
+
+ const grid = document.getElementById("jump-box-grid");
+ grid.innerHTML = "";
+
+ const subject = questions[currentQ]?.subjectLabel;
+
+ getSubjectIndices(subject).forEach((globalIndex,localIndex) => {
+
+  const item = document.createElement("div");
+
+  item.className = "jump-item";
+
+  if (globalIndex === currentQ) item.classList.add("active");
+
+  if (userAnswers[globalIndex] !== null) {
+   item.classList.add("answered");
+  }
+
+  if (flaggedQuestions.has(globalIndex)) {
+   item.classList.add("flagged");
+  }
+
+  item.textContent = localIndex+1;
+
+  item.onclick = () => {
+   currentQ = globalIndex;
+   renderEverything();
+   document.getElementById("jump-grid-wrapper")
+    .classList.add("hidden");
+  };
+
+  grid.appendChild(item);
+ });
+}
+
+function toggleFlag() {
+
+ if (flaggedQuestions.has(currentQ)) {
+  flaggedQuestions.delete(currentQ);
+ } else {
+  flaggedQuestions.add(currentQ);
+ }
+
+ renderActiveQuestion();
+ renderNavigatorGrid();
+}
+
+/* =========================
+   SUBMISSION
+========================= */
+
+function showSubmitModal() {
+
+ const unanswered = userAnswers.filter(
+  answer => answer === null
+ ).length;
+
+ document.getElementById("submit-modal-msg").textContent =
+  unanswered
+   ? `You still have ${unanswered} unanswered questions. Are you sure you want to submit?`
+   : `All ${questions.length} questions answered. Submit and mark your examination?`;
+
+ document.getElementById("submit-modal").classList.remove("hidden");
+}
+
+function closeSubmitModal() {
+ document.getElementById("submit-modal").classList.add("hidden");
+}
+
+function confirmSubmit() {
+ closeSubmitModal();
+ calculateResults("manual_submission");
+}
+
+/*
+ * IMPORTANT:
+ * This function can only successfully execute once.
+ * It is shared by manual submission and timer expiration.
+ */
+
+async function calculateResults(reason = "manual_submission") {
+
+ if (submissionStarted) return;
+
+ if (!questions.length) return;
+
+ submissionStarted = true;
+
+ clearInterval(timerInterval);
+
+ let correct = 0;
+ let wrong = 0;
+ let unanswered = 0;
+
+ questions.forEach((question,index) => {
+
+  if (userAnswers[index] === null) {
+   unanswered++;
+  } else if (userAnswers[index] === question.correct) {
+   correct++;
+  } else {
+   wrong++;
+  }
+
+ });
+
+ const elapsedSeconds = Math.max(
+  0,
+  config.mode === "timed"
+   ? totalDuration - timeRemaining
+   : Math.floor((Date.now()-startedAt)/1000)
+ );
+
+ finalStatistics = {
+  correct,
+  wrong,
+  unanswered,
+  total: questions.length,
+  elapsedSeconds,
+  reason
+ };
+
+ executeUIRenderOnSubmit(finalStatistics);
+
+ // Save the results to the shared tracker.
+ await saveExaminationProgress(finalStatistics);
+}
+
+/* =========================
+   NEW: TRACKER INTEGRATION
+========================= */
+
+async function saveExaminationProgress(stats) {
+
+ if (resultSaved) return;
+
+ resultSaved = true;
+
+ const status = document.getElementById("tracking-status");
+
+ status.textContent = "⏳ Saving your examination progress...";
+
+ try {
+
+  // Ensure Firebase authentication has settled.
+  await waitForUser();
+
+  const uid = getActiveUid();
+
+  if (!uid) {
+   status.textContent =
+    "⚠️ Sign in to save your examination progress.";
+
+   status.style.color = "#d97706";
+   resultSaved = false;
+   return;
+  }
+
+  /*
+   * Record each subject separately so the student's
+   * subject-level performance is measurable.
+   *
+   * The total duration is recorded only once to avoid
+   * multiplying study time across subjects.
+   */
+
+  const subjectRecords = [];
+
+  for (let index = 0; index < activeSubjectsList.length; index++) {
+
+   const subject = activeSubjectsList[index];
+
+   const subjectQuestions = questions.filter(
+    q => q.subjectLabel === subject
+   );
+
+   let subjectCorrect = 0;
+
+   subjectQuestions.forEach(q => {
+
+    const questionIndex = questions.indexOf(q);
+
+    if (userAnswers[questionIndex] === q.correct) {
+     subjectCorrect++;
     }
 
-    function returnToPractice() {
-        window.location.href = "practice.html";
+   });
+
+   const record = await recordPracticeSession({
+
+    exam: config.exam || "JAMB",
+
+    subject,
+
+    score: subjectCorrect,
+
+    total: subjectQuestions.length,
+
+    durationSec:
+     index === 0 ? stats.elapsedSeconds : 0,
+
+    mode:
+     config.mode === "timed"
+      ? "Timed CBT"
+      : "Practice",
+
+    year:
+     config.year && config.year !== "all"
+      ? config.year
+      : null,
+
+    difficulty: config.difficulty || "All",
+
+    completed: true
+
+   });
+
+   if (!record) {
+    throw new Error(
+     `Could not save progress for ${subject}.`
+    );
+   }
+
+   subjectRecords.push(record);
+  }
+
+  status.textContent =
+   `✓ Progress saved successfully (${subjectRecords.length} subject(s)).`;
+
+  status.style.color = "#059669";
+
+  window.dispatchEvent(
+   new CustomEvent("ep:exam-completed", {
+    detail: {
+     uid,
+     records: subjectRecords,
+     statistics: stats
     }
+   })
+  );
 
-    function toggleJumpGrid() {
-        document.getElementById("jump-grid-wrapper").classList.toggle("hidden");
-    }
-
-    function toggleTimer() {
-        timerPaused = !timerPaused;
-    }
-
-    function shuffleArray(arr) {
-        for (let i = arr.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [arr[i], arr[j]] = [arr[j], arr[i]];
-        }
-        return arr;
-    }
-
-    function normalizeQuestion(item, assignedSubject) {
-        const cleanSubject = assignedSubject || item.subjectLabel || item.subject || config.subject;
-        const cleanTopic = item.topic || item.t || cleanSubject;
-        return {
-            instr: `${cleanSubject} • ${cleanTopic}`,
-            topic: cleanTopic,
-            subjectLabel: cleanSubject,
-            exam: item.exam || null,
-            year: item.year || item.y || null,
-            q: item.q,
-            options: item.options || item.a,
-            correct: item.correct !== undefined ? Number(item.correct) : Number(item.c),
-            exp: item.explanation?.correctReason || item.exp || item.e || "Review your study notes for a detailed breakdown of this question."
-        };
-    }
-
-    function getSubjectIndices(subName) {
-        return questions
-            .map((q, idx) => (q.subjectLabel === subName ? idx : -1))
-            .filter(idx => idx !== -1);
-    }
-
-    function getSubjectQuestionNumber(globalIdx) {
-        const currentSubject = questions[globalIdx]?.subjectLabel;
-        const indices = getSubjectIndices(currentSubject);
-        const pos = indices.indexOf(globalIdx);
-        return {
-            indexInSubject: pos >= 0 ? pos + 1 : 1,
-            totalInSubject: indices.length
-        };
-    }
-
-    function getNextSubjectName(currentSub) {
-        if (activeSubjectsList.length <= 1) return null;
-        const subPos = activeSubjectsList.indexOf(currentSub);
-        if (subPos === -1 || subPos >= activeSubjectsList.length - 1) return null;
-        return activeSubjectsList[subPos + 1];
-    }
-
-    function updateNextSubjectButton() {
-        const banner = document.getElementById("next-subject-banner");
-        const btn = document.getElementById("next-subject-btn");
-        const currentSub = questions[currentQ]?.subjectLabel;
-        const indices = getSubjectIndices(currentSub);
-        const isLastOfCurrentSubject = indices.length > 0 && indices[indices.length - 1] === currentQ;
-        const nextSub = getNextSubjectName(currentSub);
-
-        if (activeSubjectsList.length > 1 && isLastOfCurrentSubject && nextSub) {
-            btn.textContent = `Next Subject: ${nextSub} →`;
-            banner.classList.remove("hidden");
-        } else {
-            banner.classList.add("hidden");
-        }
-    }
-
-    function goToNextSubject() {
-        const currentSub = questions[currentQ]?.subjectLabel;
-        const nextSub = getNextSubjectName(currentSub);
-        if (nextSub) {
-            jumpToSubject(nextSub);
-        }
-    }
-
-    function jumpToSubject(subName) {
-        const indices = getSubjectIndices(subName);
-        if (!indices.length) return;
-        currentQ = indices[0];
-        document.getElementById("jump-grid-wrapper").classList.add("hidden");
-        renderSubjectSwitcher();
-        renderActiveQuestion();
-        renderNavigatorGrid();
-        updateProgressIndicators();
-    }
-
-    function renderSubjectSwitcher() {
-        const bar = document.getElementById("subject-switcher-bar");
-        const currentSub = questions[currentQ]?.subjectLabel;
-
-        if (!activeSubjectsList.length) {
-            bar.classList.add("hidden");
-            return;
-        }
-
-        bar.classList.remove("hidden");
-        bar.innerHTML = "";
-
-        activeSubjectsList.forEach(subName => {
-            const indices = getSubjectIndices(subName);
-            const answeredInSub = indices.filter(i => userAnswers[i] !== null).length;
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = `subject-tab-btn ${subName === currentSub ? "active" : ""}`;
-            btn.textContent = `${subName} (${answeredInSub}/${indices.length})`;
-            btn.onclick = () => jumpToSubject(subName);
-            bar.appendChild(btn);
-        });
-    }
-
-    async function initialiseExam() {
-        try {
-            const savedConfig = sessionStorage.getItem(CONFIG_KEY);
-            if (!savedConfig) {
-                throw new Error("No examination settings found. Please return to the Practice Centre.");
-            }
-            config = JSON.parse(savedConfig);
-
-            const targetSubjects = Array.isArray(config.subjects) && config.subjects.length
-                ? config.subjects
-                : [config.subject];
-
-            document.getElementById("loadingText").textContent =
-                `Loading ${targetSubjects.join(" + ")} (${config.exam}) questions...`;
-
-            const registry = window.ExamPilot?.subjectBanks || {};
-            const normKey = s => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-
-            const perSubjectBuckets = [];
-            const missingSubjects = [];
-
-            for (const subName of targetSubjects) {
-                let bank = registry[subName];
-                if (!bank) {
-                    const matchedKey = Object.keys(registry).find(k => normKey(k) === normKey(subName));
-                    if (matchedKey) bank = registry[matchedKey];
-                }
-
-                if (!bank || !Array.isArray(bank.questions) || bank.questions.length === 0) {
-                    missingSubjects.push(subName);
-                    continue;
-                }
-
-                let subQuestions = bank.questions.map(item => normalizeQuestion(item, subName));
-
-                if (config.exam) {
-                    const examFiltered = subQuestions.filter(
-                        q => !q.exam || String(q.exam).toUpperCase() === String(config.exam).toUpperCase()
-                    );
-                    if (examFiltered.length) subQuestions = examFiltered;
-                }
-
-                if (config.year && config.year !== "all") {
-                    const yearFiltered = subQuestions.filter(q => String(q.year) === String(config.year));
-                    if (yearFiltered.length) subQuestions = yearFiltered;
-                }
-
-                if (targetSubjects.length === 1 && config.topic && config.topic !== "all") {
-                    const topicFiltered = subQuestions.filter(
-                        q => q.topic.toLowerCase().includes(config.topic.toLowerCase())
-                    );
-                    if (topicFiltered.length) subQuestions = topicFiltered;
-                }
-
-                shuffleArray(subQuestions);
-                perSubjectBuckets.push({ subName, pool: subQuestions });
-            }
-
-            if (perSubjectBuckets.length === 0) {
-                throw new Error(
-                    `No questions found for ${missingSubjects.join(", ") || targetSubjects.join(", ")}. Ensure their subject scripts are loaded.`
-                );
-            }
-
-            const requestedCount = Math.max(1, Number(config.questions) || 30);
-            const bucketCount = perSubjectBuckets.length;
-            const baseQuota = Math.floor(requestedCount / bucketCount);
-            let remainder = requestedCount % bucketCount;
-
-            const groupedQuestions = [];
-            const populatedSubjects = [];
-
-            for (const bucket of perSubjectBuckets) {
-                const quota = baseQuota + (remainder > 0 ? 1 : 0);
-                if (remainder > 0) remainder--;
-
-                const slice = bucket.pool.slice(0, Math.max(1, quota));
-                if (slice.length > 0) {
-                    groupedQuestions.push(...slice);
-                    populatedSubjects.push(bucket.subName);
-                }
-            }
-
-            activeSubjectsList = populatedSubjects;
-            questions = groupedQuestions;
-            userAnswers = new Array(questions.length).fill(null);
-            flaggedQuestions.clear();
-            currentQ = 0;
-
-            if (config.mode === "timed" && config.duration) {
-                totalDuration = Number(config.duration) * 60;
-                timeRemaining = totalDuration;
-                startTimer();
-                document.getElementById("timer-badge").textContent = `⏱️ ${config.duration}:00`;
-            } else {
-                document.getElementById("timer-badge").textContent = "⏱️ Untimed Practice";
-            }
-
-            startedAt = Date.now();
-
-            document.getElementById("loading-box").classList.add("hidden");
-            document.getElementById("quiz-box").classList.remove("hidden");
-
-            renderSubjectSwitcher();
-            renderActiveQuestion();
-            renderNavigatorGrid();
-            updateProgressIndicators();
-
-        } catch (error) {
-            document.getElementById("loadingText").innerHTML =
-                `<span style="color:var(--danger-border);">${error.message}</span><br><br><button class="action-btn" onclick="returnToPractice()">Return to Practice Centre</button>`;
-        }
-    }
-
-    function startTimer() {
-        clearInterval(timerInterval);
-        timerInterval = setInterval(() => {
-            if (!timerPaused) {
-                timeRemaining--;
-                const mins = Math.floor(timeRemaining / 60);
-                const secs = timeRemaining % 60;
-                document.getElementById("timer-badge").textContent = `⏱️ ${mins}:${secs < 10 ? '0' : ''}${secs}`;
-                if (timeRemaining <= 0) {
-                    clearInterval(timerInterval);
-                    calculateResults();
-                }
-            }
-        }, 1000);
-    }
-
-    function renderActiveQuestion() {
-        const item = questions[currentQ];
-        if (!item) return;
-
-        const subNum = getSubjectQuestionNumber(currentQ);
-        document.getElementById("instruction-box").textContent =
-            `${item.subjectLabel} • Q${subNum.indexInSubject}/${subNum.totalInSubject} (${item.topic})`;
-
-        const yearBadge = document.getElementById("year-badge");
-        if (item.year) {
-            yearBadge.textContent = `📅 ${item.year}`;
-            yearBadge.classList.remove("hidden");
-        } else {
-            yearBadge.classList.add("hidden");
-        }
-
-        document.getElementById("q-text").textContent = `${subNum.indexInSubject}. ${item.q}`;
-
-        const grid = document.getElementById("options-grid");
-        grid.innerHTML = "";
-
-        item.options.forEach((opt, idx) => {
-            const btn = document.createElement("button");
-            btn.className = `option-btn ${userAnswers[currentQ] === idx ? 'selected' : ''}`;
-            btn.innerHTML = `<span class="opt-letter">${OPTION_LETTERS[idx] || idx + 1}</span><span>${opt}</span>`;
-            btn.onclick = () => selectOptionIndex(idx);
-            grid.appendChild(btn);
-        });
-
-        document.getElementById("prev-btn").disabled = currentQ === 0;
-        document.getElementById("next-btn").disabled = currentQ === questions.length - 1;
-
-        const flagBtn = document.getElementById("flag-btn");
-        flagBtn.className = flaggedQuestions.has(currentQ) ? "flag-btn flagged" : "flag-btn";
-
-        updateNextSubjectButton();
-    }
-
-    function selectOptionIndex(idx) {
-        if (idx < 0 || idx >= questions[currentQ].options.length) return;
-        userAnswers[currentQ] = idx;
-        renderSubjectSwitcher();
-        renderActiveQuestion();
-        renderNavigatorGrid();
-        updateProgressIndicators();
-    }
-
-    function navigateQuestion(step) {
-        const target = currentQ + step;
-        if (target < 0 || target >= questions.length) return;
-        currentQ = target;
-        renderSubjectSwitcher();
-        renderActiveQuestion();
-        renderNavigatorGrid();
-        updateProgressIndicators();
-    }
-
-    function updateProgressIndicators() {
-        const total = questions.length;
-        const answeredCount = userAnswers.filter(ans => ans !== null).length;
-        const percent = Math.round(((currentQ + 1) / total) * 100);
-        document.getElementById("progress-text").textContent = `Overall ${currentQ + 1} / ${total}`;
-        document.getElementById("answered-count").textContent = `Answered: ${answeredCount}/${total}`;
-        document.getElementById("progress-percent").textContent = `${percent}%`;
-        document.getElementById("progress-fill").style.width = `${percent}%`;
-
-        const currentSub = questions[currentQ]?.subjectLabel || "Questions";
-        const subCount = getSubjectIndices(currentSub).length;
-        document.getElementById("quick-jump-label").textContent = `${currentSub} (${subCount} Questions)`;
-    }
-
-    function renderNavigatorGrid() {
-        const gridContainer = document.getElementById("jump-box-grid");
-        gridContainer.innerHTML = "";
-
-        const currentSub = questions[currentQ]?.subjectLabel;
-        const indicesInSubject = getSubjectIndices(currentSub);
-
-        indicesInSubject.forEach((globalIdx, localPos) => {
-            const q = questions[globalIdx];
-            const item = document.createElement("div");
-            item.className = `jump-item`;
-            if (globalIdx === currentQ) item.classList.add("active");
-            if (userAnswers[globalIdx] !== null) item.classList.add("answered");
-            if (flaggedQuestions.has(globalIdx)) item.classList.add("flagged");
-
-            item.textContent = localPos + 1;
-            item.onclick = () => {
-                currentQ = globalIdx;
-                renderSubjectSwitcher();
-                renderActiveQuestion();
-                renderNavigatorGrid();
-                updateProgressIndicators();
-                toggleJumpGrid();
-            };
-            gridContainer.appendChild(item);
-        });
-    }
-
-    function toggleFlag() {
-        if (flaggedQuestions.has(currentQ)) flaggedQuestions.delete(currentQ);
-        else flaggedQuestions.add(currentQ);
-        renderActiveQuestion();
-        renderNavigatorGrid();
-    }
-
-    function showSubmitModal() {
-        const unansweredCount = userAnswers.filter(ans => ans === null).length;
-        const msg = unansweredCount > 0
-            ? `You still have ${unansweredCount} unanswered question(s). Are you sure you want to submit now?`
-            : `All ${questions.length} questions answered! Ready to submit and mark your examination?`;
-        document.getElementById("submit-modal-msg").textContent = msg;
-        document.getElementById("submit-modal").classList.remove("hidden");
-    }
-    function closeSubmitModal() { document.getElementById("submit-modal").classList.add("hidden"); }
-
-    function confirmSubmit() {
-        closeSubmitModal();
-        calculateResults();
-    }
-
-    function calculateResults() {
-        let correct = 0, wrong = 0, unanswered = 0;
-        questions.forEach((q, idx) => {
-            if (userAnswers[idx] === null) unanswered++;
-            else if (userAnswers[idx] === q.correct) correct++;
-            else wrong++;
-        });
-
-        const elapsedSeconds = config.mode === "timed"
-            ? (totalDuration - timeRemaining)
-            : Math.floor((Date.now() - startedAt) / 1000);
-
-        const statistics = {
-            correct,
-            wrong,
-            unanswered,
-            timeTaken: `${Math.floor(elapsedSeconds / 60)}m ${elapsedSeconds % 60}s`,
-            score: correct
-        };
-
-        executeUIRenderOnSubmit(statistics);
-    }
-
-    function executeUIRenderOnSubmit(stats) {
-        clearInterval(timerInterval);
-        document.getElementById("next-subject-banner").classList.add("hidden");
-        document.getElementById("subject-switcher-bar").classList.add("hidden");
-        document.getElementById("quiz-box").classList.add("hidden");
-        document.getElementById("result-box").classList.remove("hidden");
-
-        const subjectTitle = activeSubjectsList.length
-            ? activeSubjectsList.join(" + ")
-            : config.subject;
-
-        const percentage = questions.length ? Math.round((stats.correct / questions.length) * 100) : 0;
-
-        document.getElementById("marking-subject-heading").textContent = `${config.exam} • ${subjectTitle}`;
-        document.getElementById("final-score").textContent = `${stats.correct} / ${questions.length} (${percentage}%)`;
-        document.getElementById("accuracy-fill").style.width = `${percentage}%`;
-        document.getElementById("stat-correct").textContent = stats.correct;
-        document.getElementById("stat-wrong").textContent = stats.wrong;
-        document.getElementById("stat-unanswered").textContent = stats.unanswered;
-        document.getElementById("stat-time").textContent = stats.timeTaken;
-
-        const perfMsg = document.getElementById("performance-msg");
-        if (percentage >= 80) perfMsg.textContent = "Outstanding mastery! Strong command across your selected subjects.";
-        else if (percentage >= 60) perfMsg.textContent = "Solid effort! Inspect the marked explanations below to close gaps.";
-        else perfMsg.textContent = "Keep practising! Review each explanation carefully and use AI breakdown where needed.";
-
-        renderSubjectScores();
-        renderTopicBreakdown();
-        renderReviewCards("all");
-    }
-
-    function renderSubjectScores() {
-        const subjectMap = {};
-        const selectedList = activeSubjectsList.length ? activeSubjectsList : [config.subject];
-
-        selectedList.forEach(sub => {
-            subjectMap[sub] = { total: 0, correct: 0, wrong: 0, unanswered: 0 };
-        });
-
-        questions.forEach((q, idx) => {
-            const sub = q.subjectLabel || config.subject || "General";
-            if (!subjectMap[sub]) {
-                subjectMap[sub] = { total: 0, correct: 0, wrong: 0, unanswered: 0 };
-            }
-            subjectMap[sub].total++;
-            if (userAnswers[idx] === null) subjectMap[sub].unanswered++;
-            else if (userAnswers[idx] === q.correct) subjectMap[sub].correct++;
-            else subjectMap[sub].wrong++;
-        });
-
-        const box = document.getElementById("subject-scores-box");
-        let cardsHtml = "";
-
-        Object.entries(subjectMap).forEach(([sub, data]) => {
-            const pct = data.total ? Math.round((data.correct / data.total) * 100) : 0;
-            cardsHtml += `
-                <div class="subject-score-card">
-                    <div class="subject-score-top">
-                        <span class="subject-score-name">${sub}</span>
-                        <span class="subject-score-pct">${pct}%</span>
-                    </div>
-                    <div class="subject-score-fraction">${data.correct} / ${data.total}</div>
-                    <div class="subject-score-sub">Wrong: ${data.wrong} • Empty: ${data.unanswered}</div>
-                </div>
-            `;
-        });
-
-        box.innerHTML = `
-            <h4>🎯 Individual Subject Scores</h4>
-            <div class="subject-score-grid">${cardsHtml}</div>
-        `;
-    }
-
-    function renderTopicBreakdown() {
-        const topicMap = {};
-        questions.forEach((q, idx) => {
-            const label = q.subjectLabel && q.subjectLabel !== q.topic
-                ? `${q.subjectLabel} — ${q.topic}`
-                : (q.topic || "General");
-            if (!topicMap[label]) topicMap[label] = { total: 0, correct: 0 };
-            topicMap[label].total++;
-            if (userAnswers[idx] === q.correct) topicMap[label].correct++;
-        });
-
-        const box = document.getElementById("topic-breakdown-box");
-        let html = `<h4>📊 Performance by Topic</h4>`;
-        Object.entries(topicMap).forEach(([label, data]) => {
-            const pct = Math.round((data.correct / data.total) * 100);
-            html += `<div class="topic-row"><span>${label}</span><strong>${data.correct}/${data.total} (${pct}%)</strong></div>`;
-        });
-        box.innerHTML = html;
-    }
-
-    function filterReviews(filterType, btnEl) {
-        document.querySelectorAll(".filter-tab").forEach(b => b.classList.remove("active"));
-        if (btnEl) btnEl.classList.add("active");
-        renderReviewCards(filterType);
-    }
-
-    function renderReviewCards(filterType = "all") {
-        const container = document.getElementById("review-cards-container");
-        container.innerHTML = "";
-
-        const filtered = questions
-            .map((q, idx) => ({ q, idx }))
-            .filter(({ q, idx }) => {
-                const userAnswer = userAnswers[idx];
-                const isCorrect = userAnswer === q.correct;
-                const isFlagged = flaggedQuestions.has(idx);
-                if (filterType === "wrong") return !isCorrect;
-                if (filterType === "flagged") return isFlagged;
-                return true;
-            });
-
-        document.getElementById("marking-filter-count").textContent =
-            `${filtered.length} ${filtered.length === 1 ? "item" : "items"}`;
-
-        filtered.forEach(({ q, idx }) => {
-            const userAnswer = userAnswers[idx];
-            const isCorrect = userAnswer === q.correct;
-            const isUnanswered = userAnswer === null;
-            const subNum = getSubjectQuestionNumber(idx);
-
-            const card = document.createElement("div");
-            const cardStateClass = isUnanswered ? "is-unanswered" : isCorrect ? "is-correct" : "is-wrong";
-            card.className = `review-card ${cardStateClass}`;
-
-            const statusClass = isUnanswered ? "badge-unanswered" : isCorrect ? "badge-correct" : "badge-wrong";
-            const statusText = isUnanswered ? "✓ Marked: Unanswered" : isCorrect ? "✓ Marked: Correct" : "✕ Marked: Incorrect";
-            const userChoiceText = isUnanswered ? "No answer selected" : `${OPTION_LETTERS[userAnswer]}. ${q.options[userAnswer]}`;
-            const correctChoiceText = `${OPTION_LETTERS[q.correct]}. ${q.options[q.correct]}`;
-            const metaText = `${q.subjectLabel} • ${q.topic}${q.year ? ' • ' + q.year : ''}`;
-
-            card.innerHTML = `
-                <div class="review-meta-row">
-                    <span class="choice-badge ${statusClass}">${statusText}</span>
-                    <span style="font-size:0.7rem; color:var(--gray); font-weight:700;">${metaText}</span>
-                </div>
-                <div style="font-size:0.9rem; font-weight:700; margin-bottom:8px; line-height:1.4;">${q.subjectLabel} Q${subNum.indexInSubject}. ${q.q}</div>
-                <div class="answer-compare-grid">
-                    <div class="answer-box ${isUnanswered ? '' : (isCorrect ? 'correct-box' : 'wrong-box')}">
-                        <small>Your Response</small>
-                        <strong>${userChoiceText}</strong>
-                    </div>
-                    <div class="answer-box correct-box">
-                        <small>Correct Answer</small>
-                        <strong>${correctChoiceText}</strong>
-                    </div>
-                </div>
-                <div class="explanation-box">
-                    <span class="explanation-label">Explanation</span>
-                    ${q.exp}
-                </div>
-                <div style="display:flex; gap:6px; margin-top:10px;">
-                    <button class="action-btn nav-btn" style="flex:1; padding:7px;" onclick="fetchAIExplanation(${idx})">✨ Mubarak AI Breakdown</button>
-                </div>
-                <div id="ai-explanation-${idx}" class="hidden"></div>
-            `;
-            container.appendChild(card);
-        });
-
-        if (filtered.length === 0) {
-            container.innerHTML = `<p style="font-size:0.82rem; color:var(--gray); margin-top:14px; text-align:center;">No questions match this filter.</p>`;
-        }
-    }
-
-    async function fetchAIExplanation(questionIdx) {
-        const q = questions[questionIdx];
-        const container = document.getElementById(`ai-explanation-${questionIdx}`);
-        container.classList.remove('hidden');
-
-        if (aiExplanationCache[q.q]) {
-            container.innerHTML = `<div class="ai-explanation-box"><strong>Mubarak AI:</strong><br>${aiExplanationCache[q.q]}</div>`;
-            return;
-        }
-
-        container.innerHTML = '<div class="ai-explanation-box">Consulting AI Tutor...</div>';
-
-        try {
-            const response = await fetch(POLLINATION_API_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    messages: [
-                        { role: 'system', content: "You are an expert Nigerian examination tutor for WAEC, NECO, and UTME candidates. Keep your explanation concise, clear, and exam-focused." },
-                        { role: 'user', content: `Explain why "${q.options[q.correct]}" is the correct answer for this ${q.subjectLabel || config.subject} question: "${q.q}". Options: ${q.options.join(', ')}.` }
-                    ],
-                    model: 'openai'
-                })
-            });
-            const text = await response.text();
-            const formatted = text.replace(/\n/g, '<br>');
-            aiExplanationCache[q.q] = formatted;
-            localStorage.setItem("exam_pilot_ai_cache", JSON.stringify(aiExplanationCache));
-            container.innerHTML = `<div class="ai-explanation-box"><strong>Mubarak AI:</strong><br>${formatted}</div>`;
-        } catch (e) {
-            container.innerHTML = '<div class="ai-explanation-box">Connection timeout or network blocked. Please check your internet connection.</div>';
-        }
-    }
-
-    function exportResults() {
-        let csv = "Question,Subject,Topic,Year,Your Choice,Correct Choice,Status\n";
-        questions.forEach((q, idx) => {
-            const userChoice = userAnswers[idx] !== null ? q.options[userAnswers[idx]] : "None";
-            const status = userAnswers[idx] === null ? "Unanswered" : (userAnswers[idx] === q.correct ? "Correct" : "Wrong");
-            csv += `"${q.q.replace(/"/g, '""')}","${q.subjectLabel || config.subject}","${q.topic}","${q.year || ''}","${userChoice.replace(/"/g, '""')}","${q.options[q.correct].replace(/"/g, '""')}","${status}"\n`;
-        });
-        const blob = new Blob([csv], { type: 'text/csv' });
-        const link = document.createElement('a');
-        link.href = URL.createObjectURL(blob);
-        const fileSlug = (activeSubjectsList.length ? activeSubjectsList.join("-") : config.subject)
-            .toLowerCase().replace(/[^a-z0-9]+/g, "-");
-        link.download = `${fileSlug}-results.csv`;
-        link.click();
-    }
-
-    function speakQuestion() {
-        if ('speechSynthesis' in window) {
-            const item = questions[currentQ];
-            const utterance = new SpeechSynthesisUtterance(`${item.q}. Options are: ${item.options.join(', ')}`);
-            utterance.rate = 1.0;
-            window.speechSynthesis.speak(utterance);
-        }
-    }
-
-    document.addEventListener('keydown', (e) => {
-        if (document.getElementById("quiz-box").classList.contains("hidden")) return;
-        if (e.key === "ArrowLeft") navigateQuestion(-1);
-        if (e.key === "ArrowRight") navigateQuestion(1);
-        if (e.key >= "1" && e.key <= "5") selectOptionIndex(parseInt(e.key) - 1);
-        const upperKey = e.key.toUpperCase();
-        if (OPTION_LETTERS.includes(upperKey)) {
-            selectOptionIndex(OPTION_LETTERS.indexOf(upperKey));
-        }
-    });
-
-    document.addEventListener('DOMContentLoaded', initialiseExam);
+ } catch (error) {
+
+  console.error(
+   "Exam Pilot progress tracking error:",
+   error
+  );
+
+  status.textContent =
+   "⚠️ Progress could not be saved. Please check your connection and sign-in.";
+
+  status.style.color = "#dc2626";
+
+  resultSaved = false;
+ }
+}
+
+/* =========================
+   RESULTS DISPLAY
+========================= */
+
+function executeUIRenderOnSubmit(stats) {
+
+ document.getElementById("next-subject-banner").classList.add("hidden");
+ document.getElementById("subject-switcher-bar").classList.add("hidden");
+ document.getElementById("quiz-box").classList.add("hidden");
+ document.getElementById("result-box").classList.remove("hidden");
+
+ const subjects = activeSubjectsList.join(" + ");
+
+ const percentage = stats.total
+  ? Math.round((stats.correct/stats.total)*100)
+  : 0;
+
+ document.getElementById("marking-subject-heading").textContent =
+  `${config.exam || "JAMB"} • ${subjects}`;
+
+ document.getElementById("final-score").textContent =
+  `${stats.correct} / ${stats.total} (${percentage}%)`;
+
+ document.getElementById("accuracy-fill").style.width =
+  `${percentage}%`;
+
+ document.getElementById("stat-correct").textContent = stats.correct;
+ document.getElementById("stat-wrong").textContent = stats.wrong;
+ document.getElementById("stat-unanswered").textContent = stats.unanswered;
+
+ document.getElementById("stat-time").textContent =
+  `${Math.floor(stats.elapsedSeconds/60)}:${String(stats.elapsedSeconds%60).padStart(2,"0")}`;
+
+ const performance = document.getElementById("performance-msg");
+
+ if (percentage >= 80) {
+  performance.textContent =
+   "Outstanding mastery! Excellent performance.";
+ } else if (percentage >= 60) {
+  performance.textContent =
+   "Solid effort! Review the explanations to improve.";
+ } else {
+  performance.textContent =
+   "Keep practising! Every attempt is an opportunity to improve.";
+ }
+
+ renderSubjectScores();
+ renderTopicBreakdown();
+ renderReviewCards("all");
+}
+
+/* =========================
+   SUBJECT SCORES
+========================= */
+
+function renderSubjectScores() {
+
+ const map = {};
+
+ activeSubjectsList.forEach(subject => {
+  map[subject] = {
+   total:0,
+   correct:0,
+   wrong:0,
+   unanswered:0
+  };
+ });
+
+ questions.forEach((q,index) => {
+
+  const subject = q.subjectLabel;
+
+  if (!map[subject]) {
+   map[subject] = {
+    total:0,
+    correct:0,
+    wrong:0,
+    unanswered:0
+   };
+  }
+
+  map[subject].total++;
+
+  if (userAnswers[index] === null) {
+   map[subject].unanswered++;
+  } else if (userAnswers[index] === q.correct) {
+   map[subject].correct++;
+  } else {
+   map[subject].wrong++;
+  }
+
+ });
+
+ const box = document.getElementById("subject-scores-box");
+
+ box.innerHTML = "<h4>🎯 Individual Subject Scores</h4>";
+
+ const grid = document.createElement("div");
+ grid.className = "subject-score-grid";
+
+ Object.entries(map).forEach(([subject,data]) => {
+
+  const percentage = data.total
+   ? Math.round(data.correct/data.total*100)
+   : 0;
+
+  const card = document.createElement("div");
+  card.className = "subject-score-card";
+
+  card.innerHTML = `
+   <div class="subject-score-top">
+    <span>${escapeHTML(subject)}</span>
+    <span class="subject-score-pct">${percentage}%</span>
+   </div>
+   <div class="subject-score-fraction">
+    ${data.correct} / ${data.total}
+   </div>
+   <div class="subject-score-sub">
+    Wrong: ${data.wrong} • Empty: ${data.unanswered}
+   </div>
+  `;
+
+  grid.appendChild(card);
+ });
+
+ box.appendChild(grid);
+}
+
+/* =========================
+   TOPIC BREAKDOWN
+========================= */
+
+function renderTopicBreakdown() {
+
+ const map = {};
+
+ questions.forEach((q,index) => {
+
+  const label = `${q.subjectLabel} — ${q.topic}`;
+
+  if (!map[label]) map[label] = {total:0,correct:0};
+
+  map[label].total++;
+
+  if (userAnswers[index] === q.correct) {
+   map[label].correct++;
+  }
+
+ });
+
+ const box = document.getElementById("topic-breakdown-box");
+
+ box.innerHTML = "<h4>📊 Performance by Topic</h4>";
+
+ Object.entries(map).forEach(([label,data]) => {
+
+  const percentage = Math.round(
+   data.correct/data.total*100
+  );
+
+  const row = document.createElement("div");
+  row.className = "topic-row";
+
+  const name = document.createElement("span");
+  name.textContent = label;
+
+  const result = document.createElement("strong");
+  result.textContent =
+   `${data.correct}/${data.total} (${percentage}%)`;
+
+  row.append(name,result);
+  box.appendChild(row);
+ });
+}
+
+/* =========================
+   QUESTION REVIEW
+========================= */
+
+function filterReviews(type,button) {
+
+ document.querySelectorAll(".filter-tab").forEach(
+  item => item.classList.remove("active")
+ );
+
+ if (button) button.classList.add("active");
+
+ renderReviewCards(type);
+}
+
+function renderReviewCards(type = "all") {
+
+ const container =
+  document.getElementById("review-cards-container");
+
+ container.innerHTML = "";
+
+ const filtered = questions
+  .map((q,index) => ({q,index}))
+  .filter(({q,index}) => {
+
+   const answer = userAnswers[index];
+
+   const correct = answer === q.correct;
+
+   if (type === "wrong") return !correct;
+
+   if (type === "flagged") {
+    return flaggedQuestions.has(index);
+   }
+
+   return true;
+  });
+
+ document.getElementById("marking-filter-count").textContent =
+  `${filtered.length} items`;
+
+ filtered.forEach(({q,index}) => {
+
+  const answer = userAnswers[index];
+
+  const unanswered = answer === null;
+  const correct = answer === q.correct;
+
+  const number = getSubjectQuestionNumber(index);
+
+  const card = document.createElement("div");
+
+  card.className = "review-card " +
+   (unanswered
+    ? "is-unanswered"
+    : correct
+     ? "is-correct"
+     : "is-wrong");
+
+  const statusClass = unanswered
+   ? "badge-unanswered"
+   : correct
+    ? "badge-correct"
+    : "badge-wrong";
+
+  const status = unanswered
+   ? "UNANSWERED"
+   : correct
+    ? "CORRECT"
+    : "INCORRECT";
+
+  const yourAnswer = unanswered
+   ? "No answer selected"
+   : `${OPTION_LETTERS[answer]}. ${q.options[answer]}`;
+
+  const correctAnswer =
+   `${OPTION_LETTERS[q.correct]}. ${q.options[q.correct]}`;
+
+  card.innerHTML = `
+   <div class="review-meta-row">
+    <span class="choice-badge ${statusClass}">${status}</span>
+    <span>${escapeHTML(q.subjectLabel)} • ${escapeHTML(q.topic)}</span>
+   </div>
+
+   <strong>
+    ${escapeHTML(q.subjectLabel)} Q${number.indexInSubject}.
+    ${escapeHTML(q.q)}
+   </strong>
+
+   <div class="answer-compare-grid">
+    <div class="answer-box ${unanswered ? "" : correct ? "correct-box" : "wrong-box"}">
+     <small>Your Response</small>
+     ${escapeHTML(yourAnswer)}
+    </div>
+
+    <div class="answer-box correct-box">
+     <small>Correct Answer</small>
+     ${escapeHTML(correctAnswer)}
+    </div>
+   </div>
+
+   <div class="explanation-box">
+    <strong>Explanation</strong><br>
+    ${escapeHTML(q.exp)}
+   </div>
+
+   <button class="action-btn nav-btn" style="width:100%;margin-top:10px"
+    data-ai-index="${index}">
+    ✨ Mubarak AI Breakdown
+   </button>
+
+   <div id="ai-explanation-${index}" class="hidden"></div>
+  `;
+
+  card.querySelector("[data-ai-index]").onclick =
+   () => fetchAIExplanation(index);
+
+  container.appendChild(card);
+ });
+
+ if (!filtered.length) {
+  container.innerHTML =
+   "<p style='text-align:center;color:var(--gray);padding:15px'>No questions match this filter.</p>";
+ }
+}
+
+/* =========================
+   AI EXPLANATIONS
+========================= */
+
+async function fetchAIExplanation(index) {
+
+ const q = questions[index];
+
+ const container =
+  document.getElementById(`ai-explanation-${index}`);
+
+ container.classList.remove("hidden");
+
+ const cacheKey = `${q.subjectLabel}:${q.q}`;
+
+ if (aiExplanationCache[cacheKey]) {
+  container.innerHTML =
+   `<div class="ai-explanation-box">${aiExplanationCache[cacheKey]}</div>`;
+  return;
+ }
+
+ container.innerHTML =
+  "<div class='ai-explanation-box'>Consulting Mubarak AI...</div>";
+
+ try {
+
+  const response = await fetch(POLLINATION_API_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    messages:[
+     {
+      role:"system",
+      content:"You are an expert Nigerian examination tutor. Explain answers clearly, accurately and in an exam-focused way."
+     },
+     {
+      role:"user",
+      content:
+       `Explain why ${q.options[q.correct]} is correct for this ${q.subjectLabel} question: ${q.q}. Options: ${q.options.join(", ")}.`
+     }
+    ],
+    model:"openai"
+   })
+  });
+
+  if (!response.ok) {
+   throw new Error("AI service unavailable");
+  }
+
+  const answer = await response.text();
+
+  const safeAnswer = escapeHTML(answer).replace(/\n/g,"<br>");
+
+  aiExplanationCache[cacheKey] = safeAnswer;
+
+  try {
+   localStorage.setItem(
+    "exam_pilot_ai_cache",
+    JSON.stringify(aiExplanationCache)
+   );
+  } catch {}
+
+  container.innerHTML =
+   `<div class="ai-explanation-box"><strong>Mubarak AI:</strong><br>${safeAnswer}</div>`;
+
+ } catch (error) {
+
+  console.error("AI explanation error:",error);
+
+  container.innerHTML =
+   "<div class='ai-explanation-box'>Unable to connect to the AI Tutor. Please try again.</div>";
+ }
+}
+
+/* =========================
+   CSV EXPORT
+========================= */
+
+function exportResults() {
+
+ let csv =
+  "Question,Subject,Topic,Year,Your Choice,Correct Choice,Status\n";
+
+ const cell = value =>
+  `"${String(value ?? "").replace(/"/g,'""')}"`;
+
+ questions.forEach((q,index) => {
+
+  const answer = userAnswers[index];
+
+  const yourChoice = answer === null
+   ? "None"
+   : q.options[answer];
+
+  const correctChoice = q.options[q.correct];
+
+  const status = answer === null
+   ? "Unanswered"
+   : answer === q.correct
+    ? "Correct"
+    : "Wrong";
+
+  csv += [
+   cell(q.q),
+   cell(q.subjectLabel),
+   cell(q.topic),
+   cell(q.year || ""),
+   cell(yourChoice),
+   cell(correctChoice),
+   cell(status)
+  ].join(",") + "\n";
+ });
+
+ const blob = new Blob(
+  ["\uFEFF",csv],
+  {type:"text/csv;charset=utf-8"}
+ );
+
+ const url = URL.createObjectURL(blob);
+
+ const link = document.createElement("a");
+
+ link.href = url;
+
+ link.download =
+  "exam-pilot-results.csv";
+
+ link.click();
+
+ setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+
+/* =========================
+   TEXT TO SPEECH
+========================= */
+
+function speakQuestion() {
+
+ if (!("speechSynthesis" in window)) return;
+
+ const item = questions[currentQ];
+
+ if (!item) return;
+
+ window.speechSynthesis.cancel();
+
+ const utterance = new SpeechSynthesisUtterance(
+  `${item.q}. Options are: ${item.options.join(", ")}`
+ );
+
+ utterance.rate = 1;
+
+ window.speechSynthesis.speak(utterance);
+}
+
+/* =========================
+   KEYBOARD SHORTCUTS
+========================= */
+
+document.addEventListener("keydown",event => {
+
+ if (document.getElementById("quiz-box").classList.contains("hidden")) {
+  return;
+ }
+
+ if (
+  event.target instanceof HTMLInputElement ||
+  event.target instanceof HTMLTextAreaElement
+ ) return;
+
+ if (event.key === "ArrowLeft") {
+  navigateQuestion(-1);
+ }
+
+ if (event.key === "ArrowRight") {
+  navigateQuestion(1);
+ }
+
+ if (event.key >= "1" && event.key <= "5") {
+  selectOptionIndex(Number(event.key)-1);
+ }
+
+ const upper = event.key.toUpperCase();
+
+ if (OPTION_LETTERS.includes(upper)) {
+  selectOptionIndex(OPTION_LETTERS.indexOf(upper));
+ }
+
+});
+
+/* =========================
+   EXPOSE HTML FUNCTIONS
+========================= */
+
+Object.assign(window,{
+
+ toggleDarkMode,
+ returnToPractice,
+ toggleJumpGrid,
+ toggleTimer,
+
+ navigateQuestion,
+ toggleFlag,
+
+ goToNextSubject,
+ showSubmitModal,
+ closeSubmitModal,
+ confirmSubmit,
+
+ filterReviews,
+ exportResults,
+ speakQuestion
+
+});
+
+/* =========================
+   START EXAMINATION
+========================= */
+
+initialiseExam();
+
 </script>
+
 </body>
 </html>
