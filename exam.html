@@ -513,37 +513,6 @@ header a {
 }
 .ai-explanation-box ul,.ai-explanation-box ol {padding-left:20px;margin:6px 0 10px}
 .ai-explanation-box li {margin:4px 0}
-.ai-explanation-box pre {
- padding:10px;
- overflow-x:auto;
- background:var(--bg);
- border-radius:8px;
- margin:8px 0;
-}
-.ai-explanation-box code {
- font-family:monospace;
- background:var(--card);
- padding:2px 5px;
- border-radius:4px;
-}
-.ai-explanation-box pre code {background:none;padding:0}
-.ai-explanation-box table {
- border-collapse:collapse;
- display:block;
- overflow-x:auto;
- margin:8px 0;
-}
-.ai-explanation-box td,.ai-explanation-box th {
- border:1px solid var(--border);
- padding:7px;
- text-align:left;
-}
-.ai-explanation-box mjx-container[jax="CHTML"][display="true"] {
- overflow-x:auto;
- overflow-y:hidden;
- margin:8px 0 !important;
- padding:3px 0;
-}
 .ai-actions-row {
  display:flex;
  flex-wrap:wrap;
@@ -574,23 +543,6 @@ header a {
  cursor:pointer;
  margin-top:10px;
  margin-right:6px;
-}
-.typing {
- display:flex;
- gap:5px;
- padding:6px 0;
-}
-.typing span {
- width:7px;
- height:7px;
- background:var(--purple);
- border-radius:50%;
- animation:bounce .8s infinite alternate;
-}
-.typing span:nth-child(2) {animation-delay:.2s}
-.typing span:nth-child(3) {animation-delay:.4s}
-@keyframes bounce {
- to {opacity:.3;transform:translateY(-5px)}
 }
 .review-navigation {
  display:flex;
@@ -867,8 +819,8 @@ import {
 "use strict";
 
 const CONFIG_KEY = "examPilotConfig";
-const WORKER_URL = "https://exam-pilot-ai.owodunnimubarak7.workers.dev";
-const AI_CACHE_KEY = "exam_pilot_ai_cache_v2";
+const POLLINATIONS_FREE_URL = "https://text.pollinations.ai/";
+const AI_CACHE_KEY = "exam_pilot_ai_cache_pollinations_v1";
 const OPTION_LETTERS = ["A","B","C","D","E"];
 
 let config = null;
@@ -892,21 +844,15 @@ let reviewFilter = "all";
 let reviewIndices = [];
 let reviewPosition = 0;
 let aiExplanationCache = {};
-
 let aiBusy = false;
-let activeAIController = null;
 let mathJaxRetryTimer = null;
 let mathJaxAttempts = 0;
 
 try {
- aiExplanationCache = JSON.parse(
-  localStorage.getItem(AI_CACHE_KEY) || "{}"
- );
+ aiExplanationCache = JSON.parse(localStorage.getItem(AI_CACHE_KEY) || "{}");
 } catch {
  aiExplanationCache = {};
 }
-
-/* GENERAL FUNCTIONS */
 
 function escapeHTML(value) {
  return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -920,8 +866,7 @@ function escapeHTML(value) {
 
 function toggleDarkMode() {
  const body = document.body;
- body.dataset.theme =
-  body.dataset.theme === "dark" ? "light" : "dark";
+ body.dataset.theme = body.dataset.theme === "dark" ? "light" : "dark";
 }
 
 function returnToPractice() {
@@ -929,38 +874,26 @@ function returnToPractice() {
 }
 
 function toggleJumpGrid() {
- document.getElementById("jump-grid-wrapper")
-  .classList.toggle("hidden");
+ document.getElementById("jump-grid-wrapper").classList.toggle("hidden");
 }
 
 function toggleTimer() {
  if (config?.mode !== "timed") return;
-
  timerPaused = !timerPaused;
-
  const badge = document.getElementById("timer-badge");
-
- if (timerPaused) {
-  badge.textContent += " ⏸";
- } else {
-  updateTimerDisplay();
- }
+ if (timerPaused) badge.textContent += " ⏸";
+ else updateTimerDisplay();
 }
 
 function updateTimerDisplay() {
  const badge = document.getElementById("timer-badge");
-
  if (config?.mode !== "timed") {
   badge.textContent = "⏱️ Untimed Practice";
   return;
  }
-
  const mins = Math.floor(timeRemaining/60);
  const secs = timeRemaining%60;
-
- badge.textContent =
-  `⏱️ ${mins}:${String(secs).padStart(2,"0")}` +
-  (timerPaused ? " ⏸" : "");
+ badge.textContent = `⏱️ ${mins}:${String(secs).padStart(2,"0")}` + (timerPaused ? " ⏸" : "");
 }
 
 function shuffleArray(arr) {
@@ -972,27 +905,14 @@ function shuffleArray(arr) {
 }
 
 function normalizeQuestion(item, assignedSubject) {
- const subject = assignedSubject ||
-  item.subjectLabel ||
-  item.subject ||
-  config.subject ||
-  "General";
-
+ const subject = assignedSubject || item.subjectLabel || item.subject || config.subject || "General";
  const topic = String(item.topic || item.t || subject);
-
  const options = item.options || item.a || [];
-
- const correct = Number(
-  item.correct !== undefined ? item.correct : item.c
- );
-
+ const correct = Number(item.correct !== undefined ? item.correct : item.c);
  const explanation =
   typeof item.explanation === "string"
    ? item.explanation
-   : item.explanation?.correctReason ||
-     item.exp ||
-     item.e ||
-     "Review your study notes for a detailed explanation.";
+   : item.explanation?.correctReason || item.exp || item.e || "Review your study notes for a detailed explanation.";
 
  return {
   subjectLabel:subject,
@@ -1007,136 +927,86 @@ function normalizeQuestion(item, assignedSubject) {
 }
 
 function getSubjectIndices(subject) {
- return questions
-  .map((q,i) => q.subjectLabel === subject ? i : -1)
-  .filter(i => i !== -1);
+ return questions.map((q,i) => q.subjectLabel === subject ? i : -1).filter(i => i !== -1);
 }
 
 function getSubjectQuestionNumber(globalIdx) {
  const subject = questions[globalIdx]?.subjectLabel;
  const indices = getSubjectIndices(subject);
-
- return {
-  indexInSubject:indices.indexOf(globalIdx)+1,
-  totalInSubject:indices.length
- };
+ return { indexInSubject:indices.indexOf(globalIdx)+1, totalInSubject:indices.length };
 }
 
 function getNextSubjectName(subject) {
  const index = activeSubjectsList.indexOf(subject);
-
  if (index < 0 || index >= activeSubjectsList.length-1) return null;
-
  return activeSubjectsList[index+1];
 }
 
-/* SAFE MARKDOWN + MATHJAX (FROM AI.html) */
+/* MARKDOWN + MATHJAX */
 
 function normalizeMathDelimiters(text) {
- return String(text || "")
-  .replace(/^\s*\[\s*$/gm, "$$")
-  .replace(/^\s*\]\s*$/gm, "$$");
+ return String(text || "").replace(/^\s*\[\s*$/gm, "$$").replace(/^\s*\]\s*$/gm, "$$");
 }
 
 function protectMath(text) {
  const blocks = [];
  const token = idx => `@@EP_MATH_${idx}@@`;
-
  const codeBlocks = [];
- let working = normalizeMathDelimiters(text).replace(
-  /```[\s\S]*?```|`[^`\n]+`/g,
-  match => {
-   const i = codeBlocks.length;
-   codeBlocks.push(match);
-   return `@@EP_CODE_${i}@@`;
-  }
- );
-
- working = working.replace(
-  /(\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\])/g,
-  match => {
-   const i = blocks.length;
-   blocks.push(match);
-   return token(i);
-  }
- );
-
- working = working.replace(
-  /(\\\([\s\S]+?\\\)|(?<!\$)\$(?!\s|\d)[^$\n]+?(?<!\s)\$)/g,
-  match => {
-   const i = blocks.length;
-   blocks.push(match);
-   return token(i);
-  }
- );
-
+ let working = normalizeMathDelimiters(text).replace(/```[\s\S]*?```|`[^`\n]+`/g, match => {
+  const i = codeBlocks.length;
+  codeBlocks.push(match);
+  return `@@EP_CODE_${i}@@`;
+ });
+ working = working.replace(/(\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\])/g, match => {
+  const i = blocks.length;
+  blocks.push(match);
+  return token(i);
+ });
+ working = working.replace(/(\\\([\s\S]+?\\\)|(?<!\$)\$(?!\s|\d)[^$\n]+?(?<!\s)\$)/g, match => {
+  const i = blocks.length;
+  blocks.push(match);
+  return token(i);
+ });
  working = working.replace(/@@EP_CODE_(\d+)@@/g, (_, i) => codeBlocks[Number(i)]);
-
  return { text: working, blocks };
 }
 
 function restoreMath(html, blocks) {
  if (!blocks.length) return html;
- return html.replace(/@@EP_MATH_(\d+)@@/g, (_, i) => {
-  const raw = blocks[Number(i)] || "";
-  return escapeHTML(raw);
- });
+ return html.replace(/@@EP_MATH_(\d+)@@/g, (_, i) => escapeHTML(blocks[Number(i)] || ""));
 }
 
 function renderMarkdown(text) {
  const { text: protectedText, blocks } = protectMath(text || "");
-
- if (
-  typeof marked !== "undefined" &&
-  typeof marked.parse === "function"
- ) {
-  const html = marked.parse(protectedText, {
-   gfm:true,
-   breaks:true
-  });
-
+ if (typeof marked !== "undefined" && typeof marked.parse === "function") {
+  const html = marked.parse(protectedText, { gfm:true, breaks:true });
   const restored = restoreMath(html, blocks);
-
-  if (
-   typeof DOMPurify !== "undefined" &&
-   typeof DOMPurify.sanitize === "function"
-  ) {
+  if (typeof DOMPurify !== "undefined" && typeof DOMPurify.sanitize === "function") {
    return DOMPurify.sanitize(restored, {
     ADD_TAGS: ["mjx-container", "svg", "g", "path", "rect", "use"],
     ADD_ATTR: ["jax", "display", "viewBox", "d", "fill", "stroke", "transform", "aria-hidden"]
    });
   }
-
   return restored;
  }
-
  return restoreMath(escapeHTML(protectedText).replace(/\n/g,"<br>"), blocks);
 }
 
 async function typesetMath(target) {
  if (!target) return;
-
  const mjx = window.MathJax;
  if (!mjx || typeof mjx.typesetPromise !== "function") {
   if (mathJaxAttempts < 40) {
    mathJaxAttempts += 1;
    clearTimeout(mathJaxRetryTimer);
-   mathJaxRetryTimer = setTimeout(() => {
-    typesetMath(target);
-   }, 250);
+   mathJaxRetryTimer = setTimeout(() => typesetMath(target), 250);
   }
   return;
  }
-
  mathJaxAttempts = 0;
-
  try {
-  if (mjx.startup && mjx.startup.promise) {
-   await mjx.startup.promise;
-  }
-  if (typeof mjx.typesetClear === "function") {
-   mjx.typesetClear([target]);
-  }
+  if (mjx.startup?.promise) await mjx.startup.promise;
+  if (typeof mjx.typesetClear === "function") mjx.typesetClear([target]);
   await mjx.typesetPromise([target]);
  } catch (err) {
   console.warn("MathJax typeset warning:", err);
@@ -1150,11 +1020,8 @@ function updateNextSubjectButton() {
  const currentSubject = questions[currentQ]?.subjectLabel;
  const indices = getSubjectIndices(currentSubject);
  const nextSubject = getNextSubjectName(currentSubject);
-
  if (indices.length && indices[indices.length-1] === currentQ && nextSubject) {
-  document.getElementById("next-subject-btn").textContent =
-   `Next Subject: ${nextSubject} →`;
-
+  document.getElementById("next-subject-btn").textContent = `Next Subject: ${nextSubject} →`;
   banner.classList.remove("hidden");
  } else {
   banner.classList.add("hidden");
@@ -1169,9 +1036,7 @@ function goToNextSubject() {
 function jumpToSubject(subject) {
  const indices = getSubjectIndices(subject);
  if (!indices.length) return;
-
  currentQ = indices[0];
-
  document.getElementById("jump-grid-wrapper").classList.add("hidden");
  renderEverything();
 }
@@ -1185,26 +1050,19 @@ function renderEverything() {
 
 function renderSubjectSwitcher() {
  const bar = document.getElementById("subject-switcher-bar");
-
  if (!activeSubjectsList.length) {
   bar.classList.add("hidden");
   return;
  }
-
  bar.classList.remove("hidden");
  bar.innerHTML = "";
-
  activeSubjectsList.forEach(subject => {
   const indices = getSubjectIndices(subject);
   const answered = indices.filter(i => userAnswers[i] !== null).length;
-
   const btn = document.createElement("button");
-  btn.className = "subject-tab-btn " +
-   (subject === questions[currentQ]?.subjectLabel ? "active" : "");
-
+  btn.className = "subject-tab-btn " + (subject === questions[currentQ]?.subjectLabel ? "active" : "");
   btn.textContent = `${subject} (${answered}/${indices.length})`;
   btn.onclick = () => jumpToSubject(subject);
-
   bar.appendChild(btn);
  });
 }
@@ -1214,112 +1072,67 @@ function renderSubjectSwitcher() {
 async function initialiseExam() {
  try {
   await waitForUser();
-
   const savedConfig = sessionStorage.getItem(CONFIG_KEY);
-
-  if (!savedConfig) {
-   throw new Error("No examination settings found. Please return to the Practice Centre.");
-  }
-
+  if (!savedConfig) throw new Error("No examination settings found. Please return to the Practice Centre.");
   config = JSON.parse(savedConfig);
 
-  const targetSubjects =
-   Array.isArray(config.subjects) && config.subjects.length
-    ? config.subjects
-    : [config.subject];
-
-  document.getElementById("loadingText").textContent =
-   `Loading ${targetSubjects.join(" + ")} questions...`;
+  const targetSubjects = Array.isArray(config.subjects) && config.subjects.length ? config.subjects : [config.subject];
+  document.getElementById("loadingText").textContent = `Loading ${targetSubjects.join(" + ")} questions...`;
 
   const registry = window.ExamPilot?.subjectBanks || {};
-
-  const normalizeKey = value =>
-   String(value || "").toLowerCase().replace(/[^a-z0-9]/g,"");
-
+  const normalizeKey = value => String(value || "").toLowerCase().replace(/[^a-z0-9]/g,"");
   const buckets = [];
 
   for (const subject of targetSubjects) {
    let bank = registry[subject];
-
    if (!bank) {
-    const key = Object.keys(registry).find(
-     k => normalizeKey(k) === normalizeKey(subject)
-    );
+    const key = Object.keys(registry).find(k => normalizeKey(k) === normalizeKey(subject));
     if (key) bank = registry[key];
    }
-
-   if (!bank || !Array.isArray(bank.questions)) {
-    console.warn("Exam Pilot: Question bank unavailable:",subject);
-    continue;
-   }
+   if (!bank || !Array.isArray(bank.questions)) continue;
 
    let pool = bank.questions
     .map(item => normalizeQuestion(item,subject))
-    .filter(q =>
-     q.q &&
-     q.options.length >= 2 &&
-     Number.isInteger(q.correct) &&
-     q.correct >= 0 &&
-     q.correct < q.options.length
-    );
+    .filter(q => q.q && q.options.length >= 2 && Number.isInteger(q.correct) && q.correct >= 0 && q.correct < q.options.length);
 
    if (config.exam) {
-    const filtered = pool.filter(q =>
-     !q.exam ||
-     String(q.exam).toUpperCase() === String(config.exam).toUpperCase()
-    );
+    const filtered = pool.filter(q => !q.exam || String(q.exam).toUpperCase() === String(config.exam).toUpperCase());
     if (filtered.length) pool = filtered;
    }
-
    if (config.year && config.year !== "all") {
     const filtered = pool.filter(q => String(q.year) === String(config.year));
     if (filtered.length) pool = filtered;
    }
-
    if (targetSubjects.length === 1 && config.topic && config.topic !== "all") {
-    const filtered = pool.filter(q =>
-     q.topic.toLowerCase().includes(String(config.topic).toLowerCase())
-    );
+    const filtered = pool.filter(q => q.topic.toLowerCase().includes(String(config.topic).toLowerCase()));
     if (filtered.length) pool = filtered;
    }
 
    shuffleArray(pool);
-
    if (pool.length) buckets.push({subject,pool});
   }
 
-  if (!buckets.length) {
-   throw new Error("No valid questions found. Check that your subject scripts are loaded and their question format is correct.");
-  }
+  if (!buckets.length) throw new Error("No valid questions found. Check that your subject scripts are loaded.");
 
   const requestedCount = Math.max(1,Number(config.questions)||30);
-
-  const selectedBuckets = buckets.map(bucket => ({
-   ...bucket,
-   selected:[]
-  }));
-
+  const selectedBuckets = buckets.map(bucket => ({ ...bucket, selected:[] }));
   let remaining = requestedCount;
 
   while (remaining > 0) {
    let added = false;
-
    for (const bucket of selectedBuckets) {
     if (remaining <= 0) break;
-
     if (bucket.selected.length < bucket.pool.length) {
      bucket.selected.push(bucket.pool[bucket.selected.length]);
      remaining--;
      added = true;
     }
    }
-
    if (!added) break;
   }
 
   questions = [];
   activeSubjectsList = [];
-
   selectedBuckets.forEach(bucket => {
    if (bucket.selected.length) {
     questions.push(...bucket.selected);
@@ -1333,52 +1146,35 @@ async function initialiseExam() {
   flaggedQuestions.clear();
   currentQ = 0;
 
-  totalDuration =
-   config.mode === "timed" && Number(config.duration)>0
-    ? Number(config.duration)*60
-    : 1800;
-
+  totalDuration = config.mode === "timed" && Number(config.duration)>0 ? Number(config.duration)*60 : 1800;
   timeRemaining = totalDuration;
   timerPaused = false;
-
   updateTimerDisplay();
-
   startedAt = Date.now();
 
   document.getElementById("loading-box").classList.add("hidden");
   document.getElementById("quiz-box").classList.remove("hidden");
-
   renderEverything();
 
   if (config.mode === "timed" && Number(config.duration)>0) startTimer();
-
  } catch (error) {
-  console.error("Exam Pilot loading error:",error);
-
   const message = document.getElementById("loadingText");
   message.textContent = error.message;
-
   const button = document.createElement("button");
   button.className = "action-btn";
   button.style.marginTop = "15px";
   button.textContent = "Return to Practice Centre";
   button.onclick = returnToPractice;
-
   message.appendChild(button);
  }
 }
 
-/* TIMER */
-
 function startTimer() {
  clearInterval(timerInterval);
-
  timerInterval = setInterval(() => {
   if (timerPaused || submissionStarted) return;
-
   timeRemaining = Math.max(0,timeRemaining-1);
   updateTimerDisplay();
-
   if (timeRemaining <= 0) {
    clearInterval(timerInterval);
    calculateResults("time_expired");
@@ -1386,76 +1182,50 @@ function startTimer() {
  },1000);
 }
 
-/* QUESTION DISPLAY */
-
 function renderActiveQuestion() {
  const item = questions[currentQ];
  if (!item) return;
-
  const number = getSubjectQuestionNumber(currentQ);
-
- document.getElementById("instruction-box").textContent =
-  `${item.subjectLabel} • Q${number.indexInSubject}/${number.totalInSubject} (${item.topic})`;
-
+ document.getElementById("instruction-box").textContent = `${item.subjectLabel} • Q${number.indexInSubject}/${number.totalInSubject} (${item.topic})`;
  const yearBadge = document.getElementById("year-badge");
-
  if (item.year) {
   yearBadge.textContent = `📅 ${item.year}`;
   yearBadge.classList.remove("hidden");
  } else {
   yearBadge.classList.add("hidden");
  }
-
- const qText = document.getElementById("q-text");
- qText.textContent = `${number.indexInSubject}. ${item.q}`;
-
+ document.getElementById("q-text").textContent = `${number.indexInSubject}. ${item.q}`;
  const grid = document.getElementById("options-grid");
  grid.innerHTML = "";
-
  item.options.forEach((option,index) => {
   const button = document.createElement("button");
-
-  button.className = "option-btn " +
-   (userAnswers[currentQ] === index ? "selected" : "");
-
+  button.className = "option-btn " + (userAnswers[currentQ] === index ? "selected" : "");
   const letter = document.createElement("span");
   letter.className = "opt-letter";
   letter.textContent = OPTION_LETTERS[index] || index+1;
-
   const content = document.createElement("span");
   content.textContent = option;
-
   button.append(letter,content);
   button.onclick = () => selectOptionIndex(index);
-
   grid.appendChild(button);
  });
-
  typesetMath(document.getElementById("quiz-box"));
-
  document.getElementById("prev-btn").disabled = currentQ===0;
  document.getElementById("next-btn").disabled = currentQ===questions.length-1;
-
  const flag = document.getElementById("flag-btn");
-
  flag.className = flaggedQuestions.has(currentQ) ? "flag-btn flagged" : "flag-btn";
-
  updateNextSubjectButton();
 }
 
 function selectOptionIndex(index) {
- if (!questions[currentQ]) return;
- if (index<0 || index>=questions[currentQ].options.length) return;
-
+ if (!questions[currentQ] || index<0 || index>=questions[currentQ].options.length) return;
  userAnswers[currentQ] = index;
  renderEverything();
 }
 
 function navigateQuestion(step) {
  const target = currentQ+step;
-
  if (target<0 || target>=questions.length) return;
-
  currentQ = target;
  renderEverything();
 }
@@ -1463,76 +1233,48 @@ function navigateQuestion(step) {
 function updateProgressIndicators() {
  const total = questions.length;
  if (!total) return;
-
  const answered = userAnswers.filter(answer=>answer!==null).length;
  const percentage = Math.round(((currentQ+1)/total)*100);
-
- document.getElementById("progress-text").textContent =
-  `Overall ${currentQ+1}/${total}`;
-
- document.getElementById("answered-count").textContent =
-  `Answered: ${answered}/${total}`;
-
+ document.getElementById("progress-text").textContent = `Overall ${currentQ+1}/${total}`;
+ document.getElementById("answered-count").textContent = `Answered: ${answered}/${total}`;
  document.getElementById("progress-percent").textContent = `${percentage}%`;
  document.getElementById("progress-fill").style.width = `${percentage}%`;
-
  const subject = questions[currentQ]?.subjectLabel;
-
- document.getElementById("quick-jump-label").textContent =
-  `${subject} (${getSubjectIndices(subject).length} Questions)`;
+ document.getElementById("quick-jump-label").textContent = `${subject} (${getSubjectIndices(subject).length} Questions)`;
 }
 
 function renderNavigatorGrid() {
  const grid = document.getElementById("jump-box-grid");
  grid.innerHTML = "";
-
  const subject = questions[currentQ]?.subjectLabel;
-
  getSubjectIndices(subject).forEach((globalIndex,localIndex) => {
   const item = document.createElement("button");
   item.className = "jump-item";
-
   if (globalIndex===currentQ) item.classList.add("active");
-
-  if (userAnswers[globalIndex]!==null) {
-   item.classList.add("answered");
-  }
-
+  if (userAnswers[globalIndex]!==null) item.classList.add("answered");
   if (flaggedQuestions.has(globalIndex)) item.classList.add("flagged");
-
   item.textContent = localIndex+1;
-
   item.onclick = () => {
    currentQ = globalIndex;
    renderEverything();
    document.getElementById("jump-grid-wrapper").classList.add("hidden");
   };
-
   grid.appendChild(item);
  });
 }
 
 function toggleFlag() {
- if (flaggedQuestions.has(currentQ)) {
-  flaggedQuestions.delete(currentQ);
- } else {
-  flaggedQuestions.add(currentQ);
- }
-
+ if (flaggedQuestions.has(currentQ)) flaggedQuestions.delete(currentQ);
+ else flaggedQuestions.add(currentQ);
  renderActiveQuestion();
  renderNavigatorGrid();
 }
 
-/* SUBMISSION */
-
 function showSubmitModal() {
  const unanswered = userAnswers.filter(answer=>answer===null).length;
-
- document.getElementById("submit-modal-msg").textContent =
-  unanswered
-   ? `You still have ${unanswered} unanswered questions. Are you sure you want to submit?`
-   : `All ${questions.length} questions answered. Submit and mark your examination?`;
-
+ document.getElementById("submit-modal-msg").textContent = unanswered
+  ? `You still have ${unanswered} unanswered questions. Are you sure you want to submit?`
+  : `All ${questions.length} questions answered. Submit and mark your examination?`;
  document.getElementById("submit-modal").classList.remove("hidden");
 }
 
@@ -1547,75 +1289,40 @@ function confirmSubmit() {
 
 async function calculateResults(reason="manual_submission") {
  if (submissionStarted || !questions.length) return;
-
  submissionStarted = true;
  clearInterval(timerInterval);
-
  let correct=0,wrong=0,unanswered=0;
-
  questions.forEach((question,index) => {
   if (userAnswers[index]===null) unanswered++;
   else if (userAnswers[index]===question.correct) correct++;
   else wrong++;
  });
-
- const elapsedSeconds = Math.max(
-  0,
-  config.mode==="timed"
-   ? totalDuration-timeRemaining
-   : Math.floor((Date.now()-startedAt)/1000)
- );
-
- finalStatistics = {
-  correct,
-  wrong,
-  unanswered,
-  total:questions.length,
-  elapsedSeconds,
-  reason
- };
-
+ const elapsedSeconds = Math.max(0, config.mode==="timed" ? totalDuration-timeRemaining : Math.floor((Date.now()-startedAt)/1000));
+ finalStatistics = { correct, wrong, unanswered, total:questions.length, elapsedSeconds, reason };
  executeUIRenderOnSubmit(finalStatistics);
  await saveExaminationProgress(finalStatistics);
 }
 
-/* TRACKER INTEGRATION */
-
 async function saveExaminationProgress(stats) {
  if (resultSaved) return;
-
  resultSaved = true;
-
  const status = document.getElementById("tracking-status");
  status.textContent = "⏳ Saving your examination progress...";
-
  try {
   await waitForUser();
-
   const uid = getActiveUid();
-
   if (!uid) {
    status.textContent = "⚠️ Sign in to save your examination progress.";
    status.style.color = "#d97706";
    resultSaved = false;
    return;
   }
-
   const subjectRecords = [];
-
   for (let index=0;index<activeSubjectsList.length;index++) {
    const subject = activeSubjectsList[index];
-
-   const subjectQuestions = questions
-    .map((q,i)=>({q,i}))
-    .filter(item=>item.q.subjectLabel===subject);
-
+   const subjectQuestions = questions.map((q,i)=>({q,i})).filter(item=>item.q.subjectLabel===subject);
    let subjectCorrect=0;
-
-   subjectQuestions.forEach(({q,i})=>{
-    if (userAnswers[i]===q.correct) subjectCorrect++;
-   });
-
+   subjectQuestions.forEach(({q,i})=>{ if (userAnswers[i]===q.correct) subjectCorrect++; });
    const record = await recordPracticeSession({
     exam:config.exam||"JAMB",
     subject,
@@ -1627,33 +1334,18 @@ async function saveExaminationProgress(stats) {
     difficulty:config.difficulty||"All",
     completed:true
    });
-
    if (!record) throw new Error(`Could not save progress for ${subject}.`);
-
    subjectRecords.push(record);
   }
-
-  status.textContent =
-   `✓ Progress saved successfully (${subjectRecords.length} subject(s)).`;
-
+  status.textContent = `✓ Progress saved successfully (${subjectRecords.length} subject(s)).`;
   status.style.color = "#059669";
-
-  window.dispatchEvent(new CustomEvent("ep:exam-completed",{
-   detail:{uid,records:subjectRecords,statistics:stats}
-  }));
-
- } catch(error) {
-  console.error("Exam Pilot progress tracking error:",error);
-
-  status.textContent =
-   "⚠️ Progress could not be saved. Please check your connection and sign-in.";
-
+  window.dispatchEvent(new CustomEvent("ep:exam-completed",{ detail:{uid,records:subjectRecords,statistics:stats} }));
+ } catch {
+  status.textContent = "⚠️ Progress could not be saved. Please check your connection and sign-in.";
   status.style.color = "#dc2626";
   resultSaved = false;
  }
 }
-
-/* RESULTS DISPLAY */
 
 function executeUIRenderOnSubmit(stats) {
  document.getElementById("next-subject-banner").classList.add("hidden");
@@ -1662,200 +1354,108 @@ function executeUIRenderOnSubmit(stats) {
  document.getElementById("result-box").classList.remove("hidden");
 
  const subjects = activeSubjectsList.join(" + ");
-
- const percentage = stats.total
-  ? Math.round(stats.correct/stats.total*100)
-  : 0;
-
- document.getElementById("marking-subject-heading").textContent =
-  `${config.exam||"JAMB"} • ${subjects}`;
-
- document.getElementById("final-score").textContent =
-  `${stats.correct} / ${stats.total} (${percentage}%)`;
-
+ const percentage = stats.total ? Math.round(stats.correct/stats.total*100) : 0;
+ document.getElementById("marking-subject-heading").textContent = `${config.exam||"JAMB"} • ${subjects}`;
+ document.getElementById("final-score").textContent = `${stats.correct} / ${stats.total} (${percentage}%)`;
  document.getElementById("accuracy-fill").style.width = `${percentage}%`;
-
  document.getElementById("stat-correct").textContent = stats.correct;
  document.getElementById("stat-wrong").textContent = stats.wrong;
  document.getElementById("stat-unanswered").textContent = stats.unanswered;
-
- document.getElementById("stat-time").textContent =
-  `${Math.floor(stats.elapsedSeconds/60)}:${String(stats.elapsedSeconds%60).padStart(2,"0")}`;
+ document.getElementById("stat-time").textContent = `${Math.floor(stats.elapsedSeconds/60)}:${String(stats.elapsedSeconds%60).padStart(2,"0")}`;
 
  const performance = document.getElementById("performance-msg");
-
- if (percentage>=80) {
-  performance.textContent = "Outstanding mastery! Excellent performance.";
- } else if (percentage>=60) {
-  performance.textContent = "Solid effort! Review the explanations to improve.";
- } else {
-  performance.textContent = "Keep practising! Every attempt is an opportunity to improve.";
- }
+ performance.textContent = percentage>=80
+  ? "Outstanding mastery! Excellent performance."
+  : percentage>=60
+   ? "Solid effort! Review the explanations to improve."
+   : "Keep practising! Every attempt is an opportunity to improve.";
 
  renderSubjectScores();
  renderTopicBreakdown();
-
  reviewFilter = "all";
  reviewIndices = [];
  reviewPosition = 0;
-
- document.querySelectorAll(".filter-tab").forEach((button,index)=>{
-  button.classList.toggle("active",index===0);
- });
-
+ document.querySelectorAll(".filter-tab").forEach((button,index)=>button.classList.toggle("active",index===0));
  rebuildReviewList();
 }
 
-/* SUBJECT SCORES */
-
 function renderSubjectScores() {
  const map = {};
-
- activeSubjectsList.forEach(subject=>{
-  map[subject]={total:0,correct:0,wrong:0,unanswered:0};
- });
-
+ activeSubjectsList.forEach(subject => { map[subject]={total:0,correct:0,wrong:0,unanswered:0}; });
  questions.forEach((q,index)=>{
   const subject=q.subjectLabel;
-
-  if (!map[subject]) {
-   map[subject]={total:0,correct:0,wrong:0,unanswered:0};
-  }
-
+  if (!map[subject]) map[subject]={total:0,correct:0,wrong:0,unanswered:0};
   map[subject].total++;
-
   if (userAnswers[index]===null) map[subject].unanswered++;
   else if (userAnswers[index]===q.correct) map[subject].correct++;
   else map[subject].wrong++;
  });
-
  const box=document.getElementById("subject-scores-box");
  box.innerHTML="<h4>🎯 Individual Subject Scores</h4>";
-
  const grid=document.createElement("div");
  grid.className="subject-score-grid";
-
  Object.entries(map).forEach(([subject,data])=>{
   const percentage=data.total?Math.round(data.correct/data.total*100):0;
-
   const card=document.createElement("div");
   card.className="subject-score-card";
-
-  const top=document.createElement("div");
-  top.className="subject-score-top";
-
-  const name=document.createElement("span");
-  name.textContent=subject;
-
-  const pct=document.createElement("span");
-  pct.className="subject-score-pct";
-  pct.textContent=`${percentage}%`;
-
-  top.append(name,pct);
-
-  const fraction=document.createElement("div");
-  fraction.className="subject-score-fraction";
-  fraction.textContent=`${data.correct} / ${data.total}`;
-
-  const sub=document.createElement("div");
-  sub.className="subject-score-sub";
-  sub.textContent=`Wrong: ${data.wrong} • Empty: ${data.unanswered}`;
-
-  card.append(top,fraction,sub);
+  card.innerHTML=`<div class="subject-score-top"><span>${escapeHTML(subject)}</span><span class="subject-score-pct">${percentage}%</span></div><div class="subject-score-fraction">${data.correct} / ${data.total}</div><div class="subject-score-sub">Wrong: ${data.wrong} • Empty: ${data.unanswered}</div>`;
   grid.appendChild(card);
  });
-
  box.appendChild(grid);
 }
 
-/* TOPIC BREAKDOWN */
-
 function renderTopicBreakdown() {
  const map={};
-
  questions.forEach((q,index)=>{
   const label=`${q.subjectLabel} — ${q.topic}`;
-
   if (!map[label]) map[label]={total:0,correct:0};
-
   map[label].total++;
-
   if (userAnswers[index]===q.correct) map[label].correct++;
  });
-
  const box=document.getElementById("topic-breakdown-box");
  box.innerHTML="<h4>📊 Performance by Topic</h4>";
-
  Object.entries(map).forEach(([label,data])=>{
   const percentage=Math.round(data.correct/data.total*100);
-
   const row=document.createElement("div");
   row.className="topic-row";
-
-  const name=document.createElement("span");
-  name.textContent=label;
-
-  const result=document.createElement("strong");
-  result.textContent=`${data.correct}/${data.total} (${percentage}%)`;
-
-  row.append(name,result);
+  row.innerHTML=`<span>${escapeHTML(label)}</span><strong>${data.correct}/${data.total} (${percentage}%)</strong>`;
   box.appendChild(row);
  });
 }
 
-/* ONE QUESTION REVIEW SYSTEM */
-
 function filterReviews(type,button) {
  reviewFilter=type;
-
- document.querySelectorAll(".filter-tab").forEach(item=>{
-  item.classList.remove("active");
- });
-
+ document.querySelectorAll(".filter-tab").forEach(item=>item.classList.remove("active"));
  if (button) button.classList.add("active");
-
  reviewPosition=0;
  rebuildReviewList();
 }
 
 function rebuildReviewList() {
- reviewIndices=questions
-  .map((q,index)=>index)
-  .filter(index=>{
-   const answer=userAnswers[index];
-   const correct=answer===questions[index].correct;
-
-   if (reviewFilter==="wrong") return !correct;
-   if (reviewFilter==="flagged") return flaggedQuestions.has(index);
-
-   return true;
-  });
-
- document.getElementById("marking-filter-count").textContent =
-  `${reviewIndices.length} questions`;
-
+ reviewIndices=questions.map((_,index)=>index).filter(index=>{
+  const answer=userAnswers[index];
+  const correct=answer===questions[index].correct;
+  if (reviewFilter==="wrong") return !correct;
+  if (reviewFilter==="flagged") return flaggedQuestions.has(index);
+  return true;
+ });
+ document.getElementById("marking-filter-count").textContent = `${reviewIndices.length} questions`;
  if (reviewPosition>=reviewIndices.length) reviewPosition=0;
-
  renderSingleReview();
  renderReviewNavigator();
 }
 
 function navigateReview(step) {
  const target=reviewPosition+step;
-
  if (target<0||target>=reviewIndices.length) return;
-
  reviewPosition=target;
  renderSingleReview();
  renderReviewNavigator();
-
- document.getElementById("single-review-container")
-  .scrollIntoView({behavior:"smooth",block:"start"});
+ document.getElementById("single-review-container").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 function jumpToReview(position) {
  if (position<0||position>=reviewIndices.length) return;
-
  reviewPosition=position;
  renderSingleReview();
  renderReviewNavigator();
@@ -1864,26 +1464,18 @@ function jumpToReview(position) {
 function renderReviewNavigator() {
  const grid=document.getElementById("review-jump-grid");
  grid.innerHTML="";
-
  reviewIndices.forEach((globalIndex,position)=>{
   const q=questions[globalIndex];
   const answer=userAnswers[globalIndex];
-
   const item=document.createElement("button");
   item.className="review-jump-item";
-
   if (answer===null) item.classList.add("empty");
   else if (answer===q.correct) item.classList.add("correct");
   else item.classList.add("wrong");
-
   if (flaggedQuestions.has(globalIndex)) item.classList.add("flagged");
   if (position===reviewPosition) item.classList.add("active");
-
   item.textContent=position+1;
-  item.title=`Question ${position+1}`;
-
   item.onclick=()=>jumpToReview(position);
-
   grid.appendChild(item);
  });
 }
@@ -1901,17 +1493,78 @@ function getAICacheKey(index) {
  });
 }
 
+function generateLocalTutorExplanation(q, userAnswer) {
+ const correctLetter = OPTION_LETTERS[q.correct] || String(q.correct + 1);
+ const correctOption = q.options[q.correct] || "";
+ const isUnanswered = userAnswer === null;
+ const isCorrect = userAnswer === q.correct;
+
+ const optionLines = q.options.map((opt, idx) => {
+  const letter = OPTION_LETTERS[idx] || String(idx + 1);
+  if (idx === q.correct) return `- **${letter}. ${opt}** — Correct option.`;
+  if (idx === userAnswer) return `- **${letter}. ${opt}** — Incorrect (your selected choice).`;
+  return `- **${letter}. ${opt}** — Incorrect distractor for this question.`;
+ }).join("\n");
+
+ const userAnalysis = isUnanswered
+  ? "You left this question unanswered. Eliminate clear distractors first before guessing."
+  : isCorrect
+   ? `You selected **${OPTION_LETTERS[userAnswer]}. ${q.options[userAnswer]}**, which matches the verified answer key.`
+   : `You selected **${OPTION_LETTERS[userAnswer]}. ${q.options[userAnswer]}**, whereas **${correctLetter}. ${correctOption}** is required by **${q.topic}**.`;
+
+ return [
+  "### What the Question Means",
+  `This **${q.subjectLabel}** question tests **${q.topic}**: "${q.q}"`,
+  "### Why the Correct Answer Is Correct",
+  `**${correctLetter}. ${correctOption}** is correct. ${q.exp}`,
+  "### Option-by-Option Breakdown",
+  optionLines,
+  "### Your Answer Analysis",
+  userAnalysis,
+  "### Key Concept to Remember",
+  `Anchor **${q.topic}** to the exact rule illustrated by **${correctLetter}**.`,
+  "### Pilot AI Exam Tip",
+  "Re-read the stem condition before locking in your final option."
+ ].join("\n\n");
+}
+
+async function fetchSimplePollinationsFree(q, userAnswer) {
+ const prompt = [
+  "You are Pilot AI, a Nigerian exam tutor. Explain clearly with short headings.",
+  `Subject: ${q.subjectLabel} | Topic: ${q.topic}`,
+  `Question: ${q.q}`,
+  `Options: ${q.options.map((o,i)=>`${OPTION_LETTERS[i]}. ${o}`).join(" | ")}`,
+  `Correct: ${OPTION_LETTERS[q.correct]}. ${q.options[q.correct]}`,
+  `Student answer: ${userAnswer === null ? "None" : `${OPTION_LETTERS[userAnswer]}. ${q.options[userAnswer]}`}`,
+  `Explanations: ${q.exp}`
+ ].join("\n");
+
+ const controller = new AbortController();
+ const timeout = setTimeout(() => controller.abort(), 12000);
+
+ try {
+  const url = `${POLLINATIONS_FREE_URL}${encodeURIComponent(prompt)}?model=openai`;
+  const res = await fetch(url, { signal: controller.signal });
+  if (!res.ok) return null;
+  const text = (await res.text()).trim();
+  if (!text || /api key|unauthorized|payment required/i.test(text)) return null;
+  return text;
+ } catch {
+  return null;
+ } finally {
+  clearTimeout(timeout);
+ }
+}
+
 function renderSingleReview() {
  const container=document.getElementById("single-review-container");
  container.innerHTML="";
 
  if (!reviewIndices.length) {
   container.innerHTML="<div class='review-empty'>No questions match this filter.</div>";
-
   document.getElementById("review-position").textContent="No questions";
   document.getElementById("review-progress-percent").textContent="0%";
   document.getElementById("review-progress-fill").style.width="0%";
-
   document.getElementById("review-prev-btn").disabled=true;
   document.getElementById("review-next-btn").disabled=true;
   return;
@@ -1922,7 +1575,6 @@ function renderSingleReview() {
  const answer=userAnswers[globalIndex];
  const correct=answer===q.correct;
  const unanswered=answer===null;
-
  const number=getSubjectQuestionNumber(globalIndex);
 
  const card=document.createElement("div");
@@ -1930,35 +1582,26 @@ function renderSingleReview() {
 
  const top=document.createElement("div");
  top.className="review-topline";
-
  const status=document.createElement("span");
- status.className="review-status "+(
-  unanswered?"status-empty":correct?"status-correct":"status-wrong"
- );
+ status.className="review-status " + (unanswered?"status-empty":correct?"status-correct":"status-wrong");
  status.textContent=unanswered?"UNANSWERED":correct?"CORRECT ANSWER":"INCORRECT ANSWER";
-
  const meta=document.createElement("span");
  meta.style.cssText="font-size:10px;color:var(--gray);font-weight:800";
  meta.textContent=`${q.subjectLabel} • ${q.topic}`;
-
  top.append(status,meta);
 
  const question=document.createElement("div");
  question.className="review-question";
  question.textContent=`${number.indexInSubject}. ${q.q}`;
-
  card.append(top,question);
 
  q.options.forEach((option,index)=>{
   const row=document.createElement("div");
   row.className="review-option";
-
   const isCorrect=index===q.correct;
   const isUserChoice=index===answer;
-
   if (isCorrect) row.classList.add("correct-option");
   else if (isUserChoice) row.classList.add("wrong-option");
-
   if (isCorrect&&isUserChoice) row.classList.add("user-correct");
 
   const letter=document.createElement("span");
@@ -1980,542 +1623,164 @@ function renderSingleReview() {
    label.textContent="✕ YOUR INCORRECT ANSWER";
    text.appendChild(label);
   }
-
   row.append(letter,text);
   card.appendChild(row);
  });
 
  const summary=document.createElement("div");
  summary.className="answer-summary";
-
- const yourBox=document.createElement("div");
- yourBox.className="answer-box "+(unanswered?"":correct?"correct-box":"wrong-box");
-
- const yourLabel=document.createElement("small");
- yourLabel.textContent="YOUR ANSWER";
-
- const yourText=document.createElement("span");
- yourText.textContent=unanswered?"Not answered":
-  `${OPTION_LETTERS[answer]||answer+1}. ${q.options[answer]}`;
-
- yourBox.append(yourLabel,yourText);
-
- const correctBox=document.createElement("div");
- correctBox.className="answer-box correct-box";
-
- const correctLabel=document.createElement("small");
- correctLabel.textContent="CORRECT ANSWER";
-
- const correctText=document.createElement("span");
- correctText.textContent=
-  `${OPTION_LETTERS[q.correct]||q.correct+1}. ${q.options[q.correct]}`;
-
- correctBox.append(correctLabel,correctText);
-
- summary.append(yourBox,correctBox);
+ summary.innerHTML=`
+  <div class="answer-box ${unanswered?"":correct?"correct-box":"wrong-box"}"><small>YOUR ANSWER</small><span>${escapeHTML(unanswered?"Not answered":`${OPTION_LETTERS[answer]||answer+1}. ${q.options[answer]}`)}</span></div>
+  <div class="answer-box correct-box"><small>CORRECT ANSWER</small><span>${escapeHTML(`${OPTION_LETTERS[q.correct]||q.correct+1}. ${q.options[q.correct]}`)}</span></div>
+ `;
  card.appendChild(summary);
 
  const explanation=document.createElement("div");
  explanation.className="explanation-box";
-
- const explanationTitle=document.createElement("strong");
- explanationTitle.textContent="📖 Explanations";
-
- const explanationText=document.createElement("p");
- explanationText.style.marginTop="5px";
- explanationText.textContent=q.exp;
-
- explanation.append(explanationTitle,explanationText);
+ explanation.innerHTML=`<strong>📖 Explanations</strong><p style="margin-top:5px">${escapeHTML(q.exp)}</p>`;
  card.appendChild(explanation);
 
- /* PILOT AI PANEL (WORKER + SSE STREAMING + MARKDOWN + MATHJAX) */
  const aiPanel=document.createElement("div");
  aiPanel.className="ai-panel";
-
- const aiHeader=document.createElement("div");
- aiHeader.className="ai-panel-header";
-
- const aiIcon=document.createElement("div");
- aiIcon.className="ai-icon";
- aiIcon.textContent="✦";
-
- const aiTitle=document.createElement("div");
-
- const aiName=document.createElement("strong");
- aiName.textContent="PILOT AI";
-
- const aiSubtitle=document.createElement("small");
- aiSubtitle.textContent="Streaming tutor via Exam Pilot Worker • Markdown & LaTeX enabled";
-
- aiTitle.append(aiName,aiSubtitle);
- aiHeader.append(aiIcon,aiTitle);
+ aiPanel.innerHTML=`
+  <div class="ai-panel-header">
+   <div class="ai-icon">✦</div>
+   <div><strong>PILOT AI</strong><small>Pollinations free GET attempt + Smart Tutor fallback (no API key)</small></div>
+  </div>
+ `;
 
  const aiBody=document.createElement("div");
  aiBody.className="ai-panel-body";
 
- const intro=document.createElement("p");
- intro.className="ai-intro";
- intro.textContent="Need a deeper understanding? Ask Pilot AI to explain the question and break down every answer option.";
-
  const aiContent=document.createElement("div");
  aiContent.className="ai-explanation-box";
- aiContent.id=`ai-explanation-${globalIndex}`;
+
+ const cacheKey=getAICacheKey(globalIndex);
+ const cachedAnswer=aiExplanationCache[cacheKey];
+ if (cachedAnswer) renderAIAnswer(aiContent, cachedAnswer);
 
  const actionsRow=document.createElement("div");
  actionsRow.className="ai-actions-row";
 
- const cacheKey = getAICacheKey(globalIndex);
- const cachedAnswer = aiExplanationCache[cacheKey];
-
  const aiButton=document.createElement("button");
  aiButton.className="ai-button";
- aiButton.textContent = cachedAnswer
-  ? "↻ Regenerate Pilot AI Explanation"
-  : "✦ Get Pilot AI Explanation";
-
- aiButton.onclick=()=>fetchAIExplanation(
-  globalIndex,
-  aiContent,
-  aiButton,
-  { forceRegenerate: Boolean(aiExplanationCache[cacheKey]) }
- );
+ aiButton.textContent = cachedAnswer ? "↻ Regenerate Pilot AI Explanation" : "✦ Get Pilot AI Explanation";
+ aiButton.onclick = () => generateExplanation(globalIndex, aiContent, aiButton);
 
  actionsRow.append(aiButton);
- aiBody.append(intro,aiContent,actionsRow);
- aiPanel.append(aiHeader,aiBody);
-
- if (cachedAnswer) {
-  renderAIAnswer(aiContent,cachedAnswer);
- }
-
+ aiBody.append(aiContent, actionsRow);
+ aiPanel.appendChild(aiBody);
  card.appendChild(aiPanel);
  container.appendChild(card);
 
  typesetMath(card);
 
- document.getElementById("review-position").textContent=
-  `Question ${reviewPosition+1} of ${reviewIndices.length}`;
-
+ document.getElementById("review-position").textContent=`Question ${reviewPosition+1} of ${reviewIndices.length}`;
  const percentage=Math.round((reviewPosition+1)/reviewIndices.length*100);
-
  document.getElementById("review-progress-percent").textContent=`${percentage}%`;
  document.getElementById("review-progress-fill").style.width=`${percentage}%`;
-
  document.getElementById("review-prev-btn").disabled=reviewPosition===0;
- document.getElementById("review-next-btn").disabled=
-  reviewPosition===reviewIndices.length-1;
-
- document.getElementById("review-next-btn").textContent=
-  reviewPosition===reviewIndices.length-1?"End of Review":"Next →";
+ document.getElementById("review-next-btn").disabled=reviewPosition===reviewIndices.length-1;
+ document.getElementById("review-next-btn").textContent=reviewPosition===reviewIndices.length-1?"End of Review":"Next →";
 }
 
-/* PILOT AI STREAMING LOGIC (FROM AI.html) */
-
-function buildAIPrompt(q,userAnswer) {
- const options=q.options.map((option,index)=>
-  `${OPTION_LETTERS[index]||index+1}. ${String(option || "").trim()}`
- ).join("\n");
-
- const userChoice=userAnswer===null
-  ?"The student did not answer this question."
-  :`${OPTION_LETTERS[userAnswer]||userAnswer+1}. ${String(q.options[userAnswer] || "").trim()}`;
-
- return `
-SUBJECT: ${String(q.subjectLabel || "General").trim()}
-TOPIC: ${String(q.topic || "General").trim()}
-QUESTION: ${String(q.q || "").trim()}
-
-OPTIONS:
-${options}
-
-VERIFIED CORRECT OPTION:
-${OPTION_LETTERS[q.correct]}. ${String(q.options[q.correct] || "").trim()}
-
-STUDENT'S ANSWER:
-${userChoice}
-
-EXPLANATIONS:
-${String(q.exp || "").trim()}
-
-INSTRUCTIONS:
-1. Carefully analyse the question and the supplied answer key.
-2. Explain what the question is asking in simple, student-friendly language.
-3. Explain in detail why the verified correct option is correct.
-4. Explain separately why each option (A-E as applicable) is correct or incorrect.
-5. Clearly identify the student's mistake if they selected a wrong answer.
-6. Give a simple key concept to remember and one practical Nigerian examination tip.
-7. If the supplied answer key appears inconsistent with the question, flag that it needs verification.
-8. Use clear Markdown headings and LaTeX math formatting where helpful.
-
-Use these headings:
-### What the Question Means
-### Why the Correct Answer Is Correct
-### Option-by-Option Breakdown
-### Your Answer Analysis
-### Key Concept to Remember
-### Pilot AI Exam Tip
- `.trim();
-}
-
-function buildWorkerMessages(promptText) {
- return [
-  {
-   role:"system",
-   content:"You are Pilot AI, an accurate, patient and knowledgeable Nigerian examination tutor inside Exam Pilot. Teach step by step and follow the requested Markdown headings."
-  },
-  {
-   role:"user",
-   content:String(promptText || "").trim()
-  }
- ];
-}
-
-async function readAIStream(response,onText) {
- if (!response.body) {
-  throw new Error("The server did not provide a response stream.");
- }
-
- const reader = response.body.getReader();
- const decoder = new TextDecoder();
-
- let buffer = "";
- let fullText = "";
- let streamError = null;
-
- function processEvent(eventText) {
-  const lines = eventText.split(/\r?\n/);
-
-  for (const line of lines) {
-   if (!line.startsWith("data:")) continue;
-
-   const data = line.slice(5).trim();
-   if (!data || data === "[DONE]") continue;
-
-   let parsed;
-   try {
-    parsed = JSON.parse(data);
-   } catch {
-    continue;
-   }
-
-   if (parsed.error) {
-    streamError = new Error(
-     parsed.error.message ||
-     parsed.error ||
-     "AI provider returned an error."
-    );
-    continue;
-   }
-
-   const choice = parsed.choices?.[0];
-   const piece = choice?.delta?.content ?? choice?.message?.content;
-
-   if (typeof piece === "string" && piece) {
-    fullText += piece;
-    onText(fullText);
-   } else if (Array.isArray(piece)) {
-    for (const part of piece) {
-     if (part.type === "text" && part.text) {
-      fullText += part.text;
-     }
-    }
-    onText(fullText);
-   }
-  }
- }
-
- while (true) {
-  const {value,done} = await reader.read();
-  if (done) break;
-
-  buffer += decoder.decode(value,{stream:true});
-  const events = buffer.split(/\r?\n\r?\n/);
-  buffer = events.pop() || "";
-
-  for (const event of events) {
-   processEvent(event);
-  }
-
-  if (streamError) {
-   await reader.cancel().catch(()=>{});
-   throw streamError;
-  }
- }
-
- buffer += decoder.decode();
- if (buffer.trim()) {
-  processEvent(buffer);
- }
-
- if (streamError) throw streamError;
-
- return fullText;
-}
-
-async function requestWorkerExplanation(promptText,signal) {
- const messages = buildWorkerMessages(promptText);
-
- // Primary attempt: strict OpenAI-compatible payload with streaming
- let response = await fetch(WORKER_URL,{
-  method:"POST",
-  headers:{
-   "Content-Type":"application/json",
-   "Accept":"text/event-stream"
-  },
-  body:JSON.stringify({
-   messages,
-   stream:true
-  }),
-  signal
- });
-
- // If Worker rejects stream:true with HTTP 400, retry once without stream flag
- if (response.status === 400) {
-  const fallbackResponse = await fetch(WORKER_URL,{
-   method:"POST",
-   headers:{
-    "Content-Type":"application/json"
-   },
-   body:JSON.stringify({
-    messages
-   }),
-   signal
-  });
-  if (fallbackResponse.ok) {
-   response = fallbackResponse;
-  }
- }
-
- if (!response.ok) {
-  let detail = "";
-  try {
-   const data = await response.json();
-   detail = data.error?.message || data.error || data.details || data.message || "";
-  } catch {
-   detail = await response.text().catch(()=>"");
-  }
-  throw new Error(
-   `Worker returned HTTP ${response.status}. ` +
-   (detail || "Check your Cloudflare Worker message validation.")
-  );
- }
-
- const contentType = (response.headers.get("content-type") || "").toLowerCase();
-
- if (contentType.includes("application/json")) {
-  const data = await response.json();
-  if (data.error) {
-   throw new Error(data.error.message || data.error);
-  }
-  const text =
-   data.choices?.[0]?.message?.content ??
-   data.reply ??
-   data.response ??
-   data.text ??
-   "";
-  return String(text || "");
- }
-
- return response;
-}
-
-async function fetchAIExplanation(index,container,button,options={}) {
- const q=questions[index];
- if (!q||!container||!button||aiBusy) return;
-
- const cacheKey = getAICacheKey(index);
-
- if (!options.forceRegenerate && aiExplanationCache[cacheKey]) {
-  renderAIAnswer(container,aiExplanationCache[cacheKey]);
-  button.textContent="↻ Regenerate Pilot AI Explanation";
-  return;
- }
-
+async function generateExplanation(index, container, button) {
+ const q = questions[index];
+ if (!q || !container || !button || aiBusy) return;
  aiBusy = true;
- activeAIController = new AbortController();
-
  button.disabled = true;
- button.textContent = "⏳ Pilot AI is streaming...";
-
- container.innerHTML =
-  '<div class="typing"><span></span><span></span><span></span></div>';
+ button.textContent = "⏳ Generating explanation...";
 
  try {
-  const promptText = buildAIPrompt(q,userAnswers[index]);
-  const result = await requestWorkerExplanation(promptText,activeAIController.signal);
-
-  let answer = "";
-  if (typeof result === "string") {
-   answer = result.trim();
-   container.innerHTML = renderMarkdown(answer);
-  } else {
-   answer = (await readAIStream(result,partialText => {
-    container.innerHTML = renderMarkdown(partialText);
-   })).trim();
-  }
-
+  let answer = await fetchSimplePollinationsFree(q, userAnswers[index]);
   if (!answer) {
-   throw new Error("Pilot AI returned an empty explanation.");
+   answer = generateLocalTutorExplanation(q, userAnswers[index]);
   }
 
-  aiExplanationCache[cacheKey] = answer;
-  try {
-   localStorage.setItem(AI_CACHE_KEY,JSON.stringify(aiExplanationCache));
-  } catch (error) {
-   console.warn("AI cache could not be saved:",error);
-  }
+  aiExplanationCache[getAICacheKey(index)] = answer;
+  try { localStorage.setItem(AI_CACHE_KEY, JSON.stringify(aiExplanationCache)); } catch {}
 
-  renderAIAnswer(container,answer);
-  button.textContent="↻ Regenerate Pilot AI Explanation";
-
- } catch (error) {
-  if (error.name === "AbortError") {
-   if (aiExplanationCache[cacheKey]) {
-    renderAIAnswer(container,aiExplanationCache[cacheKey]);
-    button.textContent="↻ Regenerate Pilot AI Explanation";
-   } else {
-    container.innerHTML =
-     "<p style='color:var(--gray)'>Explanation generation was cancelled.</p>";
-    button.textContent="✦ Get Pilot AI Explanation";
-   }
-  } else {
-   console.error("Pilot AI explanation error:",error);
-   container.innerHTML =
-    `<p style='color:var(--danger)'>${escapeHTML(error.message || "Pilot AI could not generate the explanation. Check your connection and try again.")}</p>`;
-   button.textContent="↻ Try Pilot AI Again";
-  }
+  renderAIAnswer(container, answer);
+  button.textContent = "↻ Regenerate Pilot AI Explanation";
  } finally {
   aiBusy = false;
-  activeAIController = null;
   button.disabled = false;
  }
 }
 
-function renderAIAnswer(container,answer) {
- container.innerHTML="";
-
- const content=document.createElement("div");
- content.innerHTML=renderMarkdown(answer);
+function renderAIAnswer(container, answer) {
+ container.innerHTML = "";
+ const content = document.createElement("div");
+ content.innerHTML = renderMarkdown(answer);
  container.appendChild(content);
-
  typesetMath(content);
 
- const copyBtn=document.createElement("button");
- copyBtn.className="ai-retry-button";
- copyBtn.textContent="Copy";
- copyBtn.onclick=async ()=>{
+ const copyBtn = document.createElement("button");
+ copyBtn.className = "ai-retry-button";
+ copyBtn.textContent = "Copy";
+ copyBtn.onclick = async () => {
   try {
    await navigator.clipboard.writeText(answer);
-   copyBtn.textContent="Copied!";
-   setTimeout(()=>{copyBtn.textContent="Copy";},1300);
+   copyBtn.textContent = "Copied!";
+   setTimeout(() => { copyBtn.textContent = "Copy"; }, 1300);
   } catch {
-   copyBtn.textContent="Copy unavailable";
+   copyBtn.textContent = "Copy unavailable";
   }
  };
 
- const speakBtn=document.createElement("button");
- speakBtn.className="ai-retry-button";
- speakBtn.textContent="🔊 Listen to explanation";
- speakBtn.onclick=()=>speakText(answer);
+ const speakBtn = document.createElement("button");
+ speakBtn.className = "ai-retry-button";
+ speakBtn.textContent = "🔊 Listen to explanation";
+ speakBtn.onclick = () => speakText(answer);
 
- container.append(copyBtn,speakBtn);
+ container.append(copyBtn, speakBtn);
 }
-
-/* CSV EXPORT */
 
 function exportResults() {
  let csv="Question,Subject,Topic,Year,Your Choice,Correct Choice,Status\n";
-
  const cell=value=>`"${String(value??"").replace(/"/g,'""')}"`;
-
  questions.forEach((q,index)=>{
   const answer=userAnswers[index];
-
-  const yourChoice=answer===null?"None":q.options[answer];
-  const correctChoice=q.options[q.correct];
-
-  const status=answer===null
-   ?"Unanswered"
-   :answer===q.correct
-    ?"Correct"
-    :"Wrong";
-
-  csv+=[
-   cell(q.q),
-   cell(q.subjectLabel),
-   cell(q.topic),
-   cell(q.year||""),
-   cell(yourChoice),
-   cell(correctChoice),
-   cell(status)
-  ].join(",")+"\n";
+  const status=answer===null?"Unanswered":answer===q.correct?"Correct":"Wrong";
+  csv+=[cell(q.q),cell(q.subjectLabel),cell(q.topic),cell(q.year||""),cell(answer===null?"None":q.options[answer]),cell(q.options[q.correct]),cell(status)].join(",")+"\n";
  });
-
  const blob=new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"});
  const url=URL.createObjectURL(blob);
-
  const link=document.createElement("a");
  link.href=url;
  link.download="exam-pilot-results.csv";
  link.click();
-
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-
-/* TEXT TO SPEECH */
 
 function speakText(text) {
  if (!("speechSynthesis" in window)) {
   alert("Text-to-speech is not supported by this browser.");
   return;
  }
-
  window.speechSynthesis.cancel();
-
- const cleanText = String(text)
-  .replace(/[#*`]/g,"")
-  .replace(/\$\$[\s\S]+?\$\$/g," formula ")
-  .replace(/\$[^$\n]+\$/g," formula ");
-
- const utterance=new SpeechSynthesisUtterance(cleanText);
- utterance.rate=1;
+ const cleanText = String(text).replace(/[#*`]/g,"").replace(/\$\$[\s\S]+?\$\$/g," formula ").replace(/\$[^$\n]+\$/g," formula ");
+ const utterance = new SpeechSynthesisUtterance(cleanText);
+ utterance.rate = 1;
  window.speechSynthesis.speak(utterance);
 }
 
 function speakQuestion() {
- const item=questions[currentQ];
+ const item = questions[currentQ];
  if (!item) return;
-
- speakText(
-  `${item.q}. Options are: ${item.options.join(", ")}`
- );
+ speakText(`${item.q}. Options are: ${item.options.join(", ")}`);
 }
-
-/* KEYBOARD SHORTCUTS */
 
 document.addEventListener("keydown",event=>{
  if (!document.getElementById("quiz-box").classList.contains("hidden")) {
-  if (
-   event.target instanceof HTMLInputElement ||
-   event.target instanceof HTMLTextAreaElement
-  ) return;
-
+  if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
   if (event.key==="ArrowLeft") navigateQuestion(-1);
   if (event.key==="ArrowRight") navigateQuestion(1);
-
-  if (event.key>="1"&&event.key<="5") {
-   selectOptionIndex(Number(event.key)-1);
-  }
-
+  if (event.key>="1"&&event.key<="5") selectOptionIndex(Number(event.key)-1);
   const upper=event.key.toUpperCase();
-
-  if (OPTION_LETTERS.includes(upper)) {
-   selectOptionIndex(OPTION_LETTERS.indexOf(upper));
-  }
+  if (OPTION_LETTERS.includes(upper)) selectOptionIndex(OPTION_LETTERS.indexOf(upper));
  }
 });
-
-/* EXPOSE HTML FUNCTIONS */
 
 Object.assign(window,{
  toggleDarkMode,
@@ -2535,10 +1800,7 @@ Object.assign(window,{
  speakQuestion
 });
 
-/* START EXAMINATION */
-
 initialiseExam();
-
 </script>
 </body>
 </html>
