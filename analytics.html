@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06183c">
+<title>Track Progress | Exam Pilot</title>
+
+<style>
+:root{
+  --navy:#06183c;
+  --navy2:#0b214b;
+  --green:#08bd83;
+  --green2:#0bd99a;
+  --blue:#1559dc;
+  --purple:#7548dc;
+  --amber:#d99b00;
+  --red:#b42318;
+  --ink:#101d3b;
+  --muted:#60708d;
+  --page:#f5f8fe;
+  --line:#dce5f2;
+  --white:#fff;
+  --shadow:0 5px 18px rgba(16,43,85,.08);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:var(--page);
+  color:var(--ink);
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  padding-bottom:92px;
+  visibility:hidden;
+}
+body.auth-ready{visibility:visible}
+button{font:inherit;border:0;cursor:pointer}
+
+.app{max-width:1100px;margin:auto}
+
+/* HEADER */
+.header{
+  background:var(--navy);
+  color:#fff;
+  padding:20px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+.header h1{font-size:24px;font-weight:900;letter-spacing:-.8px}
+.header h1 span{color:var(--green)}
+.header small{display:block;color:#b8c9e6;font-size:12px;margin-top:4px}
+.header-actions{display:flex;gap:10px}
+.btn-home{
+  background:var(--green);
+  color:#042b2a;
+  padding:10px 16px;
+  border-radius:10px;
+  font-weight:800;
+  font-size:13px;
+}
+
+/* CONTAINER */
+.content{padding:22px 18px}
+
+/* FILTER BAR */
+.toolbar{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:14px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:20px;
+  box-shadow:var(--shadow);
+}
+.pill-group{display:flex;flex-wrap:wrap;gap:6px}
+.pill{
+  padding:8px 14px;
+  border-radius:30px;
+  background:#edf3ff;
+  color:#254378;
+  font-size:13px;
+  font-weight:800;
+  transition:.15s;
+}
+.pill.active{background:var(--navy);color:#fff}
+.util-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn-ghost{
+  padding:8px 12px;
+  border-radius:10px;
+  background:#f1f5fb;
+  color:#344767;
+  font-size:12px;
+  font-weight:700;
+}
+.btn-danger{
+  padding:8px 12px;
+  border-radius:10px;
+  background:#fff0f0;
+  color:var(--red);
+  font-size:12px;
+  font-weight:700;
+}
+
+/* KPI CARDS */
+.kpi-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:22px;
+}
+.kpi{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px 16px;
+  box-shadow:var(--shadow);
+}
+.kpi-label{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.kpi-value{font-size:28px;font-weight:900;color:var(--navy);line-height:1.1}
+.kpi-sub{font-size:12px;color:#087f5b;font-weight:700;margin-top:6px}
+.kpi.purple .kpi-sub{color:var(--purple)}
+.kpi.blue .kpi-sub{color:var(--blue)}
+.kpi.amber .kpi-sub{color:#a87400}
+
+/* PANELS */
+.grid-two{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:18px;
+  margin-bottom:22px;
+}
+.panel{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:20px;
+  box-shadow:var(--shadow);
+  margin-bottom:20px;
+}
+.panel-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:16px;
+}
+.panel-head h2{font-size:18px;font-weight:850}
+.badge{
+  font-size:11px;
+  font-weight:800;
+  padding:5px 11px;
+  border-radius:20px;
+  background:#eaf2ff;
+  color:var(--blue);
+}
+
+/* SUBJECT BARS */
+.subject-list{display:grid;gap:14px}
+.sub-row{
+  border:1px solid #e7edf7;
+  border-radius:14px;
+  padding:13px 14px;
+  background:#fafcff;
+}
+.sub-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-bottom:8px;
+}
+.sub-title{font-weight:800;font-size:15px}
+.sub-meta{font-size:12px;color:var(--muted);margin-top:2px}
+.sub-score{font-weight:900;font-size:15px}
+.bar-track{
+  width:100%;
+  height:9px;
+  border-radius:99px;
+  background:#e3ebf7;
+  overflow:hidden;
+}
+.bar-fill{
+  height:100%;
+  border-radius:99px;
+  background:linear-gradient(90deg,#08bd83,#1559dc);
+  transition:width .35s ease;
+}
+.bar-fill.warn{background:linear-gradient(90deg,#f59e0b,#dc2626)}
+.sub-actions{
+  display:flex;
+  gap:8px;
+  margin-top:10px;
+}
+.mini-link{
+  font-size:12px;
+  font-weight:800;
+  padding:6px 11px;
+  border-radius:8px;
+  background:#e8f2ff;
+  color:var(--blue);
+}
+.mini-link.study{background:#f0eaff;color:var(--purple)}
+
+/* FOCUS RECOMMENDATIONS */
+.focus-list{display:grid;gap:11px}
+.focus-card{
+  border-radius:14px;
+  padding:14px;
+  background:#fff8eb;
+  border:1px solid #f7dc9c;
+}
+.focus-card.good{background:#e7fff5;border-color:#a8ebd0}
+.focus-card strong{display:block;font-size:14px;margin-bottom:4px}
+.focus-card p{font-size:13px;color:#3d4e6b;line-height:1.45;margin-bottom:10px}
+.focus-cta{
+  background:var(--navy);
+  color:#fff;
+  padding:8px 13px;
+  border-radius:9px;
+  font-size:12px;
+  font-weight:800;
+}
+
+/* ACTIVITY LOG */
+.log-list{display:grid;gap:10px}
+.log-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 14px;
+  border:1px solid #e6ecf5;
+  border-radius:13px;
+}
+.log-left{display:flex;align-items:center;gap:12px;min-width:0}
+.tag{
+  flex:none;
+  padding:6px 10px;
+  border-radius:9px;
+  font-size:11px;
+  font-weight:900;
+}
+.tag.practice{background:#e1fbf2;color:#077a55}
+.tag.study{background:#f0eaff;color:#6235c9}
+.log-info{min-width:0}
+.log-info strong{
+  display:block;
+  font-size:14px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.log-info small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.log-right{text-align:right;flex:none}
+.log-right strong{display:block;font-size:15px;color:var(--navy)}
+.log-right small{font-size:11px;color:var(--muted)}
+
+.empty{
+  text-align:center;
+  padding:32px 16px;
+  color:var(--muted);
+}
+.empty h3{color:var(--ink);margin-bottom:8px;font-size:18px}
+.empty p{font-size:14px;line-height:1.5;margin-bottom:16px}
+.empty-btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+
+/* BOTTOM NAV */
+.bottom-nav{
+  position:fixed;
+  z-index:10;
+  bottom:0;
+  left:0;
+  width:100%;
+  background:rgba(255,255,255,.97);
+  backdrop-filter:blur(16px);
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-around;
+  padding:9px 4px max(9px,env(safe-area-inset-bottom));
+}
+.nav-item{
+  color:#65748e;
+  background:none;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  font-size:10px;
+  min-width:48px;
+}
+.nav-item svg{width:21px;height:21px}
+.nav-item.active{color:#087f5b;font-weight:800}
+
+@media(max-width:780px){
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-two{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .header{padding:16px}
+  .header h1{font-size:20px}
+  .kpi-value{font-size:24px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="header">
+  <div>
+    <h1>Exam <span>Pilot</span> • Progress</h1>
+    <small id="studentLabel">Loading student analytics...</small>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="btn-home" onclick="location.href='index.html'">Home</button>
+  </div>
+</header>
+
+<main class="content">
+
+  <!-- FILTERS -->
+  <div class="toolbar">
+    <div class="pill-group" id="sourceFilters">
+      <button type="button" class="pill active" data-source="all">All Activity</button>
+      <button type="button" class="pill" data-source="practice">CBT Practice</button>
+      <button type="button" class="pill" data-source="study">Study Portal</button>
+    </div>
+
+    <div class="pill-group" id="examFilters">
+      <button type="button" class="pill active" data-exam="ALL">All Exams</button>
+      <button type="button" class="pill" data-exam="JAMB">JAMB</button>
+      <button type="button" class="pill" data-exam="WAEC">WAEC</button>
+      <button type="button" class="pill" data-exam="NECO">NECO</button>
+    </div>
+
+    <div class="util-actions">
+      <button type="button" class="btn-ghost" id="demoBtn">+ Sample Progress</button>
+      <button type="button" class="btn-danger" id="resetBtn">Reset Data</button>
+    </div>
+  </div>
+
+  <!-- KPI SUMMARY -->
+  <section class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">CBT Accuracy</div>
+      <div class="kpi-value" id="kpiAccuracy">0%</div>
+      <div class="kpi-sub" id="kpiQuestions">0 questions answered</div>
+    </div>
+
+    <div class="kpi purple">
+      <div class="kpi-label">Study Portal Topics</div>
+      <div class="kpi-value" id="kpiTopics">0</div>
+      <div class="kpi-sub" id="kpiStudyMins">0 mins read</div>
+    </div>
+
+    <div class="kpi blue">
+      <div class="kpi-label">Total Sessions</div>
+      <div class="kpi-value" id="kpiSessions">0</div>
+      <div class="kpi-sub" id="kpiSplit">0 tests • 0 study</div>
+    </div>
+
+    <div class="kpi amber">
+      <div class="kpi-label">Active Streak</div>
+      <div class="kpi-value" id="kpiStreak">0d</div>
+      <div class="kpi-sub" id="kpiLastActive">No sessions yet</div>
+    </div>
+  </section>
+
+  <!-- SUBJECT MASTERY & RECOMMENDATIONS -->
+  <div class="grid-two">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Subject Mastery</h2>
+        <span class="badge" id="subjectCountBadge">0 Subjects</span>
+      </div>
+      <div class="subject-list" id="subjectList"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Smart Next Steps</h2>
+        <span class="badge">Auto-Coach</span>
+      </div>
+      <div class="focus-list" id="focusList"></div>
+    </section>
+  </div>
+
+  <!-- UNIFIED ACTIVITY TIMELINE -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Recent Practice &amp; Study Portal Activity</h2>
+      <span class="badge" id="activityCountBadge">0 Records</span>
+    </div>
+    <div class="log-list" id="activityList"></div>
+  </section>
+
+</main>
+</div>
+
+<nav class="bottom-nav" aria-label="Main navigation">
+  <button type="button" class="nav-item" onclick="location.href='index.html'">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>
+    Home
+  </button>
+  <button type="button" class="nav-item" onclick="location.href='practice.html'">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg>
+    Practice
+  </button>
+  <button type="button" class="nav-item" onclick="location.href='study-library.html'">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></svg>
+    Learn
+  </button>
+  <button type="button" class="nav-item" onclick="location.href='study-notes.html'">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>
+    Study Notes
+  </button>
+  <button type="button" class="nav-item active" onclick="location.href='analytics.html'">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 2 6-7"/></svg>
+    Progress
+  </button>
+</nav>
+
+<script type="module">
+import {
+  waitForUser,
+  getUserProgress,
+  recordPracticeSession,
+  recordStudySession,
+  clearUserProgress
+} from "./tracker.js";
+
+const $ = id => document.getElementById(id);
+
+let currentUser = null;
+let sourceFilter = "all";
+let examFilter = "ALL";
+
+function escapeHtml(str) {
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function calculateStreak(isoDates) {
+  if (!isoDates.length) return 0;
+  const days = new Set(
+    isoDates.map(d => new Date(d).toISOString().slice(0, 10))
+  );
+  let streak = 0;
+  const cursor = new Date();
+  // Allow streak to continue if user practiced today or yesterday
+  const todayKey = cursor.toISOString().slice(0, 10);
+  if (!days.has(todayKey)) {
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  while (days.has(cursor.toISOString().slice(0, 10))) {
+    streak++;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return streak;
+}
+
+function formatDate(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  return d.toLocaleDateString(undefined, { month: "short", day: "numeric" }) +
+    " • " +
+    d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+}
+
+function renderDashboard() {
+  if (!currentUser) return;
+  const raw = getUserProgress(currentUser.uid);
+
+  const practice = raw.practice.filter(item =>
+    (sourceFilter === "all" || sourceFilter === "practice") &&
+    (examFilter === "ALL" || item.exam === examFilter)
+  );
+
+  const study = raw.study.filter(item =>
+    (sourceFilter === "all" || sourceFilter === "study") &&
+    (examFilter === "ALL" || item.exam === examFilter || item.exam === "ALL")
+  );
+
+  // KPIs
+  const totalCorrect = practice.reduce((s, x) => s + (Number(x.score) || 0), 0);
+  const totalQs = practice.reduce((s, x) => s + (Number(x.total) || 0), 0);
+  const accuracy = totalQs > 0 ? Math.round((totalCorrect / totalQs) * 100) : 0;
+
+  const studyMinutes = study.reduce((s, x) => s + (Number(x.minutes) || 0), 0);
+  const allCombined = [...practice, ...study].sort(
+    (a, b) => new Date(b.completedAt) - new Date(a.completedAt)
+  );
+
+  $("kpiAccuracy").textContent = accuracy + "%";
+  $("kpiQuestions").textContent = `${totalCorrect}/${totalQs} questions correct`;
+  $("kpiTopics").textContent = String(study.length);
+  $("kpiStudyMins").textContent = `${studyMinutes} mins in study portal`;
+  $("kpiSessions").textContent = String(allCombined.length);
+  $("kpiSplit").textContent = `${practice.length} CBT tests • ${study.length} study sessions`;
+
+  const allDates = [...raw.practice, ...raw.study].map(x => x.completedAt);
+  const streak = calculateStreak(allDates);
+  $("kpiStreak").textContent = streak + "d";
+  $("kpiLastActive").textContent = allCombined[0]
+    ? "Last: " + new Date(allCombined[0].completedAt).toLocaleDateString()
+    : "Start a session today";
+
+  // Group by Subject across both Practice and Study Portal
+  const map = new Map();
+  for (const p of practice) {
+    const key = p.subject;
+    const entry = map.get(key) || { subject: key, correct: 0, total: 0, tests: 0, studyCount: 0, studyMins: 0 };
+    entry.correct += p.score;
+    entry.total += p.total;
+    entry.tests += 1;
+    map.set(key, entry);
+  }
+  for (const st of study) {
+    const key = st.subject;
+    const entry = map.get(key) || { subject: key, correct: 0, total: 0, tests: 0, studyCount: 0, studyMins: 0 };
+    entry.studyCount += 1;
+    entry.studyMins += st.minutes;
+    map.set(key, entry);
+  }
+
+  const subjects = Array.from(map.values()).map(s => {
+    const testPct = s.total > 0 ? Math.round((s.correct / s.total) * 100) : null;
+    // Mastery blends CBT accuracy with study portal completion progress
+    const studyBonus = Math.min(100, s.studyCount * 20);
+    const mastery = testPct !== null ? testPct : studyBonus;
+    return { ...s, testPct, mastery };
+  }).sort((a, b) => a.mastery - b.mastery);
+
+  $("subjectCountBadge").textContent = `${subjects.length} Subject${subjects.length === 1 ? "" : "s"}`;
+
+  if (!subjects.length) {
+    $("subjectList").innerHTML = `
+      <div class="empty">
+        <h3>No Subject Data Yet</h3>
+        <p>Complete a practice quiz or read a topic in the Study Portal to see your subject breakdown here.</p>
+        <div class="empty-btns">
+          <button type="button" class="btn-home" onclick="location.href='practice.html'">Start Practice</button>
+          <button type="button" class="btn-ghost" onclick="location.href='study-library.html'">Open Study Portal</button>
+        </div>
+      </div>`;
+  } else {
+    $("subjectList").innerHTML = subjects.map(s => {
+      const scoreText = s.testPct !== null
+        ? `${s.testPct}% CBT (${s.correct}/${s.total})`
+        : `${s.studyCount} Study Topic${s.studyCount === 1 ? "" : "s"}`;
+      const warnClass = s.testPct !== null && s.testPct < 55 ? "warn" : "";
+      const encodedSub = encodeURIComponent(s.subject);
+      return `
+        <div class="sub-row">
+          <div class="sub-top">
+            <div>
+              <div class="sub-title">${escapeHtml(s.subject)}</div>
+              <div class="sub-meta">${s.tests} CBT test(s) • ${s.studyCount} study topic(s) (${s.studyMins}m)</div>
+            </div>
+            <div class="sub-score">${escapeHtml(scoreText)}</div>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill ${warnClass}" style="width:${Math.max(6, s.mastery)}%"></div>
+          </div>
+          <div class="sub-actions">
+            <button type="button" class="mini-link" onclick="location.href='practice.html?subject=${encodedSub}'">Practice ${escapeHtml(s.subject)}</button>
+            <button type="button" class="mini-link study" onclick="location.href='study-notes.html?subject=${encodedSub}'">Read Notes</button>
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  // Smart Next Steps
+  const weak = subjects.filter(s => s.testPct !== null && s.testPct < 60);
+  const studyOnly = subjects.filter(s => s.testPct === null && s.studyCount > 0);
+
+  if (!subjects.length) {
+    $("focusList").innerHTML = `
+      <div class="focus-card">
+        <strong>Ready to Begin</strong>
+        <p>Take a quick 10-question practice test or read one note in the Study Portal to unlock personalized coaching.</p>
+        <button type="button" class="focus-cta" onclick="location.href='practice.html'">Take First Test</button>
+      </div>`;
+  } else {
+    const cards = [];
+    if (weak.length) {
+      const target = weak[0];
+      cards.push(`
+        <div class="focus-card">
+          <strong>Boost ${escapeHtml(target.subject)} (${target.testPct}%)</strong>
+          <p>Your accuracy in ${escapeHtml(target.subject)} is below 60%. Review the study notes first, then retake a timed drill.</p>
+          <button type="button" class="focus-cta" onclick="location.href='study-notes.html?subject=${encodeURIComponent(target.subject)}'">Review ${escapeHtml(target.subject)} Notes</button>
+        </div>`);
+    }
+    if (studyOnly.length) {
+      const target = studyOnly[0];
+      cards.push(`
+        <div class="focus-card">
+          <strong>Test Your ${escapeHtml(target.subject)} Reading</strong>
+          <p>You studied ${target.studyCount} topic(s) in ${escapeHtml(target.subject)} via the Study Portal. Take a CBT quiz to lock it in.</p>
+          <button type="button" class="focus-cta" onclick="location.href='practice.html?subject=${encodeURIComponent(target.subject)}'">Start ${escapeHtml(target.subject)} CBT</button>
+        </div>`);
+    }
+    if (!cards.length) {
+      const best = subjects[subjects.length - 1];
+      cards.push(`
+        <div class="focus-card good">
+          <strong>Strong Momentum in ${escapeHtml(best.subject)}!</strong>
+          <p>You're scoring ${best.testPct}% and keeping your study portal active. Push your streak one more day.</p>
+          <button type="button" class="focus-cta" onclick="location.href='practice.html'">Keep Practicing</button>
+        </div>`);
+    }
+    $("focusList").innerHTML = cards.join("");
+  }
+
+  // Activity Log
+  $("activityCountBadge").textContent = `${allCombined.length} Record${allCombined.length === 1 ? "" : "s"}`;
+  if (!allCombined.length) {
+    $("activityList").innerHTML = `<div class="empty"><p>No matching activity for this filter.</p></div>`;
+  } else {
+    $("activityList").innerHTML = allCombined.slice(0, 25).map(item => {
+      if (item.type === "practice") {
+        return `
+          <div class="log-item">
+            <div class="log-left">
+              <span class="tag practice">CBT • ${escapeHtml(item.exam)}</span>
+              <div class="log-info">
+                <strong>${escapeHtml(item.subject)}</strong>
+                <small>${formatDate(item.completedAt)}</small>
+              </div>
+            </div>
+            <div class="log-right">
+              <strong>${item.score}/${item.total} (${item.percentage}%)</strong>
+              <small>${Math.max(1, Math.round(item.durationSec / 60))} min</small>
+            </div>
+          </div>`;
+      }
+      return `
+        <div class="log-item">
+          <div class="log-left">
+            <span class="tag study">PORTAL</span>
+            <div class="log-info">
+              <strong>${escapeHtml(item.subject)} — ${escapeHtml(item.topic)}</strong>
+              <small>${escapeHtml(item.portal)} • ${formatDate(item.completedAt)}</small>
+            </div>
+          </div>
+          <div class="log-right">
+            <strong>Completed</strong>
+            <small>${item.minutes} min read</small>
+          </div>
+        </div>`;
+    }).join("");
+  }
+}
+
+// Filter listeners
+$("sourceFilters").addEventListener("click", e => {
+  const btn = e.target.closest("[data-source]");
+  if (!btn) return;
+  sourceFilter = btn.dataset.source;
+  $("sourceFilters").querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p === btn));
+  renderDashboard();
+});
+
+$("examFilters").addEventListener("click", e => {
+  const btn = e.target.closest("[data-exam]");
+  if (!btn) return;
+  examFilter = btn.dataset.exam;
+  $("examFilters").querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p === btn));
+  renderDashboard();
+});
+
+// Sample progress button for instant testing on mobile
+$("demoBtn").addEventListener("click", () => {
+  recordPracticeSession({ exam: "JAMB", subject: "Economics", score: 17, total: 20, durationSec: 540 });
+  recordPracticeSession({ exam: "JAMB", subject: "Use of English", score: 11, total: 20, durationSec: 600 });
+  recordStudySession({ portal: "Study Library", exam: "JAMB", subject: "Government", topic: "United Nations Principal Organs", minutes: 12 });
+  recordStudySession({ portal: "Study Notes", exam: "WAEC", subject: "Literature", topic: "To Kill a Mockingbird Summary", minutes: 9 });
+  renderDashboard();
+});
+
+$("resetBtn").addEventListener("click", () => {
+  if (!currentUser) return;
+  if (confirm("Clear all recorded CBT and Study Portal progress for this account?")) {
+    clearUserProgress(currentUser.uid);
+    renderDashboard();
+  }
+});
+
+// Boot with Firebase Auth check
+async function init() {
+  currentUser = await waitForUser();
+  if (!currentUser) {
+    location.replace(new URL("auth.html", window.location.href).href);
+    return;
+  }
+  const name = currentUser.displayName || currentUser.email?.split("@")[0] || "Student";
+  $("studentLabel").textContent = `${name} • CBT & Study Portal Analytics`;
+  document.body.classList.add("auth-ready");
+  renderDashboard();
+}
+
+init();
+</script>
+</body>
+</html>
