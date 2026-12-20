@@ -20,11 +20,7 @@
   --white:#fff;
 }
 
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
+*{box-sizing:border-box;margin:0;padding:0;}
 
 body{
   min-height:100vh;
@@ -38,13 +34,8 @@ body{
   color:var(--ink);
 }
 
-button,input{
-  font:inherit;
-}
-
-button{
-  cursor:pointer;
-}
+button,input{font:inherit;}
+button{cursor:pointer;}
 
 .container{
   width:100%;
@@ -55,44 +46,13 @@ button{
   box-shadow:0 20px 60px #0005;
 }
 
-.brand{
-  text-align:center;
-  margin-bottom:28px;
-}
+.brand{text-align:center;margin-bottom:28px;}
+.brand h1{font-size:35px;color:var(--navy);font-weight:900;letter-spacing:-1.5px;}
+.brand h1 span{color:var(--green);}
+.brand p{font-size:12px;letter-spacing:2.5px;color:#60708d;margin-top:8px;font-weight:700;}
 
-.brand h1{
-  font-size:35px;
-  color:var(--navy);
-  font-weight:900;
-  letter-spacing:-1.5px;
-}
-
-.brand h1 span{
-  color:var(--green);
-}
-
-.brand p{
-  font-size:12px;
-  letter-spacing:2.5px;
-  color:#60708d;
-  margin-top:8px;
-  font-weight:700;
-}
-
-h2{
-  text-align:center;
-  margin-bottom:8px;
-  font-size:27px;
-  letter-spacing:-.5px;
-}
-
-.subtitle{
-  text-align:center;
-  color:var(--muted);
-  font-size:15px;
-  line-height:1.5;
-  margin-bottom:25px;
-}
+h2{text-align:center;margin-bottom:8px;font-size:27px;letter-spacing:-.5px;}
+.subtitle{text-align:center;color:var(--muted);font-size:15px;line-height:1.5;margin-bottom:25px;}
 
 .tabs{
   display:flex;
@@ -120,17 +80,9 @@ h2{
   box-shadow:0 3px 9px #06183c25;
 }
 
-.tabs button:disabled{
-  opacity:.6;
-  cursor:not-allowed;
-}
+.tabs button:disabled{opacity:.6;cursor:not-allowed;}
 
-label{
-  display:block;
-  font-size:14px;
-  font-weight:800;
-  margin:17px 0 8px;
-}
+label{display:block;font-size:14px;font-weight:800;margin:17px 0 8px;}
 
 input{
   width:100%;
@@ -144,23 +96,11 @@ input{
   transition:.2s;
 }
 
-input:focus{
-  border-color:var(--green);
-  box-shadow:0 0 0 3px #08bd8320;
-}
+input:focus{border-color:var(--green);box-shadow:0 0 0 3px #08bd8320;}
+input::placeholder{color:#a0aabd;}
 
-input::placeholder{
-  color:#a0aabd;
-}
-
-.password-wrapper{
-  position:relative;
-  width:100%;
-}
-
-.password-wrapper input{
-  padding-right:55px;
-}
+.password-wrapper{position:relative;width:100%;}
+.password-wrapper input{padding-right:55px;}
 
 .toggle-password{
   position:absolute;
@@ -177,16 +117,9 @@ input::placeholder{
   border-radius:8px;
 }
 
-.toggle-password svg{
-  width:23px;
-  height:23px;
-}
+.toggle-password svg{width:23px;height:23px;}
 
-.forgot{
-  text-align:right;
-  margin-top:13px;
-}
-
+.forgot{text-align:right;margin-top:13px;}
 .forgot button{
   border:0;
   background:none;
@@ -195,10 +128,7 @@ input::placeholder{
   font-weight:700;
   padding:5px 0;
 }
-
-.forgot button:hover{
-  text-decoration:underline;
-}
+.forgot button:hover{text-decoration:underline;}
 
 .main-btn{
   width:100%;
@@ -214,18 +144,8 @@ input::placeholder{
   transition:.2s;
 }
 
-.main-btn:hover{
-  filter:brightness(1.04);
-  transform:translateY(-1px);
-}
-
-.main-btn:disabled{
-  opacity:.6;
-  cursor:not-allowed;
-  transform:none;
-}
-
-/* GOOGLE AUTHENTICATION */
+.main-btn:hover{filter:brightness(1.04);transform:translateY(-1px);}
+.main-btn:disabled{opacity:.6;cursor:not-allowed;transform:none;}
 
 .divider{
   display:flex;
@@ -238,12 +158,7 @@ input::placeholder{
 }
 
 .divider:before,
-.divider:after{
-  content:"";
-  height:1px;
-  background:#e3e8f0;
-  flex:1;
-}
+.divider:after{content:"";height:1px;background:#e3e8f0;flex:1;}
 
 .google-btn{
   width:100%;
@@ -262,23 +177,9 @@ input::placeholder{
   transition:.2s;
 }
 
-.google-btn:hover{
-  background:#f7faff;
-  border-color:#9fb5d7;
-}
-
-.google-btn:disabled{
-  opacity:.6;
-  cursor:not-allowed;
-}
-
-.google-btn svg{
-  width:21px;
-  height:21px;
-  flex:none;
-}
-
-/* STATUS MESSAGE */
+.google-btn:hover{background:#f7faff;border-color:#9fb5d7;}
+.google-btn:disabled{opacity:.6;cursor:not-allowed;}
+.google-btn svg{width:21px;height:21px;flex:none;}
 
 .message{
   margin-top:17px;
@@ -289,41 +190,12 @@ input::placeholder{
   line-height:1.6;
   overflow-wrap:anywhere;
 }
+.message.error{display:block;background:#fff0f0;color:#b42318;border:1px solid #ffd6d6;}
+.message.success{display:block;background:#e8fff4;color:#087f5b;border:1px solid #b7efd5;}
+.message.info{display:block;background:#edf5ff;color:#1559a8;border:1px solid #d0e4ff;}
 
-.message.error{
-  display:block;
-  background:#fff0f0;
-  color:#b42318;
-  border:1px solid #ffd6d6;
-}
-
-.message.success{
-  display:block;
-  background:#e8fff4;
-  color:#087f5b;
-  border:1px solid #b7efd5;
-}
-
-.message.info{
-  display:block;
-  background:#edf5ff;
-  color:#1559a8;
-  border:1px solid #d0e4ff;
-}
-
-.note{
-  text-align:center;
-  margin-top:24px;
-  font-size:12px;
-  color:#7b8798;
-  line-height:1.8;
-}
-
-.note strong{
-  color:#53627a;
-}
-
-/* RESPONSIVE */
+.note{text-align:center;margin-top:24px;font-size:12px;color:#7b8798;line-height:1.8;}
+.note strong{color:#53627a;}
 
 @media(max-width:480px){
   body{padding:15px 12px;}
@@ -346,92 +218,48 @@ input::placeholder{
 <body>
 
 <div class="container">
-
-  <!-- BRAND -->
   <div class="brand">
     <h1>Exam <span>Pilot</span></h1>
     <p>PRACTICE. LEARN. EXCEL.</p>
   </div>
 
-  <!-- HEADING -->
   <h2 id="heading">Welcome Back!</h2>
-  <p class="subtitle" id="subtitle">
-    Sign in to continue your learning journey.
-  </p>
+  <p class="subtitle" id="subtitle">Sign in to continue your learning journey.</p>
 
-  <!-- LOGIN / SIGNUP TABS -->
   <div class="tabs">
     <button id="loginTab" class="active" type="button">Login</button>
     <button id="signupTab" type="button">Create Account</button>
   </div>
 
-  <!-- AUTHENTICATION FORM -->
   <form id="authForm">
-
     <div id="nameGroup" style="display:none">
       <label for="fullName">Full Name</label>
-      <input
-        id="fullName"
-        type="text"
-        placeholder="Enter your full name"
-        autocomplete="name"
-        maxlength="100">
+      <input id="fullName" type="text" placeholder="Enter your full name" autocomplete="name" maxlength="100">
     </div>
 
     <label for="email">Email Address</label>
-    <input
-      id="email"
-      type="email"
-      placeholder="Enter your email"
-      required
-      autocomplete="email">
+    <input id="email" type="email" placeholder="Enter your email" required autocomplete="email">
 
     <label for="password">Password</label>
     <div class="password-wrapper">
-      <input
-        id="password"
-        type="password"
-        placeholder="Enter password"
-        required
-        minlength="6"
-        autocomplete="current-password">
-
-      <button
-        type="button"
-        class="toggle-password"
-        id="togglePassword"
-        aria-label="Show password"
-        aria-pressed="false">
-        <svg
-          id="eyeIcon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round">
+      <input id="password" type="password" placeholder="Enter password" required minlength="6" autocomplete="current-password">
+      <button type="button" class="toggle-password" id="togglePassword" aria-label="Show password" aria-pressed="false">
+        <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
           <circle cx="12" cy="12" r="3"/>
         </svg>
       </button>
     </div>
 
-    <!-- FORGOT PASSWORD -->
     <div class="forgot" id="forgot">
       <button type="button" id="forgotBtn">Forgot password?</button>
     </div>
 
-    <!-- SUBMIT -->
-    <button class="main-btn" id="submitBtn" type="submit">
-      Login to Exam Pilot
-    </button>
-
+    <button class="main-btn" id="submitBtn" type="submit">Login to Exam Pilot</button>
   </form>
 
-  <!-- DIVIDER -->
   <div class="divider">OR CONTINUE WITH</div>
 
-  <!-- GOOGLE SIGN IN -->
   <button type="button" class="google-btn" id="googleBtn">
     <svg viewBox="0 0 48 48" aria-hidden="true">
       <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
@@ -442,26 +270,16 @@ input::placeholder{
     <span>Continue with Google</span>
   </button>
 
-  <!-- STATUS MESSAGE -->
   <div id="message" class="message" role="status" aria-live="polite"></div>
 
-  <!-- FOOTER -->
   <p class="note">
-    By continuing, you agree to use
-    <strong>Exam Pilot</strong> responsibly.<br>
+    By continuing, you agree to use <strong>Exam Pilot</strong> responsibly.<br>
     Your learning journey, your success.
   </p>
-
 </div>
 
-<!-- FIREBASE AUTHENTICATION -->
 <script type="module">
-
-import {
-  initializeApp,
-  getApps
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import {
   getAuth,
   setPersistence,
@@ -469,8 +287,10 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   GoogleAuthProvider,
+  signInWithPopup,
   signInWithRedirect,
   getRedirectResult,
+  getAdditionalUserInfo,
   sendPasswordResetEmail,
   updateProfile,
   onAuthStateChanged
@@ -485,16 +305,11 @@ const firebaseConfig = {
   appId: "1:861356898551:web:002760b4e0838fb39b7bf2"
 };
 
-const app = getApps().length
-  ? getApps()[0]
-  : initializeApp(firebaseConfig);
-
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
 const googleProvider = new GoogleAuthProvider();
-googleProvider.setCustomParameters({
-  prompt: "select_account"
-});
+googleProvider.setCustomParameters({ prompt: "select_account" });
 
 const $ = id => document.getElementById(id);
 
@@ -516,11 +331,12 @@ function clearMessage() {
   $("message").className = "message";
 }
 
-function persistUserSession(user) {
+function persistUserSession(user, isNewUser = false) {
   if (!user) return;
   try {
     sessionStorage.setItem(ENTRY_KEY, "1");
     sessionStorage.setItem("ep_verified_uid", user.uid);
+    sessionStorage.setItem("ep_is_new_user", isNewUser ? "1" : "0");
     sessionStorage.setItem("ep_user_profile", JSON.stringify({
       uid: user.uid,
       displayName: user.displayName || "",
@@ -531,80 +347,40 @@ function persistUserSession(user) {
   } catch {}
 }
 
-function redirectToApp(user = auth.currentUser) {
+function redirectToApp(user = auth.currentUser, isNewUser = false) {
   if (navigatingToApp) return;
   navigatingToApp = true;
-  persistUserSession(user);
+  persistUserSession(user, isNewUser);
   window.location.replace(new URL("index.html", window.location.href).href);
 }
 
 function friendlyError(error) {
-  console.error("EXAM PILOT FIREBASE ERROR:", {
-    code: error?.code,
-    message: error?.message
-  });
+  console.error("EXAM PILOT FIREBASE ERROR:", { code: error?.code, message: error?.message });
 
   const errors = {
-    "auth/email-already-in-use":
-      "This email already has an account. Please log in.",
-    "auth/invalid-email":
-      "Please enter a valid email address.",
-    "auth/weak-password":
-      "Your password must contain at least 6 characters.",
-    "auth/invalid-credential":
-      "Incorrect email or password. Please check your details.",
-    "auth/user-not-found":
-      "No account was found with this email address.",
-    "auth/wrong-password":
-      "Your password is incorrect.",
-    "auth/user-disabled":
-      "This account has been disabled.",
-    "auth/too-many-requests":
-      "Too many attempts. Please try again later.",
-    "auth/network-request-failed":
-      "Network error. Check your internet connection.",
-    "auth/operation-not-allowed":
-      "This authentication method is not enabled in Firebase. Enable it under Authentication > Sign-in method.",
-    "auth/unauthorized-domain":
-      "Your GitHub Pages domain is not authorized in Firebase. Add your website hostname under Authorized domains.",
-    "auth/invalid-api-key":
-      "Your Firebase API key is invalid. Check your Firebase configuration.",
-    "auth/api-key-not-valid":
-      "Your Firebase API key is not valid for this project.",
-    "auth/app-not-authorized":
-      "This website is not authorized to use this Firebase project.",
-    "auth/configuration-not-found":
-      "Firebase Authentication configuration was not found.",
-    "auth/web-storage-unsupported":
-      "Your browser does not support the storage required for authentication.",
-    "auth/popup-blocked":
-      "The Google sign-in popup was blocked. Please allow popups or try again.",
-    "auth/popup-closed-by-user":
-      "Google sign-in was cancelled. You can try again.",
-    "auth/cancelled-popup-request":
-      "Another sign-in request is already running.",
-    "auth/account-exists-with-different-credential":
-      "An account already exists with this email using another sign-in method. Try logging in with that method.",
-    "auth/credential-already-in-use":
-      "This Google account is already linked to another account.",
-    "auth/operation-not-supported-in-this-environment":
-      "Google sign-in is not supported in this browser environment.",
-    "auth/invalid-action-code":
-      "This password reset link is invalid or has expired.",
-    "auth/expired-action-code":
-      "This password reset link has expired. Request another one."
+    "auth/email-already-in-use": "This email already has an account. Please log in.",
+    "auth/invalid-email": "Please enter a valid email address.",
+    "auth/weak-password": "Your password must contain at least 6 characters.",
+    "auth/invalid-credential": "Incorrect email or password. Please check your details.",
+    "auth/user-not-found": "No account was found with this email address.",
+    "auth/wrong-password": "Your password is incorrect.",
+    "auth/user-disabled": "This account has been disabled.",
+    "auth/too-many-requests": "Too many attempts. Please try again later.",
+    "auth/network-request-failed": "Network error. Check your internet connection.",
+    "auth/operation-not-allowed": "Google sign-in is not enabled in Firebase. Enable it under Authentication > Sign-in method.",
+    "auth/unauthorized-domain": "Your domain is not authorized in Firebase. Add your hostname under Authorized domains.",
+    "auth/popup-blocked": "Popup blocked; switching to redirect sign-in...",
+    "auth/popup-closed-by-user": "Google sign-in was cancelled. You can try again.",
+    "auth/cancelled-popup-request": "Another sign-in request is already running.",
+    "auth/account-exists-with-different-credential": "An account already exists with this email using another sign-in method."
   };
 
   return errors[error?.code] ||
-    "Authentication error (" +
-    (error?.code || "unknown") +
-    "): " +
-    (error?.message || "Please try again.");
+    "Authentication error (" + (error?.code || "unknown") + "): " + (error?.message || "Please try again.");
 }
 
 function setBusy(value) {
   busy = value;
-
   $("submitBtn").disabled = value;
   $("googleBtn").disabled = value;
   $("loginTab").disabled = value;
@@ -618,12 +394,15 @@ function setBusy(value) {
       : "Create My Account";
 
   $("googleBtn").querySelector("span").textContent =
-    value ? "Please wait..." : "Continue with Google";
+    value
+      ? "Please wait..."
+      : mode === "signup"
+        ? "Sign up with Google"
+        : "Continue with Google";
 }
 
 function setMode(nextMode) {
   if (busy) return;
-
   mode = nextMode;
 
   $("loginTab").classList.toggle("active", mode === "login");
@@ -631,23 +410,17 @@ function setMode(nextMode) {
   $("nameGroup").style.display = mode === "signup" ? "block" : "none";
   $("forgot").style.display = mode === "login" ? "block" : "none";
 
-  $("heading").textContent =
-    mode === "login" ? "Welcome Back!" : "Create Your Account";
+  $("heading").textContent = mode === "login" ? "Welcome Back!" : "Create Your Account";
+  $("subtitle").textContent = mode === "login"
+    ? "Sign in to continue your learning journey."
+    : "Join Exam Pilot with email or Google.";
 
-  $("subtitle").textContent =
-    mode === "login"
-      ? "Sign in to continue your learning journey."
-      : "Join Exam Pilot and start preparing today.";
-
-  $("password").autocomplete =
-    mode === "login" ? "current-password" : "new-password";
-
+  $("password").autocomplete = mode === "login" ? "current-password" : "new-password";
   $("password").value = "";
   $("password").type = "password";
 
   $("togglePassword").setAttribute("aria-label", "Show password");
   $("togglePassword").setAttribute("aria-pressed", "false");
-
   $("eyeIcon").innerHTML = `
     <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
     <circle cx="12" cy="12" r="3"/>
@@ -663,22 +436,35 @@ $("signupTab").addEventListener("click", () => setMode("signup"));
 $("togglePassword").addEventListener("click", () => {
   const input = $("password");
   const visible = input.type === "password";
-
   input.type = visible ? "text" : "password";
   $("togglePassword").setAttribute("aria-label", visible ? "Hide password" : "Show password");
   $("togglePassword").setAttribute("aria-pressed", String(visible));
-
   $("eyeIcon").innerHTML = visible
-    ? `
-      <path d="M3 3l18 18"/>
-      <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
-      <path d="M9.9 5.2A10.5 10.5 0 0 1 12 5c6.4 0 10 7 10 7s-3.6 7-10 7c-1.1 0-2.1-.2-3-.5"/>
-    `
-    : `
-      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
-      <circle cx="12" cy="12" r="3"/>
-    `;
+    ? `<path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.5 10.5 0 0 1 12 5c6.4 0 10 7 10 7s-3.6 7-10 7c-1.1 0-2.1-.2-3-.5"/>`
+    : `<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>`;
 });
+
+async function completeGoogleCredential(credential) {
+  const info = getAdditionalUserInfo(credential);
+  const isNewUser = Boolean(info?.isNewUser);
+  const typedName = $("fullName").value.trim();
+
+  if (isNewUser && typedName && !credential.user.displayName) {
+    try {
+      await updateProfile(credential.user, { displayName: typedName });
+    } catch (profileError) {
+      console.error("Google profile update warning:", profileError);
+    }
+  }
+
+  showMessage(
+    isNewUser
+      ? "Your Exam Pilot account has been created with Google! Opening..."
+      : "Signed in with Google! Opening Exam Pilot...",
+    "success"
+  );
+  redirectToApp(credential.user, isNewUser);
+}
 
 async function initializeAuthentication() {
   if (authListenerStarted) return;
@@ -686,7 +472,6 @@ async function initializeAuthentication() {
 
   try {
     await setPersistence(auth, browserLocalPersistence);
-
     if (typeof auth.authStateReady === "function") {
       await auth.authStateReady();
     }
@@ -694,8 +479,7 @@ async function initializeAuthentication() {
     try {
       const result = await getRedirectResult(auth);
       if (result && result.user) {
-        showMessage("Google authentication successful! Opening Exam Pilot...", "success");
-        redirectToApp(result.user);
+        await completeGoogleCredential(result);
         return;
       }
     } catch (error) {
@@ -710,10 +494,7 @@ async function initializeAuthentication() {
         if (user) {
           persistUserSession(user);
           const label = user.displayName || user.email || "your account";
-          showMessage(
-            "Signed in as " + label + ". Click Continue below or sign in with another account.",
-            "info"
-          );
+          showMessage("Signed in as " + label + ". Click Continue below or sign in with another account.", "info");
           $("submitBtn").textContent = "Continue to Exam Pilot";
           $("email").required = false;
           $("password").required = false;
@@ -734,9 +515,7 @@ async function initializeAuthentication() {
 
 $("authForm").addEventListener("submit", async event => {
   event.preventDefault();
-
   if (busy || navigatingToApp) return;
-
   if (!authReady) {
     showMessage("Authentication is still initializing. Please wait a moment.", "error");
     return;
@@ -746,23 +525,19 @@ $("authForm").addEventListener("submit", async event => {
   const password = $("password").value;
   const name = $("fullName").value.trim();
 
-  // If already signed in and user clicked Continue without entering new credentials
   if (auth.currentUser && !email && !password) {
-    redirectToApp(auth.currentUser);
+    redirectToApp(auth.currentUser, false);
     return;
   }
-
   if (!email || !password) {
     showMessage("Please enter your email and password.", "error");
     return;
   }
-
   if (mode === "signup" && !name) {
     showMessage("Please enter your full name.", "error");
     $("fullName").focus();
     return;
   }
-
   if (mode === "signup" && password.length < 6) {
     showMessage("Your password must contain at least 6 characters.", "error");
     return;
@@ -772,24 +547,20 @@ $("authForm").addEventListener("submit", async event => {
   clearMessage();
 
   try {
-    let activeUser = null;
-
     if (mode === "signup") {
       const credential = await createUserWithEmailAndPassword(auth, email, password);
-      activeUser = credential.user;
       try {
         await updateProfile(credential.user, { displayName: name });
       } catch (profileError) {
         console.error("Profile update warning:", profileError);
       }
       showMessage("Your Exam Pilot account has been created successfully!", "success");
+      redirectToApp(credential.user, true);
     } else {
       const credential = await signInWithEmailAndPassword(auth, email, password);
-      activeUser = credential.user;
       showMessage("Login successful! Welcome back.", "success");
+      redirectToApp(credential.user, false);
     }
-
-    redirectToApp(activeUser);
   } catch (error) {
     showMessage(friendlyError(error), "error");
     setBusy(false);
@@ -798,7 +569,6 @@ $("authForm").addEventListener("submit", async event => {
 
 $("googleBtn").addEventListener("click", async () => {
   if (busy || navigatingToApp) return;
-
   if (!authReady) {
     showMessage("Please wait while Exam Pilot initializes authentication.", "error");
     return;
@@ -808,10 +578,15 @@ $("googleBtn").addEventListener("click", async () => {
   clearMessage();
 
   try {
-    showMessage("Connecting securely to Google. Please wait...", "info");
-    await signInWithRedirect(auth, googleProvider);
+    const credential = await signInWithPopup(auth, googleProvider);
+    await completeGoogleCredential(credential);
   } catch (error) {
-    console.error("Google sign-in failed:", error);
+    if (error?.code === "auth/popup-blocked" || error?.code === "auth/operation-not-supported-in-this-environment") {
+      showMessage("Connecting securely to Google redirect...", "info");
+      await signInWithRedirect(auth, googleProvider);
+      return;
+    }
+    console.error("Google sign-up/sign-in failed:", error);
     showMessage(friendlyError(error), "error");
     setBusy(false);
   }
@@ -819,14 +594,12 @@ $("googleBtn").addEventListener("click", async () => {
 
 $("forgotBtn").addEventListener("click", async () => {
   if (busy || navigatingToApp) return;
-
   if (!authReady) {
     showMessage("Please wait for authentication to initialize.", "error");
     return;
   }
 
   const email = $("email").value.trim().toLowerCase();
-
   if (!email) {
     showMessage("Enter your email address first.", "error");
     $("email").focus();
@@ -838,10 +611,7 @@ $("forgotBtn").addEventListener("click", async () => {
 
   try {
     await sendPasswordResetEmail(auth, email);
-    showMessage(
-      "If an account exists for this email, a password reset link will be sent. Please check your inbox.",
-      "success"
-    );
+    showMessage("If an account exists for this email, a password reset link will be sent. Please check your inbox.", "success");
   } catch (error) {
     showMessage(friendlyError(error), "error");
   } finally {
@@ -851,6 +621,5 @@ $("forgotBtn").addEventListener("click", async () => {
 
 initializeAuthentication();
 </script>
-
 </body>
 </html>
