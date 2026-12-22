@@ -1,6 +1,35 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://owodunnimubarak7-blip.github.io/Exam-Pilot/</loc>
-  </url>
+
+    <!-- EXAM PILOT HOMEPAGE -->
+    <url>
+        <loc>https://owodunnimubarak7-blip.github.io/Exam-Pilot/</loc>
+        <priority>1.0</priority>
+    </url>
+
+    <!-- PRACTICE PAGE -->
+    <url>
+        <loc>https://owodunnimubarak7-blip.github.io/Exam-Pilot/practice.html</loc>
+        <priority>0.9</priority>
+    </url>
+
+    <!-- STUDY LIBRARY -->
+    <url>
+        <loc>https://owodunnimubarak7-blip.github.io/Exam-Pilot/study-library.html</loc>
+        <priority>0.9</priority>
+    </url>
+
+    <!-- STUDY NOTES -->
+    <url>
+        <loc>https://owodunnimubarak7-blip.github.io/Exam-Pilot/study-notes.html</loc>
+        <priority>0.9</priority>
+    </url>
+
+    <!-- STUDY READER -->
+    <url>
+        <loc>https://owodunnimubarak7-blip.github.io/Exam-Pilot/reader.html</loc>
+        <priority>0.7</priority>
+    </url>
+
 </urlset>
