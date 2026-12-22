@@ -1,659 +1,750 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <meta name="theme-color" content="#030b29">
+<meta name="color-scheme" content="dark light">
 
-<title>Study Notes | Exam Pilot</title>
+<!-- PRIMARY SEO -->
+<title>Free JAMB Study Notes by Subject | Exam Pilot</title>
 
+<meta name="description" content="Study for JAMB with free subject-based study notes from Exam Pilot. Explore Mathematics, English, Government, Economics, Biology, Literature and other subjects.">
+
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+<meta name="googlebot" content="index, follow">
+
+<meta name="author" content="Exam Pilot">
+
+<!-- SOCIAL MEDIA SEO -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Exam Pilot">
+<meta property="og:title" content="Free JAMB Study Notes by Subject | Exam Pilot">
+<meta property="og:description" content="Explore free JAMB study notes, organised by subject. Learn smarter and prepare for your examinations with Exam Pilot.">
+<meta property="og:locale" content="en_NG">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free JAMB Study Notes | Exam Pilot">
+<meta name="twitter:description" content="Access free JAMB study notes across multiple subjects with Exam Pilot.">
+
+<!-- PERFORMANCE -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
+<!-- STRUCTURED DATA -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Free JAMB Study Notes by Subject",
+  "description": "Free subject-based JAMB study notes and learning resources for Nigerian students.",
+  "inLanguage": "en-NG",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Exam Pilot",
+    "description": "Free JAMB, WAEC and NECO examination preparation platform."
+  },
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "JAMB examination preparation"
+    },
+    {
+      "@type": "Thing",
+      "name": "Study notes"
+    },
+    {
+      "@type": "Thing",
+      "name": "Nigerian education"
+    }
+  ]
+}
+</script>
+
 <style>
 :root {
-  --bg: #030b29;
-  --panel: #091a40;
-  --panel2: #102650;
-  --text: #f4f7ff;
-  --muted: #9aaccb;
-  --green: #00ed8b;
-  --blue: #4388ff;
-  --border: rgba(255,255,255,.09);
-  --shadow: 0 15px 45px rgba(0,0,0,.18);
+  --bg:#030b29;
+  --panel:#091a40;
+  --panel2:#102650;
+  --text:#f4f7ff;
+  --muted:#9aaccb;
+  --green:#00ed8b;
+  --blue:#4388ff;
+  --border:rgba(255,255,255,.09);
+  --shadow:0 15px 45px rgba(0,0,0,.18);
 }
 
 body.light {
-  --bg: #f3f6fc;
-  --panel: #ffffff;
-  --panel2: #edf2fb;
-  --text: #102044;
-  --muted: #66748f;
-  --green: #00a96b;
-  --blue: #2563eb;
-  --border: rgba(15,35,75,.12);
-  --shadow: 0 12px 35px rgba(20,40,80,.08);
+  --bg:#f3f6fc;
+  --panel:#fff;
+  --panel2:#edf2fb;
+  --text:#102044;
+  --muted:#66748f;
+  --green:#00a96b;
+  --blue:#2563eb;
+  --border:rgba(15,35,75,.12);
+  --shadow:0 12px 35px rgba(20,40,80,.08);
 }
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
 }
 
 body {
-  font-family: 'Manrope', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  transition: background .25s, color .25s;
+  font-family:'Manrope',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  transition:background .25s,color .25s;
 }
 
-button, input {
-  font: inherit;
+button,input {
+  font:inherit;
 }
 
 button {
-  cursor: pointer;
+  cursor:pointer;
 }
 
 a {
-  color: inherit;
-  text-decoration: none;
+  color:inherit;
+  text-decoration:none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline:2px solid var(--green);
+  outline-offset:3px;
 }
 
 /* TOPBAR */
 
 .topbar {
-  height: 75px;
-  padding: 0 6%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--panel);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  height:75px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:var(--panel);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:100;
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 19px;
-  font-weight: 800;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:19px;
+  font-weight:800;
 }
 
 .brand-icon {
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  border-radius: 13px;
-  background: var(--green);
-  color: #03152c;
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border-radius:13px;
+  background:var(--green);
+  color:#03152c;
 }
 
 .brand span {
-  color: var(--green);
+  color:var(--green);
 }
 
 .top-actions {
-  display: flex;
-  gap: 12px;
+  display:flex;
+  gap:12px;
 }
 
 .icon-btn {
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--border);
-  background: var(--panel2);
-  color: var(--text);
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-size: 17px;
+  width:42px;
+  height:42px;
+  border:1px solid var(--border);
+  background:var(--panel2);
+  color:var(--text);
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:17px;
 }
 
 .icon-btn:hover {
-  color: var(--green);
-  border-color: var(--green);
+  color:var(--green);
+  border-color:var(--green);
 }
 
 .menu-btn {
-  display: none;
+  display:none;
 }
 
-/* NAVIGATION DRAWER */
+/* NAVIGATION */
 
 .nav-drawer {
-  position: fixed;
-  top: 75px;
-  right: 0;
-  width: 290px;
-  max-width: 85%;
-  height: calc(100vh - 75px);
-  background: var(--panel);
-  border-left: 1px solid var(--border);
-  padding: 25px;
-  z-index: 99;
-  transform: translateX(110%);
-  transition: transform .3s ease;
-  box-shadow: var(--shadow);
+  position:fixed;
+  top:75px;
+  right:0;
+  width:290px;
+  max-width:85%;
+  height:calc(100vh - 75px);
+  background:var(--panel);
+  border-left:1px solid var(--border);
+  padding:25px;
+  z-index:99;
+  transform:translateX(110%);
+  transition:transform .3s ease;
+  box-shadow:var(--shadow);
+  overflow-y:auto;
 }
 
 .nav-drawer.open {
-  transform: translateX(0);
+  transform:translateX(0);
 }
 
 .nav-drawer h3 {
-  font-size: 13px;
-  color: var(--muted);
-  margin-bottom: 18px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:18px;
+  text-transform:uppercase;
+  letter-spacing:1px;
 }
 
 .nav-link {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 15px;
-  border-radius: 12px;
-  margin-bottom: 8px;
-  font-size: 14px;
-  font-weight: 700;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:15px;
+  border-radius:12px;
+  margin-bottom:8px;
+  font-size:14px;
+  font-weight:700;
 }
 
 .nav-link:hover,
 .nav-link.active {
-  background: var(--panel2);
-  color: var(--green);
+  background:var(--panel2);
+  color:var(--green);
 }
 
 .drawer-overlay {
-  position: fixed;
-  inset: 75px 0 0;
-  background: rgba(0,0,0,.45);
-  z-index: 98;
-  display: none;
+  position:fixed;
+  inset:75px 0 0;
+  background:rgba(0,0,0,.45);
+  z-index:98;
+  display:none;
 }
 
 .drawer-overlay.show {
-  display: block;
+  display:block;
 }
 
 /* MAIN */
 
 .container {
-  width: 88%;
-  max-width: 1250px;
-  margin: auto;
+  width:88%;
+  max-width:1250px;
+  margin:auto;
 }
 
 .hero {
-  padding: 55px 0 35px;
+  padding:55px 0 35px;
 }
 
 .back-link {
-  display: inline-flex;
-  gap: 9px;
-  align-items: center;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 27px;
+  display:inline-flex;
+  gap:9px;
+  align-items:center;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:27px;
 }
 
 .back-link:hover {
-  color: var(--green);
+  color:var(--green);
 }
 
 .eyebrow {
-  color: var(--green);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  margin-bottom: 15px;
+  color:var(--green);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  margin-bottom:15px;
 }
 
 .hero h1 {
-  font-size: clamp(30px, 5vw, 48px);
-  line-height: 1.2;
-  font-weight: 800;
+  font-size:clamp(30px,5vw,48px);
+  line-height:1.2;
+  font-weight:800;
 }
 
 .hero h1 span {
-  color: var(--green);
+  color:var(--green);
 }
 
 .hero p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.8;
-  max-width: 700px;
-  margin-top: 15px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
+  max-width:700px;
+  margin-top:15px;
 }
 
 /* SEARCH */
 
 .search-box {
-  position: relative;
-  margin-top: 25px;
-  max-width: 650px;
+  position:relative;
+  margin-top:25px;
+  max-width:650px;
 }
 
 .search-box i {
-  position: absolute;
-  left: 18px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--muted);
+  position:absolute;
+  left:18px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--muted);
 }
 
 .search-box input {
-  width: 100%;
-  height: 55px;
-  padding: 0 18px 0 48px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  color: var(--text);
-  outline: none;
+  width:100%;
+  height:55px;
+  padding:0 18px 0 48px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  color:var(--text);
+  outline:none;
 }
 
 .search-box input:focus {
-  border-color: var(--green);
+  border-color:var(--green);
 }
 
-/* SECTION */
+/* SECTIONS */
 
 .section {
-  padding: 25px 0 40px;
+  padding:25px 0 40px;
 }
 
 .section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:20px;
 }
 
 .section-heading h2 {
-  font-size: 21px;
+  font-size:21px;
 }
 
 .section-heading p {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 5px;
+  color:var(--muted);
+  font-size:12px;
+  margin-top:5px;
 }
 
 /* SUBJECT GRID */
 
 .subject-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
 }
 
 .subject-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 19px;
-  text-align: left;
-  color: var(--text);
-  min-height: 135px;
-  transition: .2s;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:19px;
+  text-align:left;
+  color:var(--text);
+  min-height:135px;
+  transition:.2s;
 }
 
 .subject-card:hover,
 .subject-card.selected {
-  border-color: var(--green);
-  transform: translateY(-3px);
+  border-color:var(--green);
+  transform:translateY(-3px);
 }
 
 .subject-card.selected {
-  background: var(--panel2);
+  background:var(--panel2);
 }
 
 .subject-icon {
-  width: 39px;
-  height: 39px;
-  display: grid;
-  place-items: center;
-  border-radius: 11px;
-  background: rgba(0,237,139,.12);
-  color: var(--green);
-  margin-bottom: 13px;
-  font-size: 16px;
+  width:39px;
+  height:39px;
+  display:grid;
+  place-items:center;
+  border-radius:11px;
+  background:rgba(0,237,139,.12);
+  color:var(--green);
+  margin-bottom:13px;
+  font-size:16px;
 }
 
 .subject-card h3 {
-  font-size: 13px;
-  line-height: 1.5;
+  font-size:13px;
+  line-height:1.5;
 }
 
 .subject-card p {
-  color: var(--muted);
-  font-size: 10px;
-  margin-top: 5px;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:5px;
 }
 
 /* SELECTED SUBJECT */
 
 .selected-panel {
-  display: none;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 19px;
-  padding: 25px;
-  margin-top: 30px;
+  display:none;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:19px;
+  padding:25px;
+  margin-top:30px;
+  margin-bottom:35px;
 }
 
 .selected-panel.show {
-  display: block;
+  display:block;
 }
 
 .selected-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
 }
 
 .selected-title {
-  display: flex;
-  align-items: center;
-  gap: 13px;
+  display:flex;
+  align-items:center;
+  gap:13px;
 }
 
 .selected-title .subject-icon {
-  margin: 0;
-  width: 48px;
-  height: 48px;
-  font-size: 20px;
+  margin:0;
+  width:48px;
+  height:48px;
+  font-size:20px;
 }
 
 .selected-title h2 {
-  font-size: 18px;
+  font-size:18px;
 }
 
 .selected-title p {
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 4px;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:4px;
 }
 
 .clear-btn {
-  background: var(--panel2);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 9px 13px;
-  font-size: 11px;
-  font-weight: 700;
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:9px 13px;
+  font-size:11px;
+  font-weight:700;
 }
 
 .clear-btn:hover {
-  border-color: var(--green);
-  color: var(--green);
+  border-color:var(--green);
+  color:var(--green);
 }
 
+/* STATUS */
+
 .status-banner {
-  display: none;
-  margin-bottom: 16px;
-  padding: 12px 15px;
-  border-radius: 11px;
-  background: rgba(67, 136, 255, .12);
-  border: 1px solid rgba(67, 136, 255, .3);
-  color: var(--text);
-  font-size: 12px;
-  line-height: 1.5;
+  display:none;
+  margin-bottom:16px;
+  padding:12px 15px;
+  border-radius:11px;
+  background:rgba(67,136,255,.12);
+  border:1px solid rgba(67,136,255,.3);
+  color:var(--text);
+  font-size:12px;
+  line-height:1.5;
 }
 
 .status-banner.show {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.status-banner.error {
+  background:rgba(255,80,80,.1);
+  border-color:rgba(255,80,80,.3);
 }
 
 /* NOTES */
 
 .notes-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
 }
 
 .note-card {
-  background: var(--panel2);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 17px;
-  transition: .2s;
-  display: flex;
-  flex-direction: column;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:17px;
+  transition:.2s;
+  display:flex;
+  flex-direction:column;
 }
 
 .note-card:hover {
-  border-color: var(--green);
-  transform: translateY(-3px);
+  border-color:var(--green);
+  transform:translateY(-3px);
 }
 
 .note-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:15px;
 }
 
 .pdf-icon {
-  width: 39px;
-  height: 39px;
-  border-radius: 11px;
-  display: grid;
-  place-items: center;
-  color: #ff7777;
-  background: rgba(255,70,70,.12);
+  width:39px;
+  height:39px;
+  border-radius:11px;
+  display:grid;
+  place-items:center;
+  color:#ff7777;
+  background:rgba(255,70,70,.12);
 }
 
 .note-top-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  display:flex;
+  align-items:center;
+  gap:8px;
 }
 
 .status-pill {
-  font-size: 10px;
-  font-weight: 800;
-  padding: 4px 8px;
-  border-radius: 999px;
-  text-transform: uppercase;
-  letter-spacing: .5px;
+  font-size:10px;
+  font-weight:800;
+  padding:4px 8px;
+  border-radius:999px;
+  text-transform:uppercase;
+  letter-spacing:.5px;
 }
 
 .status-pill.ready {
-  background: rgba(0, 237, 139, .14);
-  color: var(--green);
+  background:rgba(0,237,139,.14);
+  color:var(--green);
 }
 
 .status-pill.placeholder {
-  background: rgba(255, 202, 82, .15);
-  color: #ffca52;
+  background:rgba(255,202,82,.15);
+  color:#ffca52;
 }
 
 .favourite-btn {
-  background: transparent;
-  border: none;
-  color: var(--muted);
-  font-size: 17px;
-  padding: 5px;
+  background:transparent;
+  border:none;
+  color:var(--muted);
+  font-size:17px;
+  padding:5px;
 }
 
 .favourite-btn.saved {
-  color: #ffca52;
+  color:#ffca52;
 }
 
 .note-card h3 {
-  font-size: 13px;
-  line-height: 1.6;
-  margin-bottom: 8px;
+  font-size:13px;
+  line-height:1.6;
+  margin-bottom:8px;
 }
 
 .note-card p {
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.6;
-  flex: 1;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+  flex:1;
 }
 
 .note-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  border-top: 1px solid var(--border);
-  padding-top: 13px;
-  margin-top: 15px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  border-top:1px solid var(--border);
+  padding-top:13px;
+  margin-top:15px;
 }
 
 .note-tag {
-  font-size: 10px;
-  color: var(--green);
-  font-weight: 800;
+  font-size:10px;
+  color:var(--green);
+  font-weight:800;
 }
 
 .read-btn {
-  border: none;
-  background: var(--green);
-  color: #03152c;
-  padding: 9px 12px;
-  border-radius: 8px;
-  font-size: 10px;
-  font-weight: 800;
+  border:none;
+  background:var(--green);
+  color:#03152c;
+  padding:9px 12px;
+  border-radius:8px;
+  font-size:10px;
+  font-weight:800;
+  white-space:nowrap;
+}
+
+.read-btn:hover {
+  opacity:.85;
 }
 
 .empty-state {
-  grid-column: 1 / -1;
-  background: var(--panel2);
-  border: 1px dashed var(--border);
-  border-radius: 14px;
-  padding: 35px 20px;
-  text-align: center;
-  color: var(--muted);
-  line-height: 1.8;
-  font-size: 12px;
+  grid-column:1/-1;
+  background:var(--panel2);
+  border:1px dashed var(--border);
+  border-radius:14px;
+  padding:35px 20px;
+  text-align:center;
+  color:var(--muted);
+  line-height:1.8;
+  font-size:12px;
 }
 
 .empty-state i {
-  display: block;
-  font-size: 27px;
-  margin-bottom: 12px;
+  display:block;
+  font-size:27px;
+  margin-bottom:12px;
 }
 
 /* FOOTER */
 
 footer {
-  border-top: 1px solid var(--border);
-  margin-top: 45px;
-  padding: 30px 6%;
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.8;
+  border-top:1px solid var(--border);
+  margin-top:45px;
+  padding:30px 6%;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
 }
 
 footer strong {
-  color: var(--green);
+  color:var(--green);
 }
 
 /* RESPONSIVE */
 
-@media(max-width: 950px) {
+@media(max-width:950px) {
   .subject-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns:repeat(3,1fr);
   }
 
   .notes-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns:repeat(2,1fr);
   }
 }
 
-@media(max-width: 600px) {
+@media(max-width:600px) {
   .topbar {
-    height: 67px;
-    padding: 0 5%;
+    height:67px;
+    padding:0 5%;
   }
 
   .brand {
-    font-size: 15px;
+    font-size:15px;
   }
 
   .brand-icon {
-    width: 37px;
-    height: 37px;
+    width:37px;
+    height:37px;
   }
 
   .menu-btn {
-    display: grid;
+    display:grid;
   }
 
   .container {
-    width: 90%;
+    width:90%;
   }
 
   .hero {
-    padding: 38px 0 25px;
+    padding:38px 0 25px;
   }
 
   .hero p {
-    font-size: 12px;
+    font-size:12px;
   }
 
   .subject-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 11px;
+    grid-template-columns:repeat(2,1fr);
+    gap:11px;
   }
 
   .subject-card {
-    min-height: 125px;
-    padding: 14px;
+    min-height:125px;
+    padding:14px;
   }
 
   .subject-card h3 {
-    font-size: 12px;
+    font-size:12px;
   }
 
   .notes-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns:1fr;
   }
 
   .selected-panel {
-    padding: 16px;
+    padding:16px;
   }
 
   .nav-drawer {
-    top: 67px;
-    height: calc(100vh - 67px);
+    top:67px;
+    height:calc(100vh - 67px);
   }
 
   .drawer-overlay {
-    top: 67px;
+    top:67px;
   }
 
   .section-heading h2 {
-    font-size: 18px;
+    font-size:18px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior:auto !important;
+    transition:none !important;
+    animation:none !important;
   }
 }
 </style>
@@ -663,31 +754,45 @@ footer strong {
 
 <header class="topbar">
 
-  <a href="index.html" class="brand">
+  <a href="index.html" class="brand" aria-label="Exam Pilot homepage">
+
     <div class="brand-icon">
       <i class="fas fa-graduation-cap"></i>
     </div>
+
     <div>EXAM <span>PILOT</span></div>
+
   </a>
 
   <div class="top-actions">
 
-    <button class="icon-btn" id="themeToggle"
-      aria-label="Toggle theme" title="Toggle theme">
+    <button class="icon-btn"
+      id="themeToggle"
+      aria-label="Toggle colour theme"
+      title="Toggle theme">
+
       <i class="fas fa-sun"></i>
+
     </button>
 
-    <button class="icon-btn menu-btn" id="menuToggle"
-      aria-label="Open menu" aria-expanded="false">
+    <button class="icon-btn menu-btn"
+      id="menuToggle"
+      aria-label="Open navigation menu"
+      aria-expanded="false">
+
       <i class="fas fa-bars"></i>
+
     </button>
 
   </div>
+
 </header>
 
 <div class="drawer-overlay" id="drawerOverlay"></div>
 
-<aside class="nav-drawer" id="navDrawer">
+<aside class="nav-drawer"
+  id="navDrawer"
+  aria-label="Main navigation">
 
   <h3>Navigation</h3>
 
@@ -703,8 +808,11 @@ footer strong {
     <i class="fas fa-book-open"></i> Study Library
   </a>
 
-  <a href="study-notes.html" class="nav-link active">
+  <a href="study-notes.html" class="nav-link active"
+    aria-current="page">
+
     <i class="fas fa-book"></i> Study Notes
+
   </a>
 
   <a href="cbt.html" class="nav-link">
@@ -715,16 +823,22 @@ footer strong {
 
 <main class="container">
 
+  <!-- HERO -->
+
   <section class="hero">
 
     <a href="study-library.html" class="back-link">
+
       <i class="fas fa-arrow-left"></i>
       Back to Study Library
+
     </a>
 
     <div class="eyebrow">
+
       <i class="fas fa-graduation-cap"></i>
       EXAM PILOT LEARNING CENTRE
+
     </div>
 
     <h1>
@@ -733,37 +847,64 @@ footer strong {
     </h1>
 
     <p>
-      Select any JAMB subject to explore its study notes,
-      learning materials and topic-based resources.
-      Your learning journey starts here.
+      Prepare for JAMB with free subject-based study notes.
+      Explore Mathematics, English, Government, Economics,
+      Biology, Literature and other subjects.
+
+      Access organised learning materials and improve your
+      examination preparation with Exam Pilot.
     </p>
 
     <div class="search-box">
+
       <i class="fas fa-search"></i>
+
       <input
         type="search"
         id="subjectSearch"
         placeholder="Search for a subject..."
         aria-label="Search for a subject"
         autocomplete="off">
+
     </div>
 
   </section>
+
+  <!-- SUBJECTS -->
 
   <section class="section" id="subjectsSection">
 
     <div class="section-heading">
+
       <div>
+
         <h2>Browse by Subject</h2>
-        <p id="subjectCount">Explore available JAMB subjects.</p>
+
+        <p id="subjectCount">
+          Explore available JAMB subjects.
+        </p>
+
       </div>
+
     </div>
 
-    <div class="subject-grid" id="subjectGrid"></div>
+    <div class="subject-grid" id="subjectGrid">
+
+      <div class="empty-state">
+        <i class="fas fa-spinner fa-spin"></i>
+        Loading subjects...
+      </div>
+
+    </div>
 
   </section>
 
-  <section class="selected-panel" id="selectedPanel">
+  <!-- SELECTED SUBJECT -->
+
+  <section
+    class="selected-panel"
+    id="selectedPanel"
+    aria-live="polite">
 
     <div class="selected-header">
 
@@ -774,32 +915,45 @@ footer strong {
         </div>
 
         <div>
+
           <h2 id="selectedSubjectName">Subject</h2>
+
           <p id="selectedSubjectDescription">
             Available study materials
           </p>
+
         </div>
 
       </div>
 
       <button class="clear-btn" id="clearSubject">
-        <i class="fas fa-arrow-left"></i> All Subjects
+
+        <i class="fas fa-arrow-left"></i>
+        All Subjects
+
       </button>
 
     </div>
 
     <div class="status-banner" id="statusBanner">
+
+      <i class="fas fa-circle-info"></i>
+
       <span id="statusBannerText"></span>
+
     </div>
 
     <div class="search-box" style="margin:0 0 20px;">
+
       <i class="fas fa-search"></i>
+
       <input
         type="search"
         id="noteSearch"
         placeholder="Search notes in this subject..."
-        aria-label="Search notes in this subject"
+        aria-label="Search study notes"
         autocomplete="off">
+
     </div>
 
     <div class="notes-grid" id="notesGrid">
@@ -816,140 +970,291 @@ footer strong {
 </main>
 
 <footer>
+
   <strong>EXAM PILOT</strong><br>
+
+  Your companion for smarter examination preparation.<br>
+
   Learn. Practise. Improve. Succeed.
+
+  <br>
+
+  <span style="color:var(--green);font-weight:700;">
+    Quality education without financial barriers.
+  </span>
+
+  <br>
+
+  <a href="study-library.html"
+    style="color:var(--muted);font-weight:700;">
+
+    Explore Study Library
+
+  </a>
+
 </footer>
 
 <script>
+"use strict";
 
-/* =====================================
-   THEME MANAGEMENT
-===================================== */
+/* =========================================
+   EXAM PILOT STUDY NOTES
+   SEO + CENTRAL CATALOGUE INTEGRATION
+========================================= */
+
+
+/* =========================================
+   DOM ELEMENTS
+========================================= */
 
 const themeToggle = document.getElementById("themeToggle");
 
+const menuToggle = document.getElementById("menuToggle");
+
+const navDrawer = document.getElementById("navDrawer");
+
+const drawerOverlay = document.getElementById("drawerOverlay");
+
+const subjectGrid = document.getElementById("subjectGrid");
+
+const subjectSearch = document.getElementById("subjectSearch");
+
+const subjectCount = document.getElementById("subjectCount");
+
+const selectedPanel = document.getElementById("selectedPanel");
+
+const selectedSubjectName = document.getElementById("selectedSubjectName");
+
+const selectedSubjectDescription =
+  document.getElementById("selectedSubjectDescription");
+
+const notesGrid = document.getElementById("notesGrid");
+
+const noteSearch = document.getElementById("noteSearch");
+
+const statusBanner = document.getElementById("statusBanner");
+
+const statusBannerText = document.getElementById("statusBannerText");
+
+
+/* =========================================
+   THEME MANAGEMENT
+
+   Uses the shared Exam Pilot theme key.
+========================================= */
+
 function applyTheme(theme) {
-  document.body.classList.toggle("light", theme === "light");
 
-  themeToggle.innerHTML = theme === "light"
-    ? '<i class="fas fa-moon"></i>'
-    : '<i class="fas fa-sun"></i>';
+  const selectedTheme = theme === "light" ? "light" : "dark";
 
-  localStorage.setItem("examPilotTheme", theme);
+  document.body.classList.toggle(
+    "light",
+    selectedTheme === "light"
+  );
+
+  themeToggle.innerHTML =
+    selectedTheme === "light"
+      ? '<i class="fas fa-moon"></i>'
+      : '<i class="fas fa-sun"></i>';
+
+  themeToggle.setAttribute(
+    "aria-label",
+    selectedTheme === "light"
+      ? "Switch to dark theme"
+      : "Switch to light theme"
+  );
+
+  try {
+    localStorage.setItem("examPilotTheme", selectedTheme);
+  } catch (error) {
+    console.warn("Theme preference could not be saved.", error);
+  }
+
 }
 
-applyTheme(localStorage.getItem("examPilotTheme") || "dark");
+let savedTheme = "dark";
+
+try {
+  savedTheme = localStorage.getItem("examPilotTheme") || "dark";
+} catch (error) {
+  console.warn("Theme storage unavailable.");
+}
+
+applyTheme(savedTheme);
 
 themeToggle.addEventListener("click", () => {
+
   applyTheme(
-    document.body.classList.contains("light") ? "dark" : "light"
+    document.body.classList.contains("light")
+      ? "dark"
+      : "light"
   );
+
 });
 
 
-/* =====================================
-   NAVIGATION MENU
-===================================== */
-
-const menuToggle = document.getElementById("menuToggle");
-const navDrawer = document.getElementById("navDrawer");
-const drawerOverlay = document.getElementById("drawerOverlay");
+/* =========================================
+   NAVIGATION DRAWER
+========================================= */
 
 function closeMenu() {
+
   navDrawer.classList.remove("open");
+
   drawerOverlay.classList.remove("show");
+
   menuToggle.setAttribute("aria-expanded", "false");
+
   menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+
+}
+
+function openMenu() {
+
+  navDrawer.classList.add("open");
+
+  drawerOverlay.classList.add("show");
+
+  menuToggle.setAttribute("aria-expanded", "true");
+
+  menuToggle.innerHTML = '<i class="fas fa-times"></i>';
+
 }
 
 menuToggle.addEventListener("click", () => {
-  const isOpen = navDrawer.classList.contains("open");
 
-  if (isOpen) {
-    closeMenu();
-  } else {
-    navDrawer.classList.add("open");
-    drawerOverlay.classList.add("show");
-    menuToggle.setAttribute("aria-expanded", "true");
-    menuToggle.innerHTML = '<i class="fas fa-times"></i>';
-  }
+  navDrawer.classList.contains("open")
+    ? closeMenu()
+    : openMenu();
+
 });
 
 drawerOverlay.addEventListener("click", closeMenu);
 
 document.querySelectorAll(".nav-link").forEach(link => {
+
   link.addEventListener("click", closeMenu);
+
 });
 
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeMenu();
+
+  if (event.key === "Escape") {
+    closeMenu();
+  }
+
 });
 
 
-/* =====================================
-   JAMB SUBJECT DATABASE
-===================================== */
+/* =========================================
+   SUBJECT DATABASE
+========================================= */
 
 const defaultSubjects = [
-  { name: "Use of English", icon: "fa-language" },
-  { name: "Mathematics", icon: "fa-calculator" },
-  { name: "Physics", icon: "fa-atom" },
-  { name: "Chemistry", icon: "fa-flask" },
-  { name: "Biology", icon: "fa-dna" },
-  { name: "Agricultural Science", icon: "fa-seedling" },
-  { name: "Economics", icon: "fa-chart-line" },
-  { name: "Government", icon: "fa-landmark" },
-  { name: "Literature in English", icon: "fa-book-open" },
-  { name: "Commerce", icon: "fa-store" },
-  { name: "Accounting", icon: "fa-file-invoice-dollar" },
-  { name: "Geography", icon: "fa-earth-africa" },
-  { name: "Christian Religious Studies", icon: "fa-cross" },
-  { name: "Islamic Religious Studies", icon: "fa-moon" },
-  { name: "History", icon: "fa-monument" },
-  { name: "Civic Education", icon: "fa-people-group" },
-  { name: "Computer Studies", icon: "fa-computer" },
-  { name: "Fine Arts", icon: "fa-palette" },
-  { name: "French", icon: "fa-language" },
-  { name: "Hausa", icon: "fa-comments" },
-  { name: "Igbo", icon: "fa-comments" },
-  { name: "Yoruba", icon: "fa-comments" },
-  { name: "Arabic", icon: "fa-language" },
-  { name: "Home Economics", icon: "fa-house" },
-  { name: "Technical Drawing", icon: "fa-ruler-combined" },
-  { name: "Music", icon: "fa-music" },
-  { name: "Insurance", icon: "fa-shield-halved" },
-  { name: "Office Practice", icon: "fa-briefcase" }
+
+  { name:"Use of English", icon:"fa-language" },
+
+  { name:"Mathematics", icon:"fa-calculator" },
+
+  { name:"Physics", icon:"fa-atom" },
+
+  { name:"Chemistry", icon:"fa-flask" },
+
+  { name:"Biology", icon:"fa-dna" },
+
+  { name:"Agricultural Science", icon:"fa-seedling" },
+
+  { name:"Economics", icon:"fa-chart-line" },
+
+  { name:"Government", icon:"fa-landmark" },
+
+  { name:"Literature in English", icon:"fa-book-open" },
+
+  { name:"Commerce", icon:"fa-store" },
+
+  { name:"Accounting", icon:"fa-file-invoice-dollar" },
+
+  { name:"Geography", icon:"fa-earth-africa" },
+
+  { name:"Christian Religious Studies", icon:"fa-cross" },
+
+  { name:"Islamic Religious Studies", icon:"fa-moon" },
+
+  { name:"History", icon:"fa-monument" },
+
+  { name:"Civic Education", icon:"fa-people-group" },
+
+  { name:"Computer Studies", icon:"fa-computer" },
+
+  { name:"Fine Arts", icon:"fa-palette" },
+
+  { name:"French", icon:"fa-language" },
+
+  { name:"Hausa", icon:"fa-comments" },
+
+  { name:"Igbo", icon:"fa-comments" },
+
+  { name:"Yoruba", icon:"fa-comments" },
+
+  { name:"Arabic", icon:"fa-language" },
+
+  { name:"Home Economics", icon:"fa-house" },
+
+  { name:"Technical Drawing", icon:"fa-ruler-combined" },
+
+  { name:"Music", icon:"fa-music" },
+
+  { name:"Insurance", icon:"fa-shield-halved" },
+
+  { name:"Office Practice", icon:"fa-briefcase" }
+
 ];
 
 let subjects = [...defaultSubjects];
+
 let allMaterials = [];
+
 let catalogueLoaded = false;
+
 let selectedSubject = "";
 
 
-/* =====================================
-   SAFE HELPERS
-===================================== */
+/* =========================================
+   SAFE HELPER FUNCTIONS
+========================================= */
 
 function escapeHTML(value) {
+
   return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
+
+    "&":"&amp;",
+
+    "<":"&lt;",
+
+    ">":"&gt;",
+
+    '"':"&quot;",
+
+    "'":"&#39;"
+
   })[char]);
+
 }
 
+
 function normalise(value) {
+
   return String(value || "")
     .toLowerCase()
     .replace(/&/g, "and")
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
+
 }
 
+
 function getMaterialId(material) {
+
   return String(
     material.id ||
     material.file ||
@@ -957,102 +1262,188 @@ function getMaterialId(material) {
     material.title ||
     ""
   );
+
 }
+
 
 function getFavourites() {
+
   try {
-    return JSON.parse(
+
+    const result = JSON.parse(
       localStorage.getItem("examPilotFavourites") || "[]"
     );
-  } catch {
+
+    return Array.isArray(result)
+      ? result.map(String)
+      : [];
+
+  } catch (error) {
+
     return [];
+
   }
+
 }
+
 
 function saveFavourites(items) {
-  localStorage.setItem(
-    "examPilotFavourites",
-    JSON.stringify(items)
-  );
+
+  try {
+
+    localStorage.setItem(
+      "examPilotFavourites",
+      JSON.stringify(items)
+    );
+
+  } catch (error) {
+
+    showStatusMessage(
+      "Unable to save favourites. Please check your browser storage.",
+      true
+    );
+
+  }
+
 }
 
-function showStatusMessage(message) {
-  const banner = document.getElementById("statusBanner");
-  const text = document.getElementById("statusBannerText");
-  text.textContent = message;
-  banner.classList.add("show");
+
+function showStatusMessage(message, isError = false) {
+
+  statusBannerText.textContent = message;
+
+  statusBanner.classList.add("show");
+
+  statusBanner.classList.toggle("error", isError);
+
 }
+
 
 function hideStatusMessage() {
-  const banner = document.getElementById("statusBanner");
-  banner.classList.remove("show");
+
+  statusBanner.classList.remove("show", "error");
+
 }
 
 
-/* =====================================
-   MATERIAL FILTERING & COUNTS
-===================================== */
+/* =========================================
+   CENTRAL CATALOGUE
+========================================= */
 
 function getStudyNotes() {
+
   return allMaterials.filter(material => {
+
     const category = normalise(material.category);
-    return category === "study notes" || category === "notes";
+
+    return (
+      category === "study notes" ||
+      category === "notes"
+    );
+
   });
+
 }
+
 
 function getSubjectNoteCount(subjectName) {
-  return getStudyNotes().filter(
-    material => normalise(material.subject) === normalise(subjectName)
-  ).length;
+
+  return getStudyNotes().filter(material => {
+
+    return (
+      normalise(material.subject) === normalise(subjectName) &&
+      isAvailable(material)
+    );
+
+  }).length;
+
 }
 
 
-/* =====================================
-   SUBJECT GRID
-===================================== */
+/* Check that a material has a usable PDF. */
 
-const subjectGrid = document.getElementById("subjectGrid");
-const subjectSearch = document.getElementById("subjectSearch");
+function isAvailable(material) {
 
-function renderSubjects() {
-  const query = normalise(subjectSearch.value);
+  if (!material) return false;
 
-  const filtered = subjects.filter(subject =>
-    normalise(subject.name).includes(query)
+  const status = normalise(material.status);
+
+  if (
+    status === "placeholder" ||
+    status === "unavailable" ||
+    status === "coming soon"
+  ) {
+    return false;
+  }
+
+  const file = material.file || material.pdf;
+
+  return (
+    typeof file === "string" &&
+    /\.pdf(?:[?#].*)?$/i.test(file)
   );
 
-  document.getElementById("subjectCount").textContent =
+}
+
+
+/* =========================================
+   SUBJECT GRID
+========================================= */
+
+function renderSubjects() {
+
+  const query = normalise(subjectSearch.value);
+
+  const filtered = subjects.filter(subject => {
+
+    return normalise(subject.name).includes(query);
+
+  });
+
+  subjectCount.textContent =
     `${filtered.length} subject${filtered.length === 1 ? "" : "s"} displayed.`;
 
   if (!filtered.length) {
+
     subjectGrid.innerHTML = `
       <div class="empty-state">
+
         <i class="fas fa-search"></i>
+
         No matching subject found.
+
       </div>
     `;
+
     return;
+
   }
 
   subjectGrid.innerHTML = filtered.map(subject => {
+
     const count = getSubjectNoteCount(subject.name);
+
     const metaText = !catalogueLoaded
       ? "Explore study materials"
       : count === 0
-        ? "No study notes yet"
+        ? "No published notes yet"
         : `${count} study note${count === 1 ? "" : "s"} available`;
 
+    const selected =
+      normalise(selectedSubject) === normalise(subject.name);
+
     return `
+
       <button
-        class="subject-card ${
-          normalise(selectedSubject) === normalise(subject.name)
-            ? "selected"
-            : ""
-        }"
-        data-subject="${escapeHTML(subject.name)}">
+        type="button"
+        class="subject-card ${selected ? "selected" : ""}"
+        data-subject="${escapeHTML(subject.name)}"
+        aria-pressed="${selected}">
 
         <div class="subject-icon">
+
           <i class="fas ${subject.icon}"></i>
+
         </div>
 
         <h3>${escapeHTML(subject.name)}</h3>
@@ -1060,238 +1451,409 @@ function renderSubjects() {
         <p>${escapeHTML(metaText)}</p>
 
       </button>
+
     `;
+
   }).join("");
 
   subjectGrid.querySelectorAll(".subject-card").forEach(card => {
+
     card.addEventListener("click", () => {
+
       selectSubject(card.dataset.subject);
+
     });
+
   });
+
 }
 
 subjectSearch.addEventListener("input", renderSubjects);
 
 
-/* =====================================
+/* =========================================
    SUBJECT SELECTION
-===================================== */
-
-const selectedPanel = document.getElementById("selectedPanel");
-const selectedSubjectName = document.getElementById("selectedSubjectName");
-const selectedSubjectDescription = document.getElementById("selectedSubjectDescription");
-const notesGrid = document.getElementById("notesGrid");
-const noteSearch = document.getElementById("noteSearch");
+========================================= */
 
 function selectSubject(subjectName, shouldScroll = true) {
-  selectedSubject = subjectName;
+
+  const matchedSubject = subjects.find(subject => {
+
+    return normalise(subject.name) === normalise(subjectName);
+
+  });
+
+  if (!matchedSubject) {
+
+    showStatusMessage("The selected subject could not be found.", true);
+
+    return;
+
+  }
+
+  selectedSubject = matchedSubject.name;
+
   hideStatusMessage();
 
-  selectedSubjectName.textContent = subjectName;
+  selectedSubjectName.textContent = selectedSubject;
+
   selectedSubjectDescription.textContent =
-    "Study notes and learning materials for " + subjectName;
+    `Free study notes and learning materials for ${selectedSubject}.`;
 
   selectedPanel.classList.add("show");
 
   noteSearch.value = "";
 
   renderSubjects();
+
   renderNotes();
 
   if (shouldScroll) {
+
     selectedPanel.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
+
+      behavior:"smooth",
+
+      block:"start"
+
     });
+
   }
+
 }
 
+
 document.getElementById("clearSubject").addEventListener("click", () => {
+
   selectedSubject = "";
+
   hideStatusMessage();
+
   selectedPanel.classList.remove("show");
+
+  noteSearch.value = "";
+
   renderSubjects();
 
   document.getElementById("subjectsSection").scrollIntoView({
-    behavior: "smooth"
+
+    behavior:"smooth"
+
   });
+
 });
+
 
 noteSearch.addEventListener("input", renderNotes);
 
 
-/* =====================================
+/* =========================================
    NOTES RENDERING
-===================================== */
+========================================= */
 
 function renderNotes() {
+
   if (!selectedSubject) return;
 
   const query = normalise(noteSearch.value);
 
   const notes = getStudyNotes().filter(material => {
+
     const sameSubject =
       normalise(material.subject) === normalise(selectedSubject);
 
+    const available = isAvailable(material);
+
     const searchable = normalise([
+
       material.title,
+
       material.description,
+
       material.year,
+
       ...(Array.isArray(material.tags) ? material.tags : [])
+
     ].join(" "));
 
-    return sameSubject && (!query || searchable.includes(query));
+    return (
+      sameSubject &&
+      available &&
+      (!query || searchable.includes(query))
+    );
+
   });
 
   if (!notes.length) {
+
     notesGrid.innerHTML = `
+
       <div class="empty-state">
+
         <i class="fas fa-folder-open"></i>
+
         ${
           catalogueLoaded
-            ? "No matching study notes found for this subject."
-            : "The library catalogue could not be loaded. Please check that catalog.json is available."
+            ? "No published study notes match your search for this subject. Please check again later."
+            : "The library catalogue could not be loaded. Please check catalog.json."
         }
+
       </div>
+
     `;
+
     return;
+
   }
 
-  notesGrid.innerHTML = notes.map(material => {
+  notesGrid.replaceChildren();
+
+  notes.forEach(material => {
+
     const id = getMaterialId(material);
+
     const saved = getFavourites().includes(id);
-    const isPlaceholder = normalise(material.status) === "placeholder";
 
-    return `
-      <article class="note-card">
+    const card = document.createElement("article");
 
-        <div class="note-top">
-          <div class="pdf-icon">
-            <i class="fas fa-file-pdf"></i>
-          </div>
+    card.className = "note-card";
 
-          <div class="note-top-right">
-            <span class="status-pill ${isPlaceholder ? "placeholder" : "ready"}">
-              ${isPlaceholder ? "Coming Soon" : "Ready"}
-            </span>
+    const year = material.year
+      ? ` • ${escapeHTML(material.year)}`
+      : "";
 
-            <button
-              class="favourite-btn ${saved ? "saved" : ""}"
-              data-favourite="${encodeURIComponent(id)}"
-              aria-label="Toggle favourite">
+    card.innerHTML = `
 
-              <i class="${saved ? "fas" : "far"} fa-star"></i>
-            </button>
-          </div>
+      <div class="note-top">
+
+        <div class="pdf-icon">
+
+          <i class="fas fa-file-pdf"></i>
+
         </div>
 
-        <h3>${escapeHTML(material.title || "Untitled Study Note")}</h3>
+        <div class="note-top-right">
 
-        <p>${escapeHTML(material.description || "Study material for " + selectedSubject)}</p>
-
-        <div class="note-footer">
-          <span class="note-tag">
-            ${escapeHTML(selectedSubject)}${material.year ? " • " + escapeHTML(material.year) : ""}
+          <span class="status-pill ready">
+            Available
           </span>
 
           <button
-            class="read-btn"
-            data-open="${encodeURIComponent(id)}">
+            class="favourite-btn ${saved ? "saved" : ""}"
+            type="button"
+            data-action="favourite"
+            aria-label="${saved ? "Remove from favourites" : "Add to favourites"}"
+            aria-pressed="${saved}">
 
-            READ NOTE <i class="fas fa-arrow-right"></i>
+            <i class="${saved ? "fas" : "far"} fa-star"></i>
+
           </button>
+
         </div>
 
-      </article>
+      </div>
+
+      <h3>${escapeHTML(material.title || "Untitled Study Note")}</h3>
+
+      <p>
+        ${escapeHTML(
+          material.description ||
+          "Study material for " + selectedSubject
+        )}
+      </p>
+
+      <div class="note-footer">
+
+        <span class="note-tag">
+
+          ${escapeHTML(selectedSubject)}${year}
+
+        </span>
+
+        <button
+          class="read-btn"
+          type="button"
+          data-action="open">
+
+          READ NOTE <i class="fas fa-arrow-right"></i>
+
+        </button>
+
+      </div>
+
     `;
-  }).join("");
 
-  notesGrid.querySelectorAll("[data-favourite]").forEach(button => {
-    button.addEventListener("click", () => {
-      toggleFavourite(button.dataset.favourite);
-    });
+    card.querySelector('[data-action="favourite"]')
+      .addEventListener("click", () => {
+
+        toggleFavourite(id);
+
+      });
+
+    card.querySelector('[data-action="open"]')
+      .addEventListener("click", () => {
+
+        openMaterial(id);
+
+      });
+
+    notesGrid.appendChild(card);
+
   });
 
-  notesGrid.querySelectorAll("[data-open]").forEach(button => {
-    button.addEventListener("click", () => {
-      openMaterial(button.dataset.open);
-    });
-  });
 }
 
 
-/* =====================================
+/* =========================================
    FAVOURITES
-===================================== */
+========================================= */
 
-function toggleFavourite(encodedId) {
-  const id = decodeURIComponent(encodedId);
+function toggleFavourite(id) {
 
   let favourites = getFavourites();
 
   if (favourites.includes(id)) {
+
     favourites = favourites.filter(item => item !== id);
+
+    showStatusMessage("Study note removed from your favourites.");
+
   } else {
+
     favourites.push(id);
+
+    showStatusMessage("Study note added to your favourites.");
+
   }
 
   saveFavourites(favourites);
+
   renderNotes();
+
 }
 
 
-/* =====================================
+/* =========================================
    OPEN PDF READER
-===================================== */
+========================================= */
 
-function openMaterial(encodedId) {
-  const id = decodeURIComponent(encodedId);
+function openMaterial(id) {
 
-  const material = allMaterials.find(item =>
-    getMaterialId(item) === id
-  );
+  const material = allMaterials.find(item => {
+
+    return getMaterialId(item) === String(id);
+
+  });
 
   if (!material) {
-    showStatusMessage("This study material could not be found in catalog.json.");
+
+    showStatusMessage(
+      "This study material could not be found in catalog.json.",
+      true
+    );
+
     return;
+
+  }
+
+  if (!isAvailable(material)) {
+
+    showStatusMessage(
+      "This study material is not currently available.",
+      true
+    );
+
+    return;
+
   }
 
   window.location.href =
     "reader.html?id=" + encodeURIComponent(id);
+
 }
 
 
-/* =====================================
-   LOAD CENTRAL CATALOGUE
-===================================== */
+/* =========================================
+   SUBJECTS FROM CENTRAL CATALOGUE
+========================================= */
 
 function mergeSubjectsFromCatalog(catalogSubjects) {
-  if (!Array.isArray(catalogSubjects) || !catalogSubjects.length) return;
+
+  if (
+    !Array.isArray(catalogSubjects) ||
+    !catalogSubjects.length
+  ) {
+    return;
+  }
 
   const iconMap = new Map(
-    defaultSubjects.map(item => [normalise(item.name), item.icon])
+
+    defaultSubjects.map(subject => [
+
+      normalise(subject.name),
+
+      subject.icon
+
+    ])
+
   );
 
-  subjects = catalogSubjects.map(name => ({
-    name: String(name),
-    icon: iconMap.get(normalise(name)) || "fa-book"
+  const validSubjects = catalogSubjects
+
+    .filter(name => typeof name === "string" && name.trim())
+
+    .map(name => name.trim());
+
+  if (!validSubjects.length) return;
+
+  subjects = validSubjects.map(name => ({
+
+    name,
+
+    icon:iconMap.get(normalise(name)) || "fa-book"
+
   }));
+
 }
 
+
+/* =========================================
+   LOAD CENTRAL CATALOGUE
+========================================= */
+
 async function loadCatalogue() {
+
   try {
+
     const response = await fetch("catalog.json", {
-      cache: "no-cache"
+
+      cache:"no-cache"
+
     });
 
     if (!response.ok) {
-      throw new Error("Catalogue not found.");
+
+      throw new Error(
+        `Catalogue request failed: ${response.status}`
+      );
+
     }
 
     const data = await response.json();
 
-    if (!Array.isArray(data) && Array.isArray(data.subjects)) {
+    if (!data || typeof data !== "object") {
+
+      throw new Error("Invalid catalogue format.");
+
+    }
+
+    if (
+      !Array.isArray(data) &&
+      Array.isArray(data.subjects)
+    ) {
+
       mergeSubjectsFromCatalog(data.subjects);
+
     }
 
     allMaterials = Array.isArray(data)
@@ -1301,37 +1863,86 @@ async function loadCatalogue() {
         : [];
 
     catalogueLoaded = true;
+
     renderSubjects();
 
-    const params = new URLSearchParams(window.location.search);
+    /* Support subject links from other pages. */
+
+    const params = new URLSearchParams(
+      window.location.search
+    );
+
     const querySubject = params.get("subject");
-    if (querySubject && !selectedSubject) {
-      const matched = subjects.find(
-        s => normalise(s.name) === normalise(querySubject)
-      );
+
+    if (querySubject) {
+
+      const matched = subjects.find(subject => {
+
+        return (
+          normalise(subject.name) ===
+          normalise(querySubject)
+        );
+
+      });
+
       if (matched) {
+
         selectSubject(matched.name, false);
-        return;
+
       }
+
     }
 
-    if (selectedSubject) renderNotes();
+    if (selectedSubject) {
+
+      renderNotes();
+
+    }
+
+    console.log(
+      "Exam Pilot Study Notes loaded successfully.",
+      {
+        subjects:subjects.length,
+        materials:allMaterials.length,
+        publishedNotes:getStudyNotes().filter(isAvailable).length
+      }
+    );
 
   } catch (error) {
-    console.warn("Study notes catalogue:", error);
+
+    console.error(
+      "Exam Pilot catalogue loading error:",
+      error
+    );
 
     catalogueLoaded = false;
+
     allMaterials = [];
+
     renderSubjects();
+
+    if (selectedSubject) {
+
+      renderNotes();
+
+    }
+
+    showStatusMessage(
+      "Unable to load catalog.json. Please check that the file exists in your repository and is accessible.",
+      true
+    );
+
   }
+
 }
 
 
-/* =====================================
-   INITIALISE PAGE
-===================================== */
+/* =========================================
+   INITIALISE
+========================================= */
 
 renderSubjects();
+
 loadCatalogue();
 
 </script>
