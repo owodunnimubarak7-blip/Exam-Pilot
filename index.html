@@ -1,49 +1,73 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-NG">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#06183c">
+<meta name="color-scheme" content="light">
 
-<title>Exam Pilot – Free JAMB, WAEC & NECO CBT Practice</title>
+<title>Exam Pilot | Free JAMB, WAEC &amp; NECO CBT Practice</title>
 
-<meta name="description" content="Exam Pilot is a free Nigerian exam preparation platform offering JAMB, WAEC and NECO practice questions, online CBT examinations, study notes and learning resources.">
-
-<meta name="keywords" content="Exam Pilot, Exam Pilo, JAMB practice, free JAMB questions, WAEC practice, NECO practice, free CBT, JAMB CBT Nigeria, study notes">
+<meta name="description" content="Prepare for JAMB, WAEC and NECO with Exam Pilot. Access free Nigerian exam practice questions, online CBT tests, study notes, learning resources and progress tracking.">
 
 <meta name="author" content="Exam Pilot">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
 <link rel="canonical" href="https://owodunnimubarak7-blip.github.io/Exam-Pilot/">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Exam Pilot – Free JAMB, WAEC & NECO CBT Practice">
-<meta property="og:description" content="Prepare for JAMB, WAEC and NECO with free practice questions, CBT examinations and study resources on Exam Pilot.">
+<meta property="og:locale" content="en_NG">
+<meta property="og:title" content="Exam Pilot | Free JAMB, WAEC &amp; NECO CBT Practice">
+<meta property="og:description" content="Study smarter with free JAMB, WAEC and NECO practice questions, CBT examinations and study resources on Exam Pilot.">
 <meta property="og:url" content="https://owodunnimubarak7-blip.github.io/Exam-Pilot/">
 <meta property="og:site_name" content="Exam Pilot">
 
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Exam Pilot – Free Exam Preparation">
-<meta name="twitter:description" content="Free JAMB, WAEC and NECO practice questions and CBT preparation.">
+<meta name="twitter:title" content="Exam Pilot | Free Exam Preparation">
+<meta name="twitter:description" content="Free JAMB, WAEC and NECO practice questions, CBT examinations and study resources for Nigerian students.">
 
 <!-- GOOGLE SEARCH CONSOLE VERIFICATION -->
 <meta name="google-site-verification" content="1doyGg58vWDB63OnwXSzxvwwUUJ8kNNR79OKxCnPeAU">
 
-<!-- EDUCATIONAL WEBSITE STRUCTURED DATA -->
+<!-- PERFORMANCE -->
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://www.gstatic.com">
+
+<!-- WEBSITE STRUCTURED DATA -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "Exam Pilot",
-  "alternateName": ["Exam Pilo", "Exam Pilot Nigeria"],
   "url": "https://owodunnimubarak7-blip.github.io/Exam-Pilot/",
-  "description": "Free JAMB, WAEC and NECO examination preparation platform offering practice questions, CBT examinations and study resources.",
+  "description": "A free Nigerian examination preparation platform providing JAMB, WAEC and NECO practice questions, online CBT examinations, study notes and educational resources.",
   "inLanguage": "en-NG",
+  "isAccessibleForFree": true,
   "audience": {
     "@type": "EducationalAudience",
     "educationalRole": "student"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Exam Pilot",
+    "url": "https://owodunnimubarak7-blip.github.io/Exam-Pilot/"
   }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Exam Pilot - Free JAMB, WAEC and NECO Preparation",
+  "url": "https://owodunnimubarak7-blip.github.io/Exam-Pilot/",
+  "description": "Free online examination preparation, practice questions, CBT tests and study resources for Nigerian students.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Exam Pilot",
+    "url": "https://owodunnimubarak7-blip.github.io/Exam-Pilot/"
+  },
+  "inLanguage": "en-NG"
 }
 </script>
 
@@ -63,7 +87,11 @@
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+
+html{
+scroll-behavior:smooth;
+scroll-padding-top:20px
+}
 
 body{
 min-height:100vh;
@@ -71,19 +99,26 @@ background:var(--page);
 color:var(--ink);
 font-family:Inter,"Segoe UI",Arial,sans-serif;
 padding-bottom:84px;
+-webkit-font-smoothing:antialiased;
 }
 
-/* PUBLIC HOMEPAGE:
-   Do not hide this page while Firebase loads. */
+button{
+font:inherit;
+border:0;
+cursor:pointer
+}
 
-button{font:inherit;border:0;cursor:pointer}
-
-button:focus-visible{
+button:focus-visible,
+.brand:focus-visible{
 outline:3px solid #f2b91b;
 outline-offset:3px
 }
 
-.app{max-width:1120px;margin:auto;overflow-x:clip}
+.app{
+max-width:1120px;
+margin:auto;
+overflow-x:clip
+}
 
 /* HEADER */
 
@@ -103,7 +138,8 @@ display:flex;
 align-items:center;
 gap:15px;
 cursor:pointer;
-color:inherit
+color:inherit;
+text-decoration:none
 }
 
 .brand-mark{
@@ -114,7 +150,10 @@ place-items:center;
 flex:none
 }
 
-.brand-mark svg{width:100%;height:100%}
+.brand-mark svg{
+width:100%;
+height:100%
+}
 
 .brand h1{
 font-size:clamp(24px,3.2vw,39px);
@@ -166,7 +205,12 @@ color:#0b214b
 }
 
 .profile-icon svg{width:21px;height:21px}
-.profile small{display:block;color:#c6d4ed;font-size:11px}
+
+.profile small{
+display:block;
+color:#c6d4ed;
+font-size:11px
+}
 
 .profile strong{
 font-size:14px;
@@ -176,7 +220,11 @@ text-overflow:ellipsis;
 white-space:nowrap
 }
 
-.chevron{font-size:18px;margin-left:5px;color:#dce8ff}
+.chevron{
+font-size:18px;
+margin-left:5px;
+color:#dce8ff
+}
 
 .notification{
 width:43px;
@@ -188,7 +236,10 @@ display:grid;
 place-items:center
 }
 
-.notification svg{width:21px;height:21px}
+.notification svg{
+width:21px;
+height:21px
+}
 
 /* HERO */
 
@@ -270,8 +321,16 @@ box-shadow:0 7px 22px rgba(0,201,142,.2);
 transition:transform .2s,filter .2s
 }
 
-.primary-btn:hover{transform:translateY(-3px);filter:brightness(1.05)}
-.primary-btn svg{width:19px;height:19px;fill:currentColor}
+.primary-btn:hover{
+transform:translateY(-3px);
+filter:brightness(1.05)
+}
+
+.primary-btn svg{
+width:19px;
+height:19px;
+fill:currentColor
+}
 
 /* HERO ILLUSTRATION */
 
@@ -391,7 +450,9 @@ background:#f3b51b
 
 /* MAIN CONTENT */
 
-.content{padding:28px 30px 24px}
+.content{
+padding:28px 30px 24px
+}
 
 .exam-panel{
 background:#fff;
@@ -402,7 +463,8 @@ box-shadow:var(--shadow);
 margin-bottom:30px
 }
 
-.panel-heading,.section-heading{
+.panel-heading,
+.section-heading{
 display:flex;
 align-items:center;
 justify-content:space-between;
@@ -410,10 +472,20 @@ gap:12px;
 margin-bottom:19px
 }
 
-.heading-left{display:flex;align-items:center;gap:14px}
-.heading-icon{width:34px;height:34px;color:#155de0}
+.heading-left{
+display:flex;
+align-items:center;
+gap:14px
+}
 
-.panel-heading h3,.section-heading h3{
+.heading-icon{
+width:34px;
+height:34px;
+color:#155de0
+}
+
+.panel-heading h3,
+.section-heading h3{
 font-size:clamp(20px,2.6vw,28px);
 font-weight:850;
 letter-spacing:-.5px
@@ -449,10 +521,25 @@ color:var(--ink);
 padding:14px
 }
 
-.exam-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.exam-card.jamb{background:#e1fbf2;border-color:#80dfc1}
-.exam-card.waec{background:#e5f0ff;border-color:#a2c6fa}
-.exam-card.neco{background:#f0eaff;border-color:#c7b5f0}
+.exam-card:hover{
+transform:translateY(-4px);
+box-shadow:var(--shadow)
+}
+
+.exam-card.jamb{
+background:#e1fbf2;
+border-color:#80dfc1
+}
+
+.exam-card.waec{
+background:#e5f0ff;
+border-color:#a2c6fa
+}
+
+.exam-card.neco{
+background:#f0eaff;
+border-color:#c7b5f0
+}
 
 .exam-logo{
 width:112px;
@@ -492,8 +579,17 @@ border-color:#7548dc;
 color:#7548dc
 }
 
-.exam-card strong{font-size:25px;font-weight:900}
-.exam-card small{font-size:15px;color:#34435e;font-weight:700;margin-top:-8px}
+.exam-card strong{
+font-size:25px;
+font-weight:900
+}
+
+.exam-card small{
+font-size:15px;
+color:#34435e;
+font-weight:700;
+margin-top:-8px
+}
 
 /* QUICK ACCESS */
 
@@ -507,7 +603,11 @@ align-items:center;
 gap:12px
 }
 
-.section-heading h3 svg{width:30px;height:30px;color:#1559d8}
+.section-heading h3 svg{
+width:30px;
+height:30px;
+color:#1559d8
+}
 
 .section-link{
 background:none;
@@ -539,12 +639,26 @@ box-shadow:0 3px 10px rgba(21,51,93,.06);
 transition:transform .2s,border-color .2s
 }
 
-.quick-card:hover{transform:translateY(-4px);border-color:#9bbcf3}
-.quick-icon{width:38px;height:38px;color:#1766e8}
+.quick-card:hover{
+transform:translateY(-4px);
+border-color:#9bbcf3
+}
+
+.quick-icon{
+width:38px;
+height:38px;
+color:#1766e8
+}
+
 .quick-card:nth-child(2) .quick-icon{color:#7548dc}
 .quick-card:nth-child(3) .quick-icon{color:#08a96f}
 .quick-card:nth-child(4) .quick-icon{color:#10294b}
-.quick-card strong{font-size:13px;text-align:center;line-height:1.2}
+
+.quick-card strong{
+font-size:13px;
+text-align:center;
+line-height:1.2
+}
 
 /* MOTIVATION */
 
@@ -559,8 +673,18 @@ padding:20px 25px;
 margin-bottom:10px
 }
 
-.trophy-art{width:112px;height:90px;flex:none;color:#d99b00}
-.trophy-art svg{width:100%;height:100%}
+.trophy-art{
+width:112px;
+height:90px;
+flex:none;
+color:#d99b00
+}
+
+.trophy-art svg{
+width:100%;
+height:100%
+}
+
 .motivation-copy{flex:1}
 
 .motivation h3{
@@ -587,7 +711,10 @@ align-items:center;
 gap:10px
 }
 
-.motivation-btn svg{width:17px;height:17px}
+.motivation-btn svg{
+width:17px;
+height:17px
+}
 
 /* FOOTER */
 
@@ -607,7 +734,8 @@ justify-content:center;
 gap:24px
 }
 
-.footer-line:before,.footer-line:after{
+.footer-line:before,
+.footer-line:after{
 content:"";
 height:1px;
 background:#526584;
@@ -640,11 +768,20 @@ flex-direction:column;
 align-items:center;
 gap:4px;
 font-size:10px;
-min-width:48px
+min-width:48px;
+text-decoration:none
 }
 
-.nav-item svg{width:22px;height:22px}
-.nav-item.active{color:#087f5b;font-weight:800}
+.nav-item svg{
+width:22px;
+height:22px
+}
+
+.nav-item.active{
+color:#087f5b;
+font-weight:800
+}
+
 .nav-item:hover{color:#087f5b}
 
 /* TOAST */
@@ -669,7 +806,10 @@ width:max-content;
 max-width:90%
 }
 
-.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.show{
+opacity:1;
+transform:translate(-50%,0)
+}
 
 /* TABLET AND DESKTOP */
 
@@ -683,70 +823,207 @@ max-width:90%
 
 @media(max-width:650px){
 
-.header{min-height:88px;padding:14px 17px}
+.header{
+min-height:88px;
+padding:14px 17px
+}
+
 .brand{gap:9px}
-.brand-mark{width:49px;height:46px}
+
+.brand-mark{
+width:49px;
+height:46px
+}
+
 .brand h1{font-size:22px}
-.brand small{font-size:8px;letter-spacing:1.5px;margin-top:6px}
 
-.profile{padding:7px 10px;gap:7px}
-.profile-icon{width:29px;height:29px}
+.brand small{
+font-size:8px;
+letter-spacing:1.5px;
+margin-top:6px
+}
+
+.profile{
+padding:7px 10px;
+gap:7px
+}
+
+.profile-icon{
+width:29px;
+height:29px
+}
+
 .profile small{display:none}
-.profile strong{font-size:11px;max-width:85px}
-.notification{width:36px;height:36px}
 
-.hero{min-height:340px;padding:30px 22px}
+.profile strong{
+font-size:11px;
+max-width:85px
+}
+
+.notification{
+width:36px;
+height:36px
+}
+
+.hero{
+min-height:340px;
+padding:30px 22px
+}
+
 .hero-content{max-width:70%}
-.hero h2{font-size:clamp(34px,8vw,47px);letter-spacing:-1.5px;margin-bottom:16px}
+
+.hero h2{
+font-size:clamp(34px,8vw,47px);
+letter-spacing:-1.5px;
+margin-bottom:16px
+}
+
 .hero p{font-size:14px}
 
-.hero-art{right:-4%;width:43%;opacity:.95}
+.hero-art{
+right:-4%;
+width:43%;
+opacity:.95
+}
+
 .book-stack{height:220px}
 .book{height:58px}
 .book.one{bottom:8px}
 .book.two{bottom:61px}
-.book.three{bottom:114px;height:68px;font-size:17px}
-.cap{transform:translateX(-50%) scale(.75) rotate(-4deg);top:-4px}
-.tassel{top:31px;right:15px;height:48px}
 
-.primary-btn{font-size:15px;padding:14px 19px;margin-top:21px;gap:9px}
+.book.three{
+bottom:114px;
+height:68px;
+font-size:17px
+}
+
+.cap{
+transform:translateX(-50%) scale(.75) rotate(-4deg);
+top:-4px
+}
+
+.tassel{
+top:31px;
+right:15px;
+height:48px
+}
+
+.primary-btn{
+font-size:15px;
+padding:14px 19px;
+margin-top:21px;
+gap:9px
+}
 
 .content{padding:20px 14px}
-.exam-panel{padding:17px 13px 16px;border-radius:18px;margin-bottom:23px}
+
+.exam-panel{
+padding:17px 13px 16px;
+border-radius:18px;
+margin-bottom:23px
+}
+
 .panel-heading{margin-bottom:14px}
 .heading-left{gap:8px}
-.heading-icon{width:27px;height:27px}
+
+.heading-icon{
+width:27px;
+height:27px
+}
+
 .panel-heading h3{font-size:19px}
-.heading-note{font-size:10px;padding:8px 10px}
+
+.heading-note{
+font-size:10px;
+padding:8px 10px
+}
 
 .exam-grid{gap:8px}
-.exam-card{min-height:145px;padding:8px 4px;gap:6px;border-radius:13px}
-.exam-logo{width:82px;height:82px}
+
+.exam-card{
+min-height:145px;
+padding:8px 4px;
+gap:6px;
+border-radius:13px
+}
+
+.exam-logo{
+width:82px;
+height:82px
+}
+
 .exam-card strong{font-size:19px}
 .exam-card small{font-size:11px}
 
 .quick-section{margin-bottom:20px}
 .section-heading{margin-bottom:12px}
+
 .section-heading h3{font-size:20px}
-.section-heading h3 svg{width:25px;height:25px}
+
+.section-heading h3 svg{
+width:25px;
+height:25px
+}
+
 .section-link{font-size:14px}
 
-.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.quick-card{min-height:105px;border-radius:14px;gap:8px}
-.quick-icon{width:31px;height:31px}
+.quick-grid{
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:9px
+}
+
+.quick-card{
+min-height:105px;
+border-radius:14px;
+gap:8px
+}
+
+.quick-icon{
+width:31px;
+height:31px
+}
+
 .quick-card strong{font-size:12px}
 
-.motivation{gap:12px;padding:15px 12px;border-radius:16px}
-.trophy-art{width:66px;height:65px}
+.motivation{
+gap:12px;
+padding:15px 12px;
+border-radius:16px
+}
+
+.trophy-art{
+width:66px;
+height:65px
+}
+
 .motivation h3{font-size:17px}
 .motivation p{font-size:12px}
-.motivation-btn{font-size:11px;padding:10px 11px;gap:5px}
 
-.footer{font-size:10px;padding:20px 12px}
+.motivation-btn{
+font-size:11px;
+padding:10px 11px;
+gap:5px
+}
+
+.footer{
+font-size:10px;
+padding:20px 12px
+}
+
 .footer-line{gap:10px}
+
 .bottom-nav{padding-top:8px}
-.nav-item{font-size:9px;min-width:43px}
-.nav-item svg{width:20px;height:20px}
+
+.nav-item{
+font-size:9px;
+min-width:43px
+}
+
+.nav-item svg{
+width:20px;
+height:20px
+}
+
 }
 
 /* SMALL MOBILE */
@@ -754,17 +1031,47 @@ max-width:90%
 @media(max-width:370px){
 
 .profile{padding:6px 8px}
+
 .profile .chevron{display:none}
+
 .hero{min-height:320px}
+
 .hero-content{max-width:76%}
+
 .hero h2{font-size:32px}
-.hero-art{right:-12%;opacity:.75}
+
+.hero-art{
+right:-12%;
+opacity:.75
+}
+
 .heading-note{display:none}
+
 .exam-card{min-height:132px}
-.exam-logo{width:70px;height:70px}
+
+.exam-logo{
+width:70px;
+height:70px
+}
+
 .exam-card strong{font-size:17px}
+
 .motivation-btn{padding:9px}
+
 .trophy-art{width:53px}
+
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media(prefers-reduced-motion:reduce){
+
+*{
+scroll-behavior:auto!important;
+transition:none!important;
+animation:none!important
+}
+
 }
 </style>
 </head>
@@ -777,7 +1084,9 @@ max-width:90%
 
 <header class="header">
 
-<div class="brand" onclick="go('home')" role="button" tabindex="0" aria-label="Exam Pilot home">
+<a class="brand"
+href="index.html"
+aria-label="Exam Pilot homepage">
 
 <div class="brand-mark" aria-hidden="true">
 <svg viewBox="0 0 80 70" fill="none">
@@ -793,17 +1102,29 @@ max-width:90%
 <small>PRACTICE. LEARN. EXCEL.</small>
 </div>
 
-</div>
+</a>
 
 <div class="header-right">
 
-<button type="button" class="notification" aria-label="Notifications" onclick="go('notifications')">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<button type="button"
+class="notification"
+aria-label="Notifications"
+onclick="go('notifications')">
+
+<svg viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2">
 <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>
 </svg>
+
 </button>
 
-<button type="button" class="profile" id="profileButton" onclick="openProfilePage()" aria-label="Sign in or open student profile">
+<button type="button"
+class="profile"
+id="profileButton"
+onclick="openProfilePage()"
+aria-label="Sign in or open student profile">
 
 <span class="profile-icon">
 <svg viewBox="0 0 24 24" fill="currentColor">
@@ -817,29 +1138,40 @@ max-width:90%
 <strong id="profileName">Sign In / Register</strong>
 </span>
 
-<span class="chevron">⌄</span>
+<span class="chevron" aria-hidden="true">⌄</span>
 
 </button>
 
 </div>
 </header>
 
-<!-- PUBLIC HERO -->
+<!-- HERO -->
 
-<section class="hero">
+<section class="hero"
+aria-labelledby="heroTitle">
 
 <div class="hero-content">
 
-<h2>Your Success<br>Starts <span>Here!</span></h2>
+<h2 id="heroTitle">
+Your Success<br>
+Starts <span>Here!</span>
+</h2>
 
-<p>Prepare for JAMB, WAEC and NECO with free practice questions, CBT examinations, study notes and learning resources.</p>
+<p>
+Prepare for JAMB, WAEC and NECO with free practice questions, CBT examinations, study notes and learning resources.
+</p>
 
-<button type="button" class="primary-btn" onclick="go('practice')">
-<svg viewBox="0 0 24 24">
+<button type="button"
+class="primary-btn"
+onclick="go('practice')">
+
+<svg viewBox="0 0 24 24" aria-hidden="true">
 <path d="M8 5v14l11-7z"/>
 </svg>
+
 Start Practice
 <span aria-hidden="true">›</span>
+
 </button>
 
 </div>
@@ -856,17 +1188,23 @@ Start Practice
 
 </section>
 
-<!-- MAIN -->
+<!-- MAIN CONTENT -->
 
 <main class="content">
 
-<section class="exam-panel" aria-labelledby="examTitle">
+<!-- EXAM SELECTION -->
+
+<section class="exam-panel"
+aria-labelledby="examTitle">
 
 <div class="panel-heading">
 
 <div class="heading-left">
 
-<svg class="heading-icon" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+<svg class="heading-icon"
+viewBox="0 0 32 32"
+fill="currentColor"
+aria-hidden="true">
 <path d="M3 11 16 4l13 7v3H3zm3 5h4v10H6zm8 0h4v10h-4zm8 0h4v10h-4zM3 28h26v2H3z"/>
 </svg>
 
@@ -880,17 +1218,22 @@ Start Practice
 
 <div class="exam-grid">
 
-<button type="button" class="exam-card jamb" onclick="chooseExam('JAMB')" aria-label="Choose JAMB UTME">
+<button type="button"
+class="exam-card jamb"
+onclick="chooseExam('JAMB')"
+aria-label="Choose JAMB UTME practice">
 
 <div class="exam-logo">
+
 <img
 src="https://support.jamb.gov.ng/logo.png"
 alt="JAMB emblem"
 loading="lazy"
 referrerpolicy="no-referrer"
-onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"
->
+onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+
 <span class="exam-logo-fallback">JAMB</span>
+
 </div>
 
 <strong>JAMB</strong>
@@ -898,34 +1241,44 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='grid';
 
 </button>
 
-<button type="button" class="exam-card waec" onclick="chooseExam('WAEC')" aria-label="Choose WAEC">
+<button type="button"
+class="exam-card waec"
+onclick="chooseExam('WAEC')"
+aria-label="Choose WAEC practice">
 
 <div class="exam-logo">
+
 <img
 src="https://waecinternational.org/timetable/images/logo.png"
 alt="WAEC emblem"
 loading="lazy"
 referrerpolicy="no-referrer"
-onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"
->
+onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+
 <span class="exam-logo-fallback">WAEC</span>
+
 </div>
 
 <strong>WAEC</strong>
 
 </button>
 
-<button type="button" class="exam-card neco" onclick="chooseExam('NECO')" aria-label="Choose NECO">
+<button type="button"
+class="exam-card neco"
+onclick="chooseExam('NECO')"
+aria-label="Choose NECO practice">
 
 <div class="exam-logo">
+
 <img
 src="https://d1jcea4y7xhp7l.cloudfront.net/2021/01/neco-timetable-novdec-e1457601333710.jpg"
-alt="NECO emblem"
+alt="NECO examination emblem"
 loading="lazy"
 referrerpolicy="no-referrer"
-onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"
->
+onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+
 <span class="exam-logo-fallback">NECO</span>
+
 </div>
 
 <strong>NECO</strong>
@@ -937,18 +1290,30 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='grid';
 
 <!-- QUICK ACCESS -->
 
-<section class="quick-section">
+<section class="quick-section"
+aria-labelledby="quickTitle">
 
 <div class="section-heading">
 
-<h3>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<h3 id="quickTitle">
+
+<svg viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2.5"
+stroke-linecap="round"
+stroke-linejoin="round"
+aria-hidden="true">
 <path d="M13 2 4 14h7l-1 8 10-13h-7l1-7Z"/>
 </svg>
+
 Quick Access
+
 </h3>
 
-<button type="button" class="section-link" onclick="go('more')">
+<button type="button"
+class="section-link"
+onclick="go('more')">
 More <span aria-hidden="true">›</span>
 </button>
 
@@ -956,37 +1321,89 @@ More <span aria-hidden="true">›</span>
 
 <div class="quick-grid">
 
-<button type="button" class="quick-card" onclick="go('notes')">
-<svg class="quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<button type="button"
+class="quick-card"
+onclick="go('notes')"
+aria-label="Open Study Library">
+
+<svg class="quick-icon"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="1.8"
+stroke-linecap="round"
+stroke-linejoin="round"
+aria-hidden="true">
 <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/>
 <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h8"/>
 </svg>
+
 <strong>Study Library</strong>
+
 </button>
 
-<button type="button" class="quick-card" onclick="go('analytics')">
-<svg class="quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<button type="button"
+class="quick-card"
+onclick="go('analytics')"
+aria-label="Track your examination progress">
+
+<svg class="quick-icon"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="1.8"
+stroke-linecap="round"
+stroke-linejoin="round"
+aria-hidden="true">
 <path d="M3 3v18h18"/>
 <path d="m7 14 4-4 3 2 6-7"/>
 <path d="M16 5h4v4"/>
 </svg>
+
 <strong>Track Progress</strong>
+
 </button>
 
-<button type="button" class="quick-card" onclick="go('settings')">
-<svg class="quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<button type="button"
+class="quick-card"
+onclick="go('settings')"
+aria-label="Open settings">
+
+<svg class="quick-icon"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="1.8"
+stroke-linecap="round"
+stroke-linejoin="round"
+aria-hidden="true">
 <circle cx="12" cy="12" r="3"/>
 <path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z" transform="translate(-1 -1)"/>
 </svg>
+
 <strong>Settings</strong>
+
 </button>
 
-<button type="button" class="quick-card" onclick="go('help')">
-<svg class="quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<button type="button"
+class="quick-card"
+onclick="go('help')"
+aria-label="Open help and frequently asked questions">
+
+<svg class="quick-icon"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="1.8"
+stroke-linecap="round"
+stroke-linejoin="round"
+aria-hidden="true">
 <circle cx="12" cy="12" r="9"/>
 <path d="M9.6 9a2.5 2.5 0 1 1 4.4 1.6c-1.2 1.2-2 1.4-2 3M12 17h.01"/>
 </svg>
+
 <strong>Help &amp; FAQ</strong>
+
 </button>
 
 </div>
@@ -994,15 +1411,18 @@ More <span aria-hidden="true">›</span>
 
 <!-- MOTIVATION -->
 
-<section class="motivation">
+<section class="motivation"
+aria-label="Study motivation">
 
 <div class="trophy-art" aria-hidden="true">
+
 <svg viewBox="0 0 120 100" fill="none">
 <path d="M34 17h52v20c0 21-10 34-26 34S34 58 34 37V17Z" fill="#f4b51b" stroke="#d99500" stroke-width="3"/>
 <path d="M34 25H17v8c0 17 10 25 23 25m46-33h17v8c0 17-10 25-23 25" stroke="#e4a000" stroke-width="8" stroke-linecap="round"/>
 <path d="m60 27 5 10 11 1-8 7 2 11-10-5-10 5 2-11-8-7 11-1 5-10Z" fill="#fff4c4"/>
 <path d="M51 70h18v12H51zM42 83h36v8H42z" fill="#243955"/>
 </svg>
+
 </div>
 
 <div class="motivation-copy">
@@ -1010,21 +1430,31 @@ More <span aria-hidden="true">›</span>
 <p>You're closer to your dream than you think.</p>
 </div>
 
-<button type="button" class="motivation-btn" onclick="go('practice')">
+<button type="button"
+class="motivation-btn"
+onclick="go('practice')">
+
 Go for it <span aria-hidden="true">›</span>
+
 </button>
 
 </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer class="footer">
+
 <div class="footer-line">
-Exam Pilot <span>•</span> Free Practice for JAMB, WAEC &amp; NECO
+Exam Pilot <span aria-hidden="true">•</span>
+Free Practice for JAMB, WAEC &amp; NECO
 </div>
+
 <p style="margin-top:12px">
 Free exam preparation resources for Nigerian students.
 </p>
+
 </footer>
 
 </div>
@@ -1033,59 +1463,114 @@ Free exam preparation resources for Nigerian students.
 
 <nav class="bottom-nav" aria-label="Main navigation">
 
-<button type="button" class="nav-item active" onclick="go('home')">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<button type="button"
+class="nav-item active"
+onclick="go('home')"
+aria-current="page">
+
+<svg viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+aria-hidden="true">
 <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/>
 </svg>
+
 Home
 </button>
 
-<button type="button" class="nav-item" onclick="go('practice')">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<button type="button"
+class="nav-item"
+onclick="go('practice')">
+
+<svg viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+aria-hidden="true">
 <path d="M4 5h16v14H4zM8 9h8M8 13h5"/>
 </svg>
+
 Practice
 </button>
 
-<button type="button" class="nav-item" onclick="go('learn')">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<button type="button"
+class="nav-item"
+onclick="go('learn')">
+
+<svg viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+aria-hidden="true">
 <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/>
 <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/>
 </svg>
+
 Learn
 </button>
 
-<button type="button" class="nav-item" onclick="go('studyNotes')">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<button type="button"
+class="nav-item"
+onclick="go('studyNotes')">
+
+<svg viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+aria-hidden="true">
 <path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>
 </svg>
+
 Study Notes
 </button>
 
-<button type="button" class="nav-item" onclick="go('tutor')">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<button type="button"
+class="nav-item"
+onclick="go('tutor')">
+
+<svg viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+aria-hidden="true">
 <path d="M5 5h14v11H9l-4 4zM9 9h6M9 12h4"/>
 </svg>
+
 Pilot AI
 </button>
 
-<button type="button" class="nav-item" onclick="go('more')">
-<svg viewBox="0 0 24 24" fill="currentColor">
+<button type="button"
+class="nav-item"
+onclick="go('more')">
+
+<svg viewBox="0 0 24 24"
+fill="currentColor"
+aria-hidden="true">
 <circle cx="5" cy="12" r="1.8"/>
 <circle cx="12" cy="12" r="1.8"/>
 <circle cx="19" cy="12" r="1.8"/>
 </svg>
+
 More
 </button>
 
 </nav>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="toast"
+id="toast"
+role="status"
+aria-live="polite">
+</div>
 
 <!-- WEBSITE NAVIGATION -->
 
 <script>
 "use strict";
+
+/* =====================================
+   EXAM PILOT PAGE ROUTES
+===================================== */
 
 const PAGE_ROUTES = {
 home: "index.html",
@@ -1104,130 +1589,217 @@ settings: "settings.html",
 help: "help.html"
 };
 
-function go(page) {
+/* =====================================
+   NAVIGATION
+===================================== */
+
+function go(page){
+
 const destination = PAGE_ROUTES[page];
 
-if (!destination) {
+if(!destination){
 notify("This page is not available yet.");
 return;
 }
 
-window.location.href = new URL(destination, window.location.href).href;
+window.location.href = new URL(
+destination,
+window.location.href
+).href;
+
 }
 
-function chooseExam(exam) {
-const url = new URL("practice.html", window.location.href);
-url.searchParams.set("exam", exam);
+/* =====================================
+   EXAM SELECTION
+===================================== */
+
+function chooseExam(exam){
+
+const url = new URL(
+"practice.html",
+window.location.href
+);
+
+url.searchParams.set("exam",exam);
+
 window.location.href = url.href;
+
 }
 
-function subject(name) {
-const url = new URL("practice.html", window.location.href);
-url.searchParams.set("subject", name);
+/* SUBJECT SHORTCUT */
+
+function subject(name){
+
+const url = new URL(
+"practice.html",
+window.location.href
+);
+
+url.searchParams.set("subject",name);
+
 window.location.href = url.href;
+
 }
+
+/* =====================================
+   TOAST NOTIFICATION
+===================================== */
 
 let toastTimer = null;
 
-function notify(message) {
+function notify(message){
+
 const toast = document.getElementById("toast");
-if (!toast) return;
+
+if(!toast)return;
 
 toast.textContent = message;
+
 toast.classList.add("show");
 
 clearTimeout(toastTimer);
 
-toastTimer = setTimeout(() => {
+toastTimer = setTimeout(function(){
+
 toast.classList.remove("show");
-}, 2500);
+
+},2500);
+
 }
 
-/* PROFILE NAVIGATION */
+window.notify = notify;
 
-function openProfilePage() {
+/* =====================================
+   PROFILE NAVIGATION
+===================================== */
+
+function openProfilePage(){
 
 const user = typeof window.getExamPilotUser === "function"
 ? window.getExamPilotUser()
 : null;
 
-/* Logged-out visitors go to the login/register page. */
+if(!user){
 
-if (!user) {
-window.location.href = new URL("auth.html", window.location.href).href;
+window.location.href = new URL(
+"auth.html",
+window.location.href
+).href;
+
 return;
+
 }
 
-try {
-sessionStorage.setItem("ep_verified_uid", user.uid);
+/* Save verified session information. */
 
-sessionStorage.setItem("ep_user_profile", JSON.stringify({
-uid: user.uid,
-displayName: user.displayName || "",
-email: user.email || "",
-photoURL: user.photoURL || ""
-}));
-} catch (error) {
-console.warn("Could not save profile session:", error);
+try{
+
+sessionStorage.setItem(
+"ep_verified_uid",
+user.uid
+);
+
+sessionStorage.setItem(
+"ep_user_profile",
+JSON.stringify({
+uid:user.uid,
+displayName:user.displayName || "",
+email:user.email || "",
+photoURL:user.photoURL || ""
+})
+);
+
+}catch(error){
+
+console.warn(
+"Could not save profile session:",
+error
+);
+
 }
 
-const url = new URL("profile.html", window.location.href);
-url.searchParams.set("uid", user.uid);
+const url = new URL(
+"profile.html",
+window.location.href
+);
+
+url.searchParams.set("uid",user.uid);
 
 window.location.href = url.href;
+
 }
 
 window.openProfilePage = openProfilePage;
 
-/* BRAND KEYBOARD ACCESSIBILITY */
+/* =====================================
+   INITIAL PROFILE STATE
+===================================== */
 
-document.querySelector(".brand")
-.addEventListener("keydown", function(event) {
+function showSignedOutState(){
 
-if (event.key === "Enter" || event.key === " ") {
-event.preventDefault();
-go("home");
+const profileName =
+document.getElementById("profileName");
+
+const profileGreeting =
+document.getElementById("profileGreeting");
+
+const profileButton =
+document.getElementById("profileButton");
+
+if(profileName){
+
+profileName.textContent =
+"Sign In / Register";
+
 }
 
-});
+if(profileGreeting){
 
-/* OPTIONAL PERFORMANCE HELPER */
+profileGreeting.textContent =
+"Welcome to Exam Pilot";
 
-function updatePerformance(data) {
-return data;
 }
 
-window.updatePerformance = updatePerformance;
+if(profileButton){
 
-/* INITIAL PUBLIC STATE */
-
-function showSignedOutState() {
-
-const profileName = document.getElementById("profileName");
-const profileGreeting = document.getElementById("profileGreeting");
-const profileButton = document.getElementById("profileButton");
-
-if (profileName) {
-profileName.textContent = "Sign In / Register";
-}
-
-if (profileGreeting) {
-profileGreeting.textContent = "Welcome to Exam Pilot";
-}
-
-if (profileButton) {
 profileButton.setAttribute(
 "aria-label",
 "Sign in or create an Exam Pilot account"
 );
+
 }
+
 }
+
+window.showSignedOutState = showSignedOutState;
 
 showSignedOutState();
 
+/* =====================================
+   PERFORMANCE HELPER
+===================================== */
+
+function updatePerformance(data){
+
+return data;
+
+}
+
+window.updatePerformance = updatePerformance;
+
+/* =====================================
+   PUBLIC PAGE INITIALIZATION
+===================================== */
+
+console.log(
+"Exam Pilot homepage loaded successfully."
+);
+
 </script>
 
-<!-- FIREBASE AUTHENTICATION -->
+<!-- =====================================
+     FIREBASE AUTHENTICATION
+====================================== -->
 
 <script type="module">
 
@@ -1243,107 +1815,182 @@ setPersistence,
 browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-/* FIREBASE CONFIGURATION */
+/* =====================================
+   FIREBASE CONFIGURATION
+===================================== */
 
 const firebaseConfig = {
+
 apiKey: "AIzaSyD05LRLDK3x4EohzvGFNTCwP0eaF50HoaE",
+
 authDomain: "exam-pilot-51fbe.firebaseapp.com",
+
 projectId: "exam-pilot-51fbe",
+
 storageBucket: "exam-pilot-51fbe.firebasestorage.app",
+
 messagingSenderId: "861356898551",
+
 appId: "1:861356898551:web:002760b4e0838fb39b7bf2"
+
 };
 
-/* AUTHENTICATION VARIABLES */
+/* =====================================
+   AUTHENTICATION VARIABLES
+===================================== */
 
 let auth = null;
+
 let currentUser = null;
 
-/* DISPLAY SIGNED-IN STUDENT */
+/* =====================================
+   DISPLAY SIGNED-IN STUDENT
+===================================== */
 
-function displayUser(user) {
+function displayUser(user){
 
-if (!user) {
-showSignedOutState();
+if(!user){
+
+window.showSignedOutState();
+
 return;
+
 }
 
 currentUser = user;
 
-try {
-sessionStorage.setItem("ep_verified_uid", user.uid);
+/* Store current verified session. */
 
-sessionStorage.setItem("ep_user_profile", JSON.stringify({
-uid: user.uid,
-displayName: user.displayName || "",
-email: user.email || "",
-photoURL: user.photoURL || ""
-}));
-} catch (error) {
-console.warn("Profile session storage unavailable:", error);
+try{
+
+sessionStorage.setItem(
+"ep_verified_uid",
+user.uid
+);
+
+sessionStorage.setItem(
+"ep_user_profile",
+JSON.stringify({
+
+uid:user.uid,
+
+displayName:user.displayName || "",
+
+email:user.email || "",
+
+photoURL:user.photoURL || ""
+
+})
+);
+
+}catch(error){
+
+console.warn(
+"Profile session storage unavailable:",
+error
+);
+
 }
+
+/* Get display name. */
 
 const name =
 user.displayName ||
-(user.email ? user.email.split("@")[0] : "Student");
+(
+user.email
+? user.email.split("@")[0]
+: "Student"
+);
 
-const profileName = document.getElementById("profileName");
-const profileGreeting = document.getElementById("profileGreeting");
-const profileButton = document.getElementById("profileButton");
+const profileName =
+document.getElementById("profileName");
 
-if (profileName) {
+const profileGreeting =
+document.getElementById("profileGreeting");
+
+const profileButton =
+document.getElementById("profileButton");
+
+if(profileName){
+
 profileName.textContent = name;
+
 }
 
-if (profileGreeting) {
-profileGreeting.textContent = "Welcome back";
+if(profileGreeting){
+
+profileGreeting.textContent =
+"Welcome back";
+
 }
 
-if (profileButton) {
+if(profileButton){
+
 profileButton.setAttribute(
 "aria-label",
 "Open profile for " + name
 );
-}
 
 }
 
-/* HANDLE AUTHENTICATION STATE */
+}
 
-/*
-IMPORTANT:
-A visitor without an account must NOT be redirected
-away from the public homepage.
-*/
+/* =====================================
+   AUTHENTICATION STATE
+===================================== */
 
-function handleAuthState(user) {
+function handleAuthState(user){
 
-if (user) {
-console.log("Exam Pilot: Authenticated student.");
+if(user){
+
+console.log(
+"Exam Pilot: Authenticated student."
+);
+
 displayUser(user);
-} else {
 
-console.log("Exam Pilot: Public visitor.");
+}else{
+
+console.log(
+"Exam Pilot: Public visitor."
+);
 
 currentUser = null;
 
-try {
-sessionStorage.removeItem("ep_verified_uid");
-sessionStorage.removeItem("ep_user_profile");
-} catch (error) {
-console.warn("Session storage unavailable:", error);
+try{
+
+sessionStorage.removeItem(
+"ep_verified_uid"
+);
+
+sessionStorage.removeItem(
+"ep_user_profile"
+);
+
+}catch(error){
+
+console.warn(
+"Session storage unavailable:",
+error
+);
+
 }
 
-showSignedOutState();
-}
+window.showSignedOutState();
 
 }
 
-/* INITIALIZE FIREBASE */
+}
 
-async function initializeAuthentication() {
+/* =====================================
+   FIREBASE INITIALIZATION
+===================================== */
 
-try {
+async function initializeAuthentication(){
+
+try{
+
+/* Reuse an existing Firebase app when available. */
 
 const app = getApps().length > 0
 ? getApps()[0]
@@ -1351,50 +1998,55 @@ const app = getApps().length > 0
 
 auth = getAuth(app);
 
-/* Keep existing persistent login behaviour. */
+/* Keep persistent login behaviour. */
 
 await setPersistence(
 auth,
 browserLocalPersistence
 );
 
-/* Wait for Firebase to restore an existing session. */
+/* Restore an existing login session when supported. */
 
-if (typeof auth.authStateReady === "function") {
+if(
+typeof auth.authStateReady === "function"
+){
+
 await auth.authStateReady();
+
 }
 
-/* Listen for sign-in and sign-out changes. */
+/* Listen for authentication changes. */
 
 onAuthStateChanged(
-auth,
-handleAuthState,
-(error) => {
 
-/*
-Firebase errors must not prevent Google
-or ordinary visitors from seeing the homepage.
-*/
+auth,
+
+handleAuthState,
+
+(error)=>{
 
 console.error(
-"Exam Pilot Firebase authentication error:",
+"Exam Pilot authentication error:",
 error
 );
 
 currentUser = null;
-showSignedOutState();
 
-notify("Account status could not be checked. You can still explore Exam Pilot.");
+window.showSignedOutState();
 
-}
+if(typeof window.notify === "function"){
+
+window.notify(
+"Account status could not be checked. You can still explore Exam Pilot."
 );
 
-} catch (error) {
+}
 
-/*
-Firebase unavailable:
-Keep the public homepage accessible.
-*/
+}
+
+);
+
+}catch(error){
 
 console.error(
 "Exam Pilot Firebase initialization failed:",
@@ -1402,31 +2054,53 @@ error
 );
 
 currentUser = null;
+
 auth = null;
 
-showSignedOutState();
+window.showSignedOutState();
 
-notify("Account services are temporarily unavailable. Please try again later.");
+if(typeof window.notify === "function"){
+
+window.notify(
+"Account services are temporarily unavailable. You can still explore Exam Pilot."
+);
 
 }
 
 }
 
-/* GLOBAL FUNCTIONS FOR OTHER EXAM PILOT PAGES */
+}
 
-window.getExamPilotUser = function() {
+/* =====================================
+   GLOBAL AUTHENTICATION FUNCTIONS
+===================================== */
+
+window.getExamPilotUser = function(){
+
 return currentUser;
+
 };
 
-window.isExamPilotAuthenticated = function() {
+window.isExamPilotAuthenticated = function(){
+
 return currentUser !== null;
+
 };
 
-window.getExamPilotAuth = function() {
+window.getExamPilotAuth = function(){
+
 return auth;
+
 };
 
-/* START FIREBASE WITHOUT BLOCKING THE PUBLIC HOMEPAGE */
+/* =====================================
+   START FIREBASE
+===================================== */
+
+/*
+The homepage remains accessible even if
+Firebase authentication is unavailable.
+*/
 
 initializeAuthentication();
 
