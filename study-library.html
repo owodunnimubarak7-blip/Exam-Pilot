@@ -1,24 +1,96 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <meta name="theme-color" content="#030b29">
 
-<title>Study Library | Exam Pilot</title>
-<meta name="description" content="Access free JAMB recommended texts, study notes and examination syllabuses on Exam Pilot.">
+<title>Free JAMB Study Materials, Recommended Texts & Syllabus | Exam Pilot</title>
+
+<meta name="description" content="Access free JAMB recommended textbooks, study notes, syllabus PDFs and examination preparation resources. Explore the Exam Pilot Study Library and prepare smarter without paying subscription fees.">
+
+<meta name="keywords" content="free JAMB study materials, JAMB recommended textbooks, JAMB syllabus PDF, free JAMB notes, examination preparation Nigeria, free educational resources, JAMB reading materials, Exam Pilot">
+
+<meta name="author" content="Exam Pilot">
+
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+<meta name="googlebot" content="index, follow">
+
+<link rel="canonical" href="https://owodunnimubarak7-blip.github.io/Exam-Pilot/study-library.html">
+
+<link rel="icon" href="favicon.ico">
+
+<!-- Open Graph SEO -->
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Exam Pilot">
+<meta property="og:title" content="Free JAMB Study Materials & Recommended Texts | Exam Pilot">
+<meta property="og:description" content="Explore free JAMB recommended texts, study notes, syllabus PDFs and examination preparation resources on Exam Pilot.">
+<meta property="og:url" content="https://owodunnimubarak7-blip.github.io/Exam-Pilot/study-library.html">
+<meta property="og:locale" content="en_NG">
+
+<!-- Twitter SEO -->
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Exam Pilot | Free JAMB Study Library">
+<meta name="twitter:description" content="Access free JAMB textbooks, study notes and examination syllabuses. Learn and prepare smarter with Exam Pilot.">
+
+<!-- Performance -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-<!-- Shared Study Library stylesheet -->
 <link rel="stylesheet" href="library.css">
 
+<!-- Structured Data: Study Library -->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Exam Pilot Study Library",
+  "url": "https://owodunnimubarak7-blip.github.io/Exam-Pilot/study-library.html",
+  "description": "A free digital library providing JAMB recommended textbooks, study notes, examination syllabuses and educational resources.",
+  "inLanguage": "en-NG",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Exam Pilot",
+    "url": "https://owodunnimubarak7-blip.github.io/Exam-Pilot/"
+  },
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "JAMB examination preparation"
+    },
+    {
+      "@type": "Thing",
+      "name": "Educational resources"
+    },
+    {
+      "@type": "Thing",
+      "name": "Nigerian secondary education"
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "Exam Pilot",
+    "url": "https://owodunnimubarak7-blip.github.io/Exam-Pilot/"
+  }
+}
+</script>
+
 <style>
+
 :root {
   --bg:#030b29;
   --panel:#091a40;
@@ -49,6 +121,11 @@ body.light {
   box-sizing:border-box;
 }
 
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
+
 body {
   font-family:'Manrope',sans-serif;
   background:var(--bg);
@@ -57,9 +134,18 @@ body {
   transition:.25s;
 }
 
-button,input {font:inherit;}
-button {cursor:pointer;}
-a {color:inherit;text-decoration:none;}
+button,input {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
 
 .topbar {
   height:75px;
@@ -82,7 +168,9 @@ a {color:inherit;text-decoration:none;}
   font-weight:800;
 }
 
-.brand span {color:var(--green);}
+.brand span {
+  color:var(--green);
+}
 
 .brand-icon {
   width:42px;
@@ -110,7 +198,9 @@ a {color:inherit;text-decoration:none;}
   place-items:center;
 }
 
-.menu-btn {display:none;}
+.menu-btn {
+  display:none;
+}
 
 .nav-drawer {
   position:fixed;
@@ -129,7 +219,9 @@ a {color:inherit;text-decoration:none;}
   overflow-y:auto;
 }
 
-.nav-drawer.open {transform:translateX(0);}
+.nav-drawer.open {
+  transform:translateX(0);
+}
 
 .nav-drawer h3 {
   font-size:13px;
@@ -148,7 +240,8 @@ a {color:inherit;text-decoration:none;}
   font-weight:700;
 }
 
-.nav-link:hover,.nav-link.active {
+.nav-link:hover,
+.nav-link.active {
   background:var(--panel2);
   color:var(--green);
 }
@@ -161,7 +254,9 @@ a {color:inherit;text-decoration:none;}
   display:none;
 }
 
-.drawer-overlay.show {display:block;}
+.drawer-overlay.show {
+  display:block;
+}
 
 .container {
   width:88%;
@@ -189,7 +284,9 @@ a {color:inherit;text-decoration:none;}
   font-weight:800;
 }
 
-.hero h1 span {color:var(--green);}
+.hero h1 span {
+  color:var(--green);
+}
 
 .hero p {
   color:var(--muted);
@@ -224,9 +321,13 @@ a {color:inherit;text-decoration:none;}
   color:var(--text);
 }
 
-.search-area input:focus {border-color:var(--green);}
+.search-area input:focus {
+  border-color:var(--green);
+}
 
-.section {padding:25px 0 40px;}
+.section {
+  padding:25px 0 40px;
+}
 
 .section-heading {
   display:flex;
@@ -236,7 +337,10 @@ a {color:inherit;text-decoration:none;}
   margin-bottom:22px;
 }
 
-.section-heading h2 {font-size:21px;font-weight:800;}
+.section-heading h2 {
+  font-size:21px;
+  font-weight:800;
+}
 
 .section-heading p {
   color:var(--muted);
@@ -278,11 +382,25 @@ a {color:inherit;text-decoration:none;}
   margin-bottom:20px;
 }
 
-.icon-green {background:rgba(0,237,139,.13);color:var(--green);}
-.icon-blue {background:rgba(67,136,255,.15);color:var(--blue);}
-.icon-purple {background:rgba(170,115,255,.15);color:#ad83ff;}
+.icon-green {
+  background:rgba(0,237,139,.13);
+  color:var(--green);
+}
 
-.category-card h3 {font-size:17px;margin-bottom:9px;}
+.icon-blue {
+  background:rgba(67,136,255,.15);
+  color:var(--blue);
+}
+
+.icon-purple {
+  background:rgba(170,115,255,.15);
+  color:#ad83ff;
+}
+
+.category-card h3 {
+  font-size:17px;
+  margin-bottom:9px;
+}
 
 .category-card p {
   color:var(--muted);
@@ -297,7 +415,9 @@ a {color:inherit;text-decoration:none;}
   font-weight:800;
 }
 
-.category-action i {margin-left:6px;}
+.category-action i {
+  margin-left:6px;
+}
 
 .material-grid {
   display:grid;
@@ -343,7 +463,9 @@ a {color:inherit;text-decoration:none;}
   padding:7px;
 }
 
-.favourite-btn.saved {color:#ffca52;}
+.favourite-btn.saved {
+  color:#ffca52;
+}
 
 .material-card h3 {
   font-size:14px;
@@ -441,100 +563,189 @@ footer {
   line-height:1.8;
 }
 
-footer strong {color:var(--green);}
+footer strong {
+  color:var(--green);
+}
 
-button:focus-visible,a:focus-visible,input:focus-visible {
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
   outline:2px solid var(--green);
   outline-offset:3px;
 }
 
 @media(max-width:900px) {
-  .category-grid,.material-grid {
+  .category-grid,
+  .material-grid {
     grid-template-columns:repeat(2,1fr);
   }
 }
 
 @media(max-width:600px) {
-  .topbar {padding:0 5%;height:67px;}
-  .brand {font-size:15px;}
-  .brand-icon {width:37px;height:37px;}
-  .menu-btn {display:grid;}
-  .container {width:90%;}
-  .hero {padding:45px 0 30px;}
-  .hero p {font-size:13px;}
-  .category-grid,.material-grid {grid-template-columns:1fr;}
-  .category-card {min-height:205px;}
-  .section-heading h2 {font-size:18px;}
-  .nav-drawer {top:67px;height:calc(100vh - 67px);}
-  .drawer-overlay {top:67px;}
+
+  .topbar {
+    padding:0 5%;
+    height:67px;
+  }
+
+  .brand {
+    font-size:15px;
+  }
+
+  .brand-icon {
+    width:37px;
+    height:37px;
+  }
+
+  .menu-btn {
+    display:grid;
+  }
+
+  .container {
+    width:90%;
+  }
+
+  .hero {
+    padding:45px 0 30px;
+  }
+
+  .hero p {
+    font-size:13px;
+  }
+
+  .category-grid,
+  .material-grid {
+    grid-template-columns:1fr;
+  }
+
+  .category-card {
+    min-height:205px;
+  }
+
+  .section-heading h2 {
+    font-size:18px;
+  }
+
+  .nav-drawer {
+    top:67px;
+    height:calc(100vh - 67px);
+  }
+
+  .drawer-overlay {
+    top:67px;
+  }
+
 }
+
+@media(prefers-reduced-motion:reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior:auto !important;
+    transition:none !important;
+    animation:none !important;
+  }
+
+}
+
 </style>
+
 </head>
 
 <body>
 
 <header class="topbar">
 
-  <a href="index.html" class="brand">
+  <a href="index.html" class="brand"
+     aria-label="Exam Pilot homepage">
+
     <div class="brand-icon">
-      <i class="fas fa-graduation-cap"></i>
+      <i class="fas fa-graduation-cap" aria-hidden="true"></i>
     </div>
+
     <div>EXAM <span>PILOT</span></div>
+
   </a>
 
   <div class="top-actions">
 
-    <button class="icon-btn" id="themeToggle"
-      aria-label="Toggle theme">
-      <i class="fas fa-sun"></i>
+    <button class="icon-btn"
+      id="themeToggle"
+      type="button"
+      aria-label="Toggle colour theme">
+
+      <i class="fas fa-sun" aria-hidden="true"></i>
+
     </button>
 
-    <button class="icon-btn menu-btn" id="menuToggle"
-      aria-label="Open menu" aria-expanded="false">
-      <i class="fas fa-bars"></i>
+    <button class="icon-btn menu-btn"
+      id="menuToggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="navDrawer">
+
+      <i class="fas fa-bars" aria-hidden="true"></i>
+
     </button>
 
   </div>
+
 </header>
 
 <div class="drawer-overlay" id="drawerOverlay"></div>
 
-<aside class="nav-drawer" id="navDrawer">
+<aside class="nav-drawer"
+  id="navDrawer"
+  aria-label="Main navigation">
 
   <h3>Navigation</h3>
 
   <a href="index.html" class="nav-link">
-    <i class="fas fa-house"></i> Home
+    <i class="fas fa-house" aria-hidden="true"></i>
+    Home
   </a>
 
   <a href="practice.html" class="nav-link">
-    <i class="fas fa-pen-to-square"></i> Practice Centre
+    <i class="fas fa-pen-to-square" aria-hidden="true"></i>
+    Practice Centre
   </a>
 
-  <a href="study-library.html" class="nav-link active">
-    <i class="fas fa-book-open"></i> Study Library
+  <a href="study-library.html"
+     class="nav-link active"
+     aria-current="page">
+
+    <i class="fas fa-book-open" aria-hidden="true"></i>
+    Study Library
+
   </a>
 
   <a href="study-notes.html" class="nav-link">
-    <i class="fas fa-book"></i> Study Notes
+    <i class="fas fa-book" aria-hidden="true"></i>
+    Study Notes
   </a>
 
   <a href="cbt.html" class="nav-link">
-    <i class="fas fa-laptop"></i> CBT Examination
+    <i class="fas fa-laptop" aria-hidden="true"></i>
+    CBT Examination
   </a>
 
   <div style="height:1px;background:var(--border);margin:20px 0;"></div>
 
   <a href="#categories" class="nav-link">
-    <i class="fas fa-layer-group"></i> Library Categories
+    <i class="fas fa-layer-group" aria-hidden="true"></i>
+    Library Categories
   </a>
 
   <a href="#recentMaterials" class="nav-link">
-    <i class="fas fa-clock"></i> Recently Added
+    <i class="fas fa-clock" aria-hidden="true"></i>
+    Recently Added
   </a>
 
   <a href="#favourites" class="nav-link">
-    <i class="fas fa-star"></i> My Favourites
+    <i class="fas fa-star" aria-hidden="true"></i>
+    My Favourites
   </a>
 
 </aside>
@@ -544,28 +755,41 @@ button:focus-visible,a:focus-visible,input:focus-visible {
   <section class="hero">
 
     <div class="hero-label">
-      <i class="fas fa-book-open"></i>
+
+      <i class="fas fa-book-open" aria-hidden="true"></i>
+
       YOUR DIGITAL LEARNING SPACE
+
     </div>
 
     <h1>
+
       Welcome to the<br>
+
       <span>Exam Pilot Study Library.</span>
+
     </h1>
 
     <p>
-      Access JAMB recommended textbooks, comprehensive study
-      notes and examination syllabuses — all in one organised
-      learning environment, completely free.
+
+      Discover free JAMB recommended textbooks, examination
+      syllabuses, comprehensive study notes and educational
+      resources. Prepare for JAMB and other examinations
+      with organised learning materials in one place.
+
     </p>
 
     <div class="search-area">
-      <i class="fas fa-search"></i>
 
-      <input type="search"
+      <i class="fas fa-search" aria-hidden="true"></i>
+
+      <input
+        type="search"
         id="globalSearch"
         placeholder="Search books, notes, syllabuses and subjects..."
+        aria-label="Search study library materials"
         autocomplete="off">
+
     </div>
 
   </section>
@@ -573,75 +797,113 @@ button:focus-visible,a:focus-visible,input:focus-visible {
   <section class="section" id="categories">
 
     <div class="section-heading">
+
       <div>
-        <h2>Explore the Library</h2>
-        <p>Choose what you want to study today.</p>
+
+        <h2>Explore the Exam Pilot Study Library</h2>
+
+        <p>
+          Find free educational resources for your examination preparation.
+        </p>
+
       </div>
+
     </div>
 
     <div class="category-grid">
 
       <a href="study-library.html?category=recommended-texts"
-         class="category-card">
+         class="category-card"
+         aria-label="Explore JAMB recommended textbooks">
 
         <div>
+
           <div class="category-icon icon-green">
-            <i class="fas fa-book"></i>
+
+            <i class="fas fa-book" aria-hidden="true"></i>
+
           </div>
 
           <h3>JAMB Recommended Texts</h3>
 
           <p>
+
             Explore recommended reading materials and prescribed
-            texts for your JAMB examination preparation.
+            texts to support your JAMB examination preparation.
+
           </p>
+
         </div>
 
         <div class="category-action">
-          EXPLORE TEXTS <i class="fas fa-arrow-right"></i>
+
+          EXPLORE TEXTS
+          <i class="fas fa-arrow-right" aria-hidden="true"></i>
+
         </div>
 
       </a>
 
-      <a href="study-notes.html" class="category-card">
+      <a href="study-notes.html"
+         class="category-card"
+         aria-label="Browse free study notes">
 
         <div>
+
           <div class="category-icon icon-blue">
-            <i class="fas fa-graduation-cap"></i>
+
+            <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+
           </div>
 
           <h3>Study Notes</h3>
 
           <p>
+
             Access organised subject notes, explanations,
-            important concepts and learning materials.
+            important concepts and educational learning materials.
+
           </p>
+
         </div>
 
         <div class="category-action">
-          BROWSE STUDY NOTES <i class="fas fa-arrow-right"></i>
+
+          BROWSE STUDY NOTES
+          <i class="fas fa-arrow-right" aria-hidden="true"></i>
+
         </div>
 
       </a>
 
       <a href="study-library.html?category=syllabus"
-         class="category-card">
+         class="category-card"
+         aria-label="Explore JAMB examination syllabuses">
 
         <div>
+
           <div class="category-icon icon-purple">
-            <i class="fas fa-clipboard-list"></i>
+
+            <i class="fas fa-clipboard-list" aria-hidden="true"></i>
+
           </div>
 
           <h3>JAMB Syllabus</h3>
 
           <p>
-            Find examination syllabuses, topics and learning
-            objectives to guide your preparation.
+
+            Find examination syllabuses, subject topics
+            and learning objectives to guide your preparation.
+
           </p>
+
         </div>
 
         <div class="category-action">
-          VIEW SYLLABUSES <i class="fas fa-arrow-right"></i>
+
+          VIEW SYLLABUSES
+          <i class="fas fa-arrow-right" aria-hidden="true"></i>
+
         </div>
 
       </a>
@@ -649,9 +911,12 @@ button:focus-visible,a:focus-visible,input:focus-visible {
     </div>
 
     <div class="notice">
-      <i class="fas fa-circle-info"></i>
+
+      <i class="fas fa-circle-info" aria-hidden="true"></i>
+
       Every available learning material in Exam Pilot is free
       to access. No subscription or payment is required.
+
     </div>
 
   </section>
@@ -659,23 +924,39 @@ button:focus-visible,a:focus-visible,input:focus-visible {
   <section class="section" id="recentMaterials">
 
     <div class="section-heading">
+
       <div>
-        <h2 id="materialsHeading">Recently Added Materials</h2>
+
+        <h2 id="materialsHeading">Recently Added Study Materials</h2>
+
         <p id="materialsDescription">
-          Discover available resources in your library.
+
+          Discover available JAMB books, study notes and educational resources.
+
         </p>
+
       </div>
 
       <a href="study-notes.html" class="section-link">
-        STUDY NOTES <i class="fas fa-arrow-right"></i>
+
+        STUDY NOTES
+        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+
       </a>
+
     </div>
 
-    <div class="material-grid" id="materialsGrid">
+    <div class="material-grid"
+      id="materialsGrid"
+      aria-live="polite"
+      aria-busy="true">
 
       <div class="loading-state">
-        <i class="fas fa-spinner fa-spin"></i>
+
+        <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+
         <p>Loading library materials...</p>
+
       </div>
 
     </div>
@@ -685,18 +966,143 @@ button:focus-visible,a:focus-visible,input:focus-visible {
   <section class="section" id="favourites">
 
     <div class="section-heading">
+
       <div>
-        <h2>My Favourites <i class="fas fa-star" style="color:#ffca52;"></i></h2>
+
+        <h2>
+          My Favourites
+          <i class="fas fa-star" style="color:#ffca52;" aria-hidden="true"></i>
+        </h2>
+
         <p>Your personally saved learning materials.</p>
+
       </div>
+
     </div>
 
     <div class="material-grid" id="favouritesGrid">
 
       <div class="empty-state">
-        <i class="far fa-star"></i>
+
+        <i class="far fa-star" aria-hidden="true"></i>
+
         <p>You have not saved any materials yet.</p>
+
       </div>
+
+    </div>
+
+  </section>
+
+  <!-- Additional internal links -->
+
+  <section class="section">
+
+    <div class="section-heading">
+
+      <div>
+
+        <h2>Continue Your Examination Preparation</h2>
+
+        <p>
+          Explore more free learning and examination tools.
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="category-grid">
+
+      <a href="practice.html" class="category-card">
+
+        <div>
+
+          <div class="category-icon icon-green">
+
+            <i class="fas fa-pen-to-square" aria-hidden="true"></i>
+
+          </div>
+
+          <h3>JAMB and WAEC Practice</h3>
+
+          <p>
+
+            Practise examination questions, improve your
+            understanding and strengthen your preparation.
+
+          </p>
+
+        </div>
+
+        <div class="category-action">
+
+          START PRACTISING
+          <i class="fas fa-arrow-right" aria-hidden="true"></i>
+
+        </div>
+
+      </a>
+
+      <a href="cbt.html" class="category-card">
+
+        <div>
+
+          <div class="category-icon icon-blue">
+
+            <i class="fas fa-laptop" aria-hidden="true"></i>
+
+          </div>
+
+          <h3>Online CBT Examination</h3>
+
+          <p>
+
+            Experience computer-based examination practice
+            and assess your performance.
+
+          </p>
+
+        </div>
+
+        <div class="category-action">
+
+          START CBT
+          <i class="fas fa-arrow-right" aria-hidden="true"></i>
+
+        </div>
+
+      </a>
+
+      <a href="index.html" class="category-card">
+
+        <div>
+
+          <div class="category-icon icon-purple">
+
+            <i class="fas fa-house" aria-hidden="true"></i>
+
+          </div>
+
+          <h3>Exam Pilot Homepage</h3>
+
+          <p>
+
+            Discover the free examination preparation
+            tools available on Exam Pilot.
+
+          </p>
+
+        </div>
+
+        <div class="category-action">
+
+          EXPLORE EXAM PILOT
+          <i class="fas fa-arrow-right" aria-hidden="true"></i>
+
+        </div>
+
+      </a>
 
     </div>
 
@@ -705,37 +1111,91 @@ button:focus-visible,a:focus-visible,input:focus-visible {
 </main>
 
 <footer>
-  <strong>EXAM PILOT</strong><br>
-  Your companion for smarter examination preparation.<br>
-  Learn. Practise. Improve. Succeed.
+
+  <strong>EXAM PILOT</strong>
+
   <br>
+
+  Your companion for smarter examination preparation.
+
+  <br>
+
+  Learn. Practise. Improve. Succeed.
+
+  <br>
+
   <span style="color:var(--green);font-weight:700;">
+
     Quality education without financial barriers.
+
   </span>
+
+  <br><br>
+
+  <a href="index.html">Home</a> |
+  <a href="practice.html">Practice</a> |
+  <a href="study-notes.html">Study Notes</a> |
+  <a href="study-library.html">Study Library</a>
+
+  <br><br>
+
+  <span>© <span id="currentYear"></span> Exam Pilot. All rights reserved.</span>
+
 </footer>
 
-<!-- Load shared engine BEFORE page integration script -->
 <script src="library.js"></script>
 
 <script>
+
 "use strict";
 
 /* =====================================
    EXAM PILOT STUDY LIBRARY
-   Shared library.js integration
 ===================================== */
 
 const EP = window.ExamPilotLibrary;
 
 const materialsGrid = document.getElementById("materialsGrid");
+
 const favouritesGrid = document.getElementById("favouritesGrid");
+
 const globalSearch = document.getElementById("globalSearch");
+
 const materialsHeading = document.getElementById("materialsHeading");
+
 const materialsDescription = document.getElementById("materialsDescription");
 
 let allMaterials = [];
+
 let currentSearch = "";
+
 let currentCategory = "";
+
+/* =====================================
+   YEAR
+===================================== */
+
+document.getElementById("currentYear").textContent =
+  new Date().getFullYear();
+
+/* =====================================
+   CHECK LIBRARY ENGINE
+===================================== */
+
+if (!EP) {
+
+  console.error("Exam Pilot Library engine was not found.");
+
+  materialsGrid.innerHTML = `
+    <div class="empty-state">
+      <i class="fas fa-triangle-exclamation"></i>
+      <p>Library engine unavailable. Please refresh the page.</p>
+    </div>
+  `;
+
+  materialsGrid.setAttribute("aria-busy", "false");
+
+}
 
 /* =====================================
    THEME
@@ -744,58 +1204,93 @@ let currentCategory = "";
 const themeToggle = document.getElementById("themeToggle");
 
 function applyTheme(theme) {
+
   EP.setTheme(theme);
 
   themeToggle.innerHTML =
     theme === "light"
-      ? '<i class="fas fa-moon"></i>'
-      : '<i class="fas fa-sun"></i>';
+      ? '<i class="fas fa-moon" aria-hidden="true"></i>'
+      : '<i class="fas fa-sun" aria-hidden="true"></i>';
+
+  themeToggle.setAttribute(
+    "aria-label",
+    theme === "light" ? "Switch to dark theme" : "Switch to light theme"
+  );
+
 }
 
-applyTheme(EP.getTheme());
+if (EP) {
 
-themeToggle.addEventListener("click", () => {
-  applyTheme(
-    EP.getTheme() === "light" ? "dark" : "light"
-  );
-});
+  applyTheme(EP.getTheme());
+
+  themeToggle.addEventListener("click", () => {
+
+    applyTheme(
+      EP.getTheme() === "light" ? "dark" : "light"
+    );
+
+  });
+
+}
 
 /* =====================================
    NAVIGATION DRAWER
 ===================================== */
 
 const menuToggle = document.getElementById("menuToggle");
+
 const navDrawer = document.getElementById("navDrawer");
+
 const drawerOverlay = document.getElementById("drawerOverlay");
 
 function openMenu() {
+
   navDrawer.classList.add("open");
+
   drawerOverlay.classList.add("show");
+
   menuToggle.setAttribute("aria-expanded", "true");
+
+  menuToggle.setAttribute("aria-label", "Close navigation menu");
+
   menuToggle.innerHTML = '<i class="fas fa-times"></i>';
+
 }
 
 function closeMenu() {
+
   navDrawer.classList.remove("open");
+
   drawerOverlay.classList.remove("show");
+
   menuToggle.setAttribute("aria-expanded", "false");
+
+  menuToggle.setAttribute("aria-label", "Open navigation menu");
+
   menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+
 }
 
 menuToggle.addEventListener("click", () => {
+
   navDrawer.classList.contains("open")
     ? closeMenu()
     : openMenu();
+
 });
 
 drawerOverlay.addEventListener("click", closeMenu);
 
 document.querySelectorAll(".nav-link").forEach(link => {
+
   link.addEventListener("click", closeMenu);
+
 });
 
 document.addEventListener("keydown", event => {
+
   if (event.key === "Escape") closeMenu();
+
 });
 
 /* =====================================
@@ -807,8 +1302,11 @@ const params = new URLSearchParams(window.location.search);
 const categoryParam = params.get("category");
 
 const CATEGORY_NAMES = {
+
   "recommended-texts": "JAMB Recommended Texts",
+
   "syllabus": "JAMB Syllabus"
+
 };
 
 currentCategory =
@@ -818,46 +1316,67 @@ currentCategory =
     : "";
 
 function normalise(value) {
+
   return EP.normalise(value);
+
 }
 
-/* Only display real, uploaded PDF materials. */
+/* =====================================
+   AVAILABLE MATERIALS
+===================================== */
 
 function isAvailable(material) {
+
   return material &&
     material.status !== "placeholder" &&
     material.status !== "unavailable" &&
     typeof material.file === "string" &&
     material.file.toLowerCase().endsWith(".pdf");
+
 }
 
 function getVisibleMaterials() {
+
   let results = allMaterials.filter(isAvailable);
 
   if (currentCategory) {
+
     results = results.filter(material =>
+
       normalise(material.category) === normalise(currentCategory)
+
     );
+
   }
 
   if (currentSearch) {
+
     const query = normalise(currentSearch);
 
     results = results.filter(material => {
 
       const searchable = normalise([
+
         material.title,
+
         material.subject,
+
         material.description,
+
         material.category,
+
         ...(Array.isArray(material.tags) ? material.tags : [])
+
       ].join(" "));
 
       return searchable.includes(query);
+
     });
+
   }
 
   return results;
+
 }
 
 /* =====================================
@@ -867,6 +1386,7 @@ function getVisibleMaterials() {
 function createMaterialCard(material) {
 
   const card = document.createElement("article");
+
   card.className = "material-card";
 
   const id = String(material.id);
@@ -874,7 +1394,11 @@ function createMaterialCard(material) {
   const isSaved = EP.isFavourite(id);
 
   const title = EP.escapeHTML(material.title);
-  const subject = EP.escapeHTML(material.subject || "General");
+
+  const subject = EP.escapeHTML(
+    material.subject || "General"
+  );
+
   const description = EP.escapeHTML(
     material.description || "Open this material to begin reading."
   );
@@ -888,19 +1412,26 @@ function createMaterialCard(material) {
     : "";
 
   card.innerHTML = `
+
     <div class="material-top">
 
       <div class="pdf-icon">
-        <i class="fas fa-file-pdf"></i>
+
+        <i class="fas fa-file-pdf" aria-hidden="true"></i>
+
       </div>
 
       <button class="favourite-btn ${isSaved ? "saved" : ""}"
+
         type="button"
+
         data-action="favourite"
+
         aria-label="${isSaved ? "Remove from favourites" : "Add to favourites"}"
+
         aria-pressed="${isSaved}">
 
-        <i class="${isSaved ? "fas" : "far"} fa-star"></i>
+        <i class="${isSaved ? "fas" : "far"} fa-star" aria-hidden="true"></i>
 
       </button>
 
@@ -911,51 +1442,71 @@ function createMaterialCard(material) {
     <p>${description}</p>
 
     <p style="margin-top:8px;">
-      <i class="fas fa-book-open"></i>
+
+      <i class="fas fa-book-open" aria-hidden="true"></i>
+
       ${subject}
+
     </p>
 
     <div class="material-meta">
 
       <div>
+
         <span class="material-tag">${category}</span>
+
         ${year}
+
       </div>
 
-      <button class="open-material" type="button"
+      <button class="open-material"
+
+        type="button"
+
         data-action="open">
 
-        READ NOW <i class="fas fa-arrow-right"></i>
+        READ NOW
+
+        <i class="fas fa-arrow-right" aria-hidden="true"></i>
 
       </button>
 
     </div>
+
   `;
 
-  /* Safe event listeners: no inline JavaScript. */
-
   card.querySelector('[data-action="favourite"]')
+
     .addEventListener("click", () => {
 
       EP.toggleFavourite(id);
 
       renderSearchResults();
+
       renderFavourites();
 
     });
 
   card.querySelector('[data-action="open"]')
+
     .addEventListener("click", () => {
 
       try {
+
         EP.openReader(id);
+
       } catch (error) {
-        alert(error.message);
+
+        console.error("Unable to open material:", error);
+
+        alert(error.message || "Unable to open this material.");
+
       }
 
     });
 
   return card;
+
 }
 
 /* =====================================
@@ -973,16 +1524,23 @@ function renderMaterials(materials, container) {
     empty.className = "empty-state";
 
     empty.innerHTML = `
-      <i class="fas fa-folder-open"></i>
+
+      <i class="fas fa-folder-open" aria-hidden="true"></i>
+
       <p>No available materials found.</p>
+
     `;
 
     container.appendChild(empty);
+
     return;
+
   }
 
   materials.forEach(material => {
+
     container.appendChild(createMaterialCard(material));
+
   });
 
 }
@@ -1011,7 +1569,7 @@ function updateHeading() {
   } else {
 
     materialsHeading.textContent =
-      "Recently Added Materials";
+      "Recently Added Study Materials";
 
     materialsDescription.textContent =
       "Discover available resources in your library.";
@@ -1024,12 +1582,13 @@ function renderSearchResults() {
 
   const results = getVisibleMaterials();
 
-  // Show the newest catalogue entries first.
   const recent = [...results].reverse();
 
   renderMaterials(recent.slice(0, 12), materialsGrid);
 
   updateHeading();
+
+  materialsGrid.setAttribute("aria-busy", "false");
 
 }
 
@@ -1040,6 +1599,7 @@ function renderSearchResults() {
 function renderFavourites() {
 
   const saved = EP.getFavouriteMaterials()
+
     .filter(isAvailable);
 
   renderMaterials(saved, favouritesGrid);
@@ -1064,20 +1624,28 @@ globalSearch.addEventListener("input", () => {
 
 async function initialiseLibrary() {
 
+  if (!EP) return;
+
   try {
 
     await EP.loadCatalogue();
 
     const data = EP.getCatalogue();
 
-    allMaterials = data.materials || [];
+    allMaterials = Array.isArray(data.materials)
+      ? data.materials
+      : [];
 
     renderSearchResults();
+
     renderFavourites();
 
     console.log(
+
       "Exam Pilot Study Library loaded successfully.",
+
       EP.getStatistics()
+
     );
 
   } catch (error) {
@@ -1085,14 +1653,25 @@ async function initialiseLibrary() {
     console.error("Library loading error:", error);
 
     materialsGrid.innerHTML = `
+
       <div class="empty-state">
-        <i class="fas fa-triangle-exclamation"></i>
+
+        <i class="fas fa-triangle-exclamation" aria-hidden="true"></i>
+
         <p>
+
           Unable to load the Study Library catalogue.
-          Please check catalog.json and library.js.
+
+          Please check that catalogue.json and library.js
+          are correctly configured.
+
         </p>
+
       </div>
+
     `;
+
+    materialsGrid.setAttribute("aria-busy", "false");
 
   }
 
@@ -1103,4 +1682,5 @@ initialiseLibrary();
 </script>
 
 </body>
+
 </html>
