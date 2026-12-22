@@ -1,13 +1,51 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#06183c">
-<meta name="description" content="Exam Pilot - Free JAMB, WAEC and NECO practice, study notes and exam preparation.">
-<title>Exam Pilot | Practice. Learn. Excel.</title>
 
-<meta name="google-site-verification" content="1doyGg58vWDB63OnwXSzxvwwUUJ8kNNR79OKxCnPeAU" />
+<title>Exam Pilot – Free JAMB, WAEC & NECO CBT Practice</title>
+
+<meta name="description" content="Exam Pilot is a free Nigerian exam preparation platform offering JAMB, WAEC and NECO practice questions, online CBT examinations, study notes and learning resources.">
+
+<meta name="keywords" content="Exam Pilot, Exam Pilo, JAMB practice, free JAMB questions, WAEC practice, NECO practice, free CBT, JAMB CBT Nigeria, study notes">
+
+<meta name="author" content="Exam Pilot">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<link rel="canonical" href="https://owodunnimubarak7-blip.github.io/Exam-Pilot/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Exam Pilot – Free JAMB, WAEC & NECO CBT Practice">
+<meta property="og:description" content="Prepare for JAMB, WAEC and NECO with free practice questions, CBT examinations and study resources on Exam Pilot.">
+<meta property="og:url" content="https://owodunnimubarak7-blip.github.io/Exam-Pilot/">
+<meta property="og:site_name" content="Exam Pilot">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Exam Pilot – Free Exam Preparation">
+<meta name="twitter:description" content="Free JAMB, WAEC and NECO practice questions and CBT preparation.">
+
+<!-- GOOGLE SEARCH CONSOLE VERIFICATION -->
+<meta name="google-site-verification" content="1doyGg58vWDB63OnwXSzxvwwUUJ8kNNR79OKxCnPeAU">
+
+<!-- EDUCATIONAL WEBSITE STRUCTURED DATA -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Exam Pilot",
+  "alternateName": ["Exam Pilo", "Exam Pilot Nigeria"],
+  "url": "https://owodunnimubarak7-blip.github.io/Exam-Pilot/",
+  "description": "Free JAMB, WAEC and NECO examination preparation platform offering practice questions, CBT examinations and study resources.",
+  "inLanguage": "en-NG",
+  "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": "student"
+  }
+}
+</script>
 
 <style>
 :root{
@@ -33,12 +71,13 @@ background:var(--page);
 color:var(--ink);
 font-family:Inter,"Segoe UI",Arial,sans-serif;
 padding-bottom:84px;
-visibility:hidden
 }
 
-body.auth-ready{visibility:visible}
+/* PUBLIC HOMEPAGE:
+   Do not hide this page while Firebase loads. */
 
 button{font:inherit;border:0;cursor:pointer}
+
 button:focus-visible{
 outline:3px solid #f2b91b;
 outline-offset:3px
@@ -632,52 +671,6 @@ max-width:90%
 
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* AUTHENTICATION ERROR */
-
-.auth-error{
-display:none;
-position:fixed;
-inset:0;
-z-index:100;
-background:#06183c;
-color:#fff;
-align-items:center;
-justify-content:center;
-padding:25px
-}
-
-.auth-error.show{display:flex}
-
-.auth-error-card{
-width:100%;
-max-width:420px;
-background:#0b214b;
-border:1px solid #284775;
-border-radius:20px;
-padding:30px 23px;
-text-align:center
-}
-
-.auth-error-card h2{
-font-size:23px;
-margin-bottom:12px
-}
-
-.auth-error-card p{
-color:#c6d4ed;
-font-size:14px;
-line-height:1.6;
-margin-bottom:20px
-}
-
-.auth-error-card button{
-background:#08bd83;
-color:#062c29;
-padding:13px 24px;
-border-radius:30px;
-font-weight:800
-}
-
 /* TABLET AND DESKTOP */
 
 @media(min-width:800px){
@@ -754,7 +747,6 @@ font-weight:800
 .bottom-nav{padding-top:8px}
 .nav-item{font-size:9px;min-width:43px}
 .nav-item svg{width:20px;height:20px}
-
 }
 
 /* SMALL MOBILE */
@@ -773,7 +765,6 @@ font-weight:800
 .exam-card strong{font-size:17px}
 .motivation-btn{padding:9px}
 .trophy-art{width:53px}
-
 }
 </style>
 </head>
@@ -812,7 +803,7 @@ font-weight:800
 </svg>
 </button>
 
-<button type="button" class="profile" id="profileButton" onclick="openProfilePage()" aria-label="Open student profile">
+<button type="button" class="profile" id="profileButton" onclick="openProfilePage()" aria-label="Sign in or open student profile">
 
 <span class="profile-icon">
 <svg viewBox="0 0 24 24" fill="currentColor">
@@ -823,7 +814,7 @@ font-weight:800
 
 <span>
 <small id="profileGreeting">Welcome to Exam Pilot</small>
-<strong id="profileName">Checking account...</strong>
+<strong id="profileName">Sign In / Register</strong>
 </span>
 
 <span class="chevron">⌄</span>
@@ -833,7 +824,7 @@ font-weight:800
 </div>
 </header>
 
-<!-- HERO -->
+<!-- PUBLIC HERO -->
 
 <section class="hero">
 
@@ -841,7 +832,7 @@ font-weight:800
 
 <h2>Your Success<br>Starts <span>Here!</span></h2>
 
-<p>Practice past questions, build confidence and ace your JAMB, WAEC or NECO exam.</p>
+<p>Prepare for JAMB, WAEC and NECO with free practice questions, CBT examinations, study notes and learning resources.</p>
 
 <button type="button" class="primary-btn" onclick="go('practice')">
 <svg viewBox="0 0 24 24">
@@ -1031,6 +1022,9 @@ Go for it <span aria-hidden="true">›</span>
 <div class="footer-line">
 Exam Pilot <span>•</span> Free Practice for JAMB, WAEC &amp; NECO
 </div>
+<p style="margin-top:12px">
+Free exam preparation resources for Nigerian students.
+</p>
 </footer>
 
 </div>
@@ -1088,22 +1082,9 @@ More
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- AUTHENTICATION ERROR SCREEN -->
-
-<div class="auth-error" id="authError">
-<div class="auth-error-card">
-<h2>Connection Problem</h2>
-<p id="authErrorMessage">
-Exam Pilot couldn't verify your account. Please check your internet connection and try again.
-</p>
-<button type="button" onclick="window.location.reload()">Try Again</button>
-</div>
-</div>
-
 <!-- WEBSITE NAVIGATION -->
 
 <script>
-
 "use strict";
 
 const PAGE_ROUTES = {
@@ -1124,7 +1105,6 @@ help: "help.html"
 };
 
 function go(page) {
-
 const destination = PAGE_ROUTES[page];
 
 if (!destination) {
@@ -1132,41 +1112,28 @@ notify("This page is not available yet.");
 return;
 }
 
-const url = new URL(destination, window.location.href);
-window.location.href = url.href;
-
+window.location.href = new URL(destination, window.location.href).href;
 }
 
 function chooseExam(exam) {
-
 const url = new URL("practice.html", window.location.href);
-
 url.searchParams.set("exam", exam);
-
 window.location.href = url.href;
-
 }
 
 function subject(name) {
-
 const url = new URL("practice.html", window.location.href);
-
 url.searchParams.set("subject", name);
-
 window.location.href = url.href;
-
 }
 
 let toastTimer = null;
 
 function notify(message) {
-
 const toast = document.getElementById("toast");
-
 if (!toast) return;
 
 toast.textContent = message;
-
 toast.classList.add("show");
 
 clearTimeout(toastTimer);
@@ -1174,30 +1141,38 @@ clearTimeout(toastTimer);
 toastTimer = setTimeout(() => {
 toast.classList.remove("show");
 }, 2500);
-
 }
 
 /* PROFILE NAVIGATION */
 
 function openProfilePage() {
+
 const user = typeof window.getExamPilotUser === "function"
-  ? window.getExamPilotUser()
-  : null;
+? window.getExamPilotUser()
+: null;
+
+/* Logged-out visitors go to the login/register page. */
+
+if (!user) {
+window.location.href = new URL("auth.html", window.location.href).href;
+return;
+}
+
+try {
+sessionStorage.setItem("ep_verified_uid", user.uid);
+
+sessionStorage.setItem("ep_user_profile", JSON.stringify({
+uid: user.uid,
+displayName: user.displayName || "",
+email: user.email || "",
+photoURL: user.photoURL || ""
+}));
+} catch (error) {
+console.warn("Could not save profile session:", error);
+}
 
 const url = new URL("profile.html", window.location.href);
-
-if (user) {
-  try {
-    sessionStorage.setItem("ep_verified_uid", user.uid);
-    sessionStorage.setItem("ep_user_profile", JSON.stringify({
-      uid: user.uid,
-      displayName: user.displayName || "",
-      email: user.email || "",
-      photoURL: user.photoURL || ""
-    }));
-  } catch {}
-  url.searchParams.set("uid", user.uid);
-}
+url.searchParams.set("uid", user.uid);
 
 window.location.href = url.href;
 }
@@ -1224,6 +1199,32 @@ return data;
 
 window.updatePerformance = updatePerformance;
 
+/* INITIAL PUBLIC STATE */
+
+function showSignedOutState() {
+
+const profileName = document.getElementById("profileName");
+const profileGreeting = document.getElementById("profileGreeting");
+const profileButton = document.getElementById("profileButton");
+
+if (profileName) {
+profileName.textContent = "Sign In / Register";
+}
+
+if (profileGreeting) {
+profileGreeting.textContent = "Welcome to Exam Pilot";
+}
+
+if (profileButton) {
+profileButton.setAttribute(
+"aria-label",
+"Sign in or create an Exam Pilot account"
+);
+}
+}
+
+showSignedOutState();
+
 </script>
 
 <!-- FIREBASE AUTHENTICATION -->
@@ -1245,143 +1246,95 @@ browserLocalPersistence
 /* FIREBASE CONFIGURATION */
 
 const firebaseConfig = {
-
 apiKey: "AIzaSyD05LRLDK3x4EohzvGFNTCwP0eaF50HoaE",
-
 authDomain: "exam-pilot-51fbe.firebaseapp.com",
-
 projectId: "exam-pilot-51fbe",
-
 storageBucket: "exam-pilot-51fbe.firebasestorage.app",
-
 messagingSenderId: "861356898551",
-
 appId: "1:861356898551:web:002760b4e0838fb39b7bf2"
-
 };
-
-/* ELEMENTS */
-
-const profileName = document.getElementById("profileName");
-
-const profileGreeting = document.getElementById("profileGreeting");
-
-const profileButton = document.getElementById("profileButton");
-
-const authError = document.getElementById("authError");
-
-const authErrorMessage = document.getElementById("authErrorMessage");
 
 /* AUTHENTICATION VARIABLES */
 
 let auth = null;
-
 let currentUser = null;
 
-let redirectingToLogin = false;
-
-/* SHOW PAGE */
-
-function revealPage() {
-document.body.classList.add("auth-ready");
-}
-
-/* SHOW AUTHENTICATION ERROR */
-
-function showError(error) {
-
-console.error("Exam Pilot authentication error:", error);
-
-currentUser = null;
-
-authErrorMessage.textContent =
-"Exam Pilot couldn't connect to Firebase Authentication. Check your internet connection and Firebase configuration, then try again.";
-
-authError.classList.add("show");
-
-revealPage();
-
-}
-
-/* REDIRECT TO LOGIN */
-
-function redirectToLogin() {
-
-if (redirectingToLogin) return;
-
-redirectingToLogin = true;
-
-try {
-sessionStorage.removeItem("ep_verified_uid");
-sessionStorage.removeItem("ep_user_profile");
-} catch {}
-
-const currentFile =
-window.location.pathname.split("/").pop() || "index.html";
-
-if (currentFile === "auth.html") {
-redirectingToLogin = false;
-revealPage();
-return;
-}
-
-window.location.replace(new URL("auth.html", window.location.href).href);
-
-}
-
-/* DISPLAY STUDENT */
+/* DISPLAY SIGNED-IN STUDENT */
 
 function displayUser(user) {
 
-if (!user) return;
+if (!user) {
+showSignedOutState();
+return;
+}
 
 currentUser = user;
 
 try {
 sessionStorage.setItem("ep_verified_uid", user.uid);
+
 sessionStorage.setItem("ep_user_profile", JSON.stringify({
 uid: user.uid,
 displayName: user.displayName || "",
 email: user.email || "",
 photoURL: user.photoURL || ""
 }));
-} catch {}
+} catch (error) {
+console.warn("Profile session storage unavailable:", error);
+}
 
 const name =
 user.displayName ||
 (user.email ? user.email.split("@")[0] : "Student");
 
+const profileName = document.getElementById("profileName");
+const profileGreeting = document.getElementById("profileGreeting");
+const profileButton = document.getElementById("profileButton");
+
+if (profileName) {
 profileName.textContent = name;
+}
 
+if (profileGreeting) {
 profileGreeting.textContent = "Welcome back";
+}
 
+if (profileButton) {
 profileButton.setAttribute(
 "aria-label",
 "Open profile for " + name
 );
-
-revealPage();
+}
 
 }
 
-/* HANDLE FIREBASE AUTHENTICATION CHANGES */
+/* HANDLE AUTHENTICATION STATE */
+
+/*
+IMPORTANT:
+A visitor without an account must NOT be redirected
+away from the public homepage.
+*/
 
 function handleAuthState(user) {
 
 if (user) {
-
-console.log("Exam Pilot: Student successfully authenticated.");
-
+console.log("Exam Pilot: Authenticated student.");
 displayUser(user);
-
 } else {
 
-console.log("Exam Pilot: No authenticated student.");
+console.log("Exam Pilot: Public visitor.");
 
 currentUser = null;
 
-redirectToLogin();
+try {
+sessionStorage.removeItem("ep_verified_uid");
+sessionStorage.removeItem("ep_user_profile");
+} catch (error) {
+console.warn("Session storage unavailable:", error);
+}
 
+showSignedOutState();
 }
 
 }
@@ -1398,25 +1351,62 @@ const app = getApps().length > 0
 
 auth = getAuth(app);
 
+/* Keep existing persistent login behaviour. */
+
 await setPersistence(
 auth,
 browserLocalPersistence
 );
 
-/* Wait for IndexedDB session restoration before evaluating auth state */
+/* Wait for Firebase to restore an existing session. */
+
 if (typeof auth.authStateReady === "function") {
 await auth.authStateReady();
 }
 
+/* Listen for sign-in and sign-out changes. */
+
 onAuthStateChanged(
 auth,
 handleAuthState,
-showError
+(error) => {
+
+/*
+Firebase errors must not prevent Google
+or ordinary visitors from seeing the homepage.
+*/
+
+console.error(
+"Exam Pilot Firebase authentication error:",
+error
+);
+
+currentUser = null;
+showSignedOutState();
+
+notify("Account status could not be checked. You can still explore Exam Pilot.");
+
+}
 );
 
 } catch (error) {
 
-showError(error);
+/*
+Firebase unavailable:
+Keep the public homepage accessible.
+*/
+
+console.error(
+"Exam Pilot Firebase initialization failed:",
+error
+);
+
+currentUser = null;
+auth = null;
+
+showSignedOutState();
+
+notify("Account services are temporarily unavailable. Please try again later.");
 
 }
 
@@ -1436,7 +1426,7 @@ window.getExamPilotAuth = function() {
 return auth;
 };
 
-/* START FIREBASE */
+/* START FIREBASE WITHOUT BLOCKING THE PUBLIC HOMEPAGE */
 
 initializeAuthentication();
 
