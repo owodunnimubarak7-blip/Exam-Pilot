@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,29 +7,24 @@
 <meta name="theme-color" content="#030b29">
 <meta name="color-scheme" content="dark light">
 
-<!-- PRIMARY SEO -->
 <title>Free JAMB Study Notes by Subject | Exam Pilot</title>
 
-<meta name="description" content="Study for JAMB with free subject-based study notes from Exam Pilot. Explore Mathematics, English, Government, Economics, Biology, Literature and other subjects.">
+<meta name="description" content="Access free JAMB study notes by subject. Explore Government, Economics, Mathematics, English, Biology, Literature and more with Exam Pilot.">
 
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-
-<meta name="googlebot" content="index, follow">
-
+<meta name="robots" content="index, follow">
 <meta name="author" content="Exam Pilot">
 
-<!-- SOCIAL MEDIA SEO -->
+<link rel="canonical" href="https://owodunnimubarak7-blip.github.io/EXAM-PILOT/study-notes.html">
+
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Exam Pilot">
-<meta property="og:title" content="Free JAMB Study Notes by Subject | Exam Pilot">
-<meta property="og:description" content="Explore free JAMB study notes, organised by subject. Learn smarter and prepare for your examinations with Exam Pilot.">
-<meta property="og:locale" content="en_NG">
+<meta property="og:title" content="Free JAMB Study Notes | Exam Pilot">
+<meta property="og:description" content="Explore free subject-based JAMB study notes with Exam Pilot.">
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Free JAMB Study Notes | Exam Pilot">
-<meta name="twitter:description" content="Access free JAMB study notes across multiple subjects with Exam Pilot.">
+<meta name="twitter:description" content="Study smarter with free JAMB learning materials.">
 
-<!-- PERFORMANCE -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -39,33 +32,17 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-<!-- STRUCTURED DATA -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "Free JAMB Study Notes by Subject",
-  "description": "Free subject-based JAMB study notes and learning resources for Nigerian students.",
+  "description": "Free subject-based examination study notes for Nigerian students.",
   "inLanguage": "en-NG",
   "isPartOf": {
     "@type": "WebSite",
-    "name": "Exam Pilot",
-    "description": "Free JAMB, WAEC and NECO examination preparation platform."
-  },
-  "about": [
-    {
-      "@type": "Thing",
-      "name": "JAMB examination preparation"
-    },
-    {
-      "@type": "Thing",
-      "name": "Study notes"
-    },
-    {
-      "@type": "Thing",
-      "name": "Nigerian education"
-    }
-  ]
+    "name": "Exam Pilot"
+  }
 }
 </script>
 
@@ -133,7 +110,7 @@ input:focus-visible {
   outline-offset:3px;
 }
 
-/* TOPBAR */
+/* HEADER */
 
 .topbar {
   height:75px;
@@ -323,6 +300,7 @@ input:focus-visible {
   top:50%;
   transform:translateY(-50%);
   color:var(--muted);
+  pointer-events:none;
 }
 
 .search-box input {
@@ -504,6 +482,39 @@ input:focus-visible {
   border-color:rgba(255,80,80,.3);
 }
 
+/* NOTE FILTERS */
+
+.note-controls {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.note-controls .search-box {
+  margin:0;
+  flex:1;
+  min-width:200px;
+}
+
+.filter-btn {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:12px 15px;
+  border-radius:11px;
+  font-size:11px;
+  font-weight:800;
+}
+
+.filter-btn.active {
+  background:rgba(0,237,139,.12);
+  color:var(--green);
+  border-color:var(--green);
+}
+
 /* NOTES */
 
 .notes-grid {
@@ -564,11 +575,6 @@ input:focus-visible {
   color:var(--green);
 }
 
-.status-pill.placeholder {
-  background:rgba(255,202,82,.15);
-  color:#ffca52;
-}
-
 .favourite-btn {
   background:transparent;
   border:none;
@@ -590,7 +596,7 @@ input:focus-visible {
 .note-card p {
   color:var(--muted);
   font-size:11px;
-  line-height:1.6;
+  line-height:1.7;
   flex:1;
 }
 
@@ -657,6 +663,10 @@ footer {
 
 footer strong {
   color:var(--green);
+}
+
+footer a:hover {
+  color:var(--green) !important;
 }
 
 /* RESPONSIVE */
@@ -736,6 +746,14 @@ footer strong {
   .section-heading h2 {
     font-size:18px;
   }
+
+  .note-controls {
+    align-items:stretch;
+  }
+
+  .filter-btn {
+    width:100%;
+  }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -755,13 +773,10 @@ footer strong {
 <header class="topbar">
 
   <a href="index.html" class="brand" aria-label="Exam Pilot homepage">
-
     <div class="brand-icon">
       <i class="fas fa-graduation-cap"></i>
     </div>
-
     <div>EXAM <span>PILOT</span></div>
-
   </a>
 
   <div class="top-actions">
@@ -770,18 +785,14 @@ footer strong {
       id="themeToggle"
       aria-label="Toggle colour theme"
       title="Toggle theme">
-
       <i class="fas fa-sun"></i>
-
     </button>
 
     <button class="icon-btn menu-btn"
       id="menuToggle"
       aria-label="Open navigation menu"
       aria-expanded="false">
-
       <i class="fas fa-bars"></i>
-
     </button>
 
   </div>
@@ -790,9 +801,7 @@ footer strong {
 
 <div class="drawer-overlay" id="drawerOverlay"></div>
 
-<aside class="nav-drawer"
-  id="navDrawer"
-  aria-label="Main navigation">
+<aside class="nav-drawer" id="navDrawer" aria-label="Main navigation">
 
   <h3>Navigation</h3>
 
@@ -808,11 +817,8 @@ footer strong {
     <i class="fas fa-book-open"></i> Study Library
   </a>
 
-  <a href="study-notes.html" class="nav-link active"
-    aria-current="page">
-
+  <a href="study-notes.html" class="nav-link active" aria-current="page">
     <i class="fas fa-book"></i> Study Notes
-
   </a>
 
   <a href="cbt.html" class="nav-link">
@@ -823,22 +829,16 @@ footer strong {
 
 <main class="container">
 
-  <!-- HERO -->
-
   <section class="hero">
 
     <a href="study-library.html" class="back-link">
-
       <i class="fas fa-arrow-left"></i>
       Back to Study Library
-
     </a>
 
     <div class="eyebrow">
-
       <i class="fas fa-graduation-cap"></i>
       EXAM PILOT LEARNING CENTRE
-
     </div>
 
     <h1>
@@ -856,55 +856,36 @@ footer strong {
     </p>
 
     <div class="search-box">
-
       <i class="fas fa-search"></i>
-
       <input
         type="search"
         id="subjectSearch"
         placeholder="Search for a subject..."
-        aria-label="Search for a subject"
+        aria-label="Search subjects"
         autocomplete="off">
-
     </div>
 
   </section>
-
-  <!-- SUBJECTS -->
 
   <section class="section" id="subjectsSection">
 
     <div class="section-heading">
-
       <div>
-
         <h2>Browse by Subject</h2>
-
-        <p id="subjectCount">
-          Explore available JAMB subjects.
-        </p>
-
+        <p id="subjectCount">Loading subjects...</p>
       </div>
-
     </div>
 
     <div class="subject-grid" id="subjectGrid">
-
       <div class="empty-state">
         <i class="fas fa-spinner fa-spin"></i>
         Loading subjects...
       </div>
-
     </div>
 
   </section>
 
-  <!-- SELECTED SUBJECT -->
-
-  <section
-    class="selected-panel"
-    id="selectedPanel"
-    aria-live="polite">
+  <section class="selected-panel" id="selectedPanel" aria-live="polite">
 
     <div class="selected-header">
 
@@ -915,54 +896,51 @@ footer strong {
         </div>
 
         <div>
-
           <h2 id="selectedSubjectName">Subject</h2>
-
           <p id="selectedSubjectDescription">
             Available study materials
           </p>
-
         </div>
 
       </div>
 
       <button class="clear-btn" id="clearSubject">
-
         <i class="fas fa-arrow-left"></i>
         All Subjects
-
       </button>
 
     </div>
 
     <div class="status-banner" id="statusBanner">
-
       <i class="fas fa-circle-info"></i>
-
       <span id="statusBannerText"></span>
-
     </div>
 
-    <div class="search-box" style="margin:0 0 20px;">
+    <div class="note-controls">
 
-      <i class="fas fa-search"></i>
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input
+          type="search"
+          id="noteSearch"
+          placeholder="Search notes in this subject..."
+          aria-label="Search study notes"
+          autocomplete="off">
+      </div>
 
-      <input
-        type="search"
-        id="noteSearch"
-        placeholder="Search notes in this subject..."
-        aria-label="Search study notes"
-        autocomplete="off">
+      <button class="filter-btn" id="favouriteFilter"
+        type="button" aria-pressed="false">
+        <i class="far fa-star"></i>
+        My Favourites
+      </button>
 
     </div>
 
     <div class="notes-grid" id="notesGrid">
-
       <div class="empty-state">
         <i class="fas fa-spinner fa-spin"></i>
         Loading study materials...
       </div>
-
     </div>
 
   </section>
@@ -987,9 +965,7 @@ footer strong {
 
   <a href="study-library.html"
     style="color:var(--muted);font-weight:700;">
-
     Explore Study Library
-
   </a>
 
 </footer>
@@ -999,7 +975,7 @@ footer strong {
 
 /* =========================================
    EXAM PILOT STUDY NOTES
-   SEO + CENTRAL CATALOGUE INTEGRATION
+   CENTRAL CATALOGUE VERSION 2
 ========================================= */
 
 
@@ -1007,40 +983,204 @@ footer strong {
    DOM ELEMENTS
 ========================================= */
 
-const themeToggle = document.getElementById("themeToggle");
+const $ = id => document.getElementById(id);
 
-const menuToggle = document.getElementById("menuToggle");
+const themeToggle = $("themeToggle");
+const menuToggle = $("menuToggle");
+const navDrawer = $("navDrawer");
+const drawerOverlay = $("drawerOverlay");
 
-const navDrawer = document.getElementById("navDrawer");
+const subjectGrid = $("subjectGrid");
+const subjectSearch = $("subjectSearch");
+const subjectCount = $("subjectCount");
 
-const drawerOverlay = document.getElementById("drawerOverlay");
+const selectedPanel = $("selectedPanel");
+const selectedSubjectName = $("selectedSubjectName");
+const selectedSubjectDescription = $("selectedSubjectDescription");
 
-const subjectGrid = document.getElementById("subjectGrid");
+const notesGrid = $("notesGrid");
+const noteSearch = $("noteSearch");
 
-const subjectSearch = document.getElementById("subjectSearch");
+const statusBanner = $("statusBanner");
+const statusBannerText = $("statusBannerText");
 
-const subjectCount = document.getElementById("subjectCount");
+const favouriteFilter = $("favouriteFilter");
 
-const selectedPanel = document.getElementById("selectedPanel");
 
-const selectedSubjectName = document.getElementById("selectedSubjectName");
+/* =========================================
+   CONFIGURATION
+========================================= */
 
-const selectedSubjectDescription =
-  document.getElementById("selectedSubjectDescription");
+const CONFIG = {
+  cataloguePath: "catalog.json",
+  readerPath: "reader.html",
+  themeKey: "examPilotTheme",
+  favouriteKey: "examPilotFavourites"
+};
 
-const notesGrid = document.getElementById("notesGrid");
 
-const noteSearch = document.getElementById("noteSearch");
+/* =========================================
+   SUBJECT ICON DATABASE
+========================================= */
 
-const statusBanner = document.getElementById("statusBanner");
+const defaultSubjects = [
 
-const statusBannerText = document.getElementById("statusBannerText");
+  {name:"Use of English",icon:"fa-language"},
+  {name:"Mathematics",icon:"fa-calculator"},
+  {name:"Physics",icon:"fa-atom"},
+  {name:"Chemistry",icon:"fa-flask"},
+  {name:"Biology",icon:"fa-dna"},
+  {name:"Agricultural Science",icon:"fa-seedling"},
+  {name:"Economics",icon:"fa-chart-line"},
+  {name:"Government",icon:"fa-landmark"},
+  {name:"Literature in English",icon:"fa-book-open"},
+  {name:"Commerce",icon:"fa-store"},
+  {name:"Accounting",icon:"fa-file-invoice-dollar"},
+  {name:"Geography",icon:"fa-earth-africa"},
+  {name:"Christian Religious Studies",icon:"fa-cross"},
+  {name:"Islamic Religious Studies",icon:"fa-moon"},
+  {name:"History",icon:"fa-monument"},
+  {name:"Civic Education",icon:"fa-people-group"},
+  {name:"Computer Studies",icon:"fa-computer"},
+  {name:"Fine Arts",icon:"fa-palette"},
+  {name:"French",icon:"fa-language"},
+  {name:"Hausa",icon:"fa-comments"},
+  {name:"Igbo",icon:"fa-comments"},
+  {name:"Yoruba",icon:"fa-comments"},
+  {name:"Arabic",icon:"fa-language"},
+  {name:"Home Economics",icon:"fa-house"},
+  {name:"Technical Drawing",icon:"fa-ruler-combined"},
+  {name:"Music",icon:"fa-music"},
+  {name:"Insurance",icon:"fa-shield-halved"},
+  {name:"Office Practice",icon:"fa-briefcase"}
+
+];
+
+
+/* =========================================
+   APPLICATION STATE
+========================================= */
+
+let subjects = [...defaultSubjects];
+
+let allMaterials = [];
+
+let catalogueLoaded = false;
+
+let selectedSubject = "";
+
+let showingFavourites = false;
+
+
+/* =========================================
+   GENERAL HELPERS
+========================================= */
+
+function escapeHTML(value) {
+
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+
+}
+
+
+function normalise(value) {
+
+  return String(value ?? "")
+    .toLowerCase()
+    .replace(/&/g,"and")
+    .replace(/[^a-z0-9]+/g," ")
+    .trim();
+
+}
+
+
+function getMaterialId(material) {
+
+  return String(
+    material?.id ||
+    material?.file ||
+    material?.pdf ||
+    material?.title ||
+    ""
+  );
+
+}
+
+
+function getFavourites() {
+
+  try {
+
+    const result = JSON.parse(
+      localStorage.getItem(CONFIG.favouriteKey) || "[]"
+    );
+
+    return Array.isArray(result)
+      ? result.map(String)
+      : [];
+
+  } catch(error) {
+
+    return [];
+
+  }
+
+}
+
+
+function saveFavourites(items) {
+
+  try {
+
+    localStorage.setItem(
+      CONFIG.favouriteKey,
+      JSON.stringify(items)
+    );
+
+    return true;
+
+  } catch(error) {
+
+    console.warn("Could not save favourites:",error);
+
+    showStatusMessage(
+      "Your browser could not save this favourite.",
+      true
+    );
+
+    return false;
+
+  }
+
+}
+
+
+function showStatusMessage(message,isError=false) {
+
+  statusBannerText.textContent = message;
+
+  statusBanner.classList.add("show");
+
+  statusBanner.classList.toggle("error",isError);
+
+}
+
+
+function hideStatusMessage() {
+
+  statusBanner.classList.remove("show","error");
+
+}
 
 
 /* =========================================
    THEME MANAGEMENT
-
-   Uses the shared Exam Pilot theme key.
 ========================================= */
 
 function applyTheme(theme) {
@@ -1065,24 +1205,38 @@ function applyTheme(theme) {
   );
 
   try {
-    localStorage.setItem("examPilotTheme", selectedTheme);
-  } catch (error) {
-    console.warn("Theme preference could not be saved.", error);
+
+    localStorage.setItem(
+      CONFIG.themeKey,
+      selectedTheme
+    );
+
+  } catch(error) {
+
+    console.warn("Theme preference could not be saved.");
+
   }
 
 }
 
+
 let savedTheme = "dark";
 
 try {
-  savedTheme = localStorage.getItem("examPilotTheme") || "dark";
-} catch (error) {
+
+  savedTheme =
+    localStorage.getItem(CONFIG.themeKey) || "dark";
+
+} catch(error) {
+
   console.warn("Theme storage unavailable.");
+
 }
 
 applyTheme(savedTheme);
 
-themeToggle.addEventListener("click", () => {
+
+themeToggle.addEventListener("click",() => {
 
   applyTheme(
     document.body.classList.contains("light")
@@ -1103,11 +1257,12 @@ function closeMenu() {
 
   drawerOverlay.classList.remove("show");
 
-  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-expanded","false");
 
   menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
 
 }
+
 
 function openMenu() {
 
@@ -1115,13 +1270,14 @@ function openMenu() {
 
   drawerOverlay.classList.add("show");
 
-  menuToggle.setAttribute("aria-expanded", "true");
+  menuToggle.setAttribute("aria-expanded","true");
 
   menuToggle.innerHTML = '<i class="fas fa-times"></i>';
 
 }
 
-menuToggle.addEventListener("click", () => {
+
+menuToggle.addEventListener("click",() => {
 
   navDrawer.classList.contains("open")
     ? closeMenu()
@@ -1129,17 +1285,20 @@ menuToggle.addEventListener("click", () => {
 
 });
 
-drawerOverlay.addEventListener("click", closeMenu);
+
+drawerOverlay.addEventListener("click",closeMenu);
+
 
 document.querySelectorAll(".nav-link").forEach(link => {
 
-  link.addEventListener("click", closeMenu);
+  link.addEventListener("click",closeMenu);
 
 });
 
-document.addEventListener("keydown", event => {
 
-  if (event.key === "Escape") {
+document.addEventListener("keydown",event => {
+
+  if(event.key === "Escape") {
     closeMenu();
   }
 
@@ -1147,187 +1306,7 @@ document.addEventListener("keydown", event => {
 
 
 /* =========================================
-   SUBJECT DATABASE
-========================================= */
-
-const defaultSubjects = [
-
-  { name:"Use of English", icon:"fa-language" },
-
-  { name:"Mathematics", icon:"fa-calculator" },
-
-  { name:"Physics", icon:"fa-atom" },
-
-  { name:"Chemistry", icon:"fa-flask" },
-
-  { name:"Biology", icon:"fa-dna" },
-
-  { name:"Agricultural Science", icon:"fa-seedling" },
-
-  { name:"Economics", icon:"fa-chart-line" },
-
-  { name:"Government", icon:"fa-landmark" },
-
-  { name:"Literature in English", icon:"fa-book-open" },
-
-  { name:"Commerce", icon:"fa-store" },
-
-  { name:"Accounting", icon:"fa-file-invoice-dollar" },
-
-  { name:"Geography", icon:"fa-earth-africa" },
-
-  { name:"Christian Religious Studies", icon:"fa-cross" },
-
-  { name:"Islamic Religious Studies", icon:"fa-moon" },
-
-  { name:"History", icon:"fa-monument" },
-
-  { name:"Civic Education", icon:"fa-people-group" },
-
-  { name:"Computer Studies", icon:"fa-computer" },
-
-  { name:"Fine Arts", icon:"fa-palette" },
-
-  { name:"French", icon:"fa-language" },
-
-  { name:"Hausa", icon:"fa-comments" },
-
-  { name:"Igbo", icon:"fa-comments" },
-
-  { name:"Yoruba", icon:"fa-comments" },
-
-  { name:"Arabic", icon:"fa-language" },
-
-  { name:"Home Economics", icon:"fa-house" },
-
-  { name:"Technical Drawing", icon:"fa-ruler-combined" },
-
-  { name:"Music", icon:"fa-music" },
-
-  { name:"Insurance", icon:"fa-shield-halved" },
-
-  { name:"Office Practice", icon:"fa-briefcase" }
-
-];
-
-let subjects = [...defaultSubjects];
-
-let allMaterials = [];
-
-let catalogueLoaded = false;
-
-let selectedSubject = "";
-
-
-/* =========================================
-   SAFE HELPER FUNCTIONS
-========================================= */
-
-function escapeHTML(value) {
-
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-
-    "&":"&amp;",
-
-    "<":"&lt;",
-
-    ">":"&gt;",
-
-    '"':"&quot;",
-
-    "'":"&#39;"
-
-  })[char]);
-
-}
-
-
-function normalise(value) {
-
-  return String(value || "")
-    .toLowerCase()
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-
-}
-
-
-function getMaterialId(material) {
-
-  return String(
-    material.id ||
-    material.file ||
-    material.pdf ||
-    material.title ||
-    ""
-  );
-
-}
-
-
-function getFavourites() {
-
-  try {
-
-    const result = JSON.parse(
-      localStorage.getItem("examPilotFavourites") || "[]"
-    );
-
-    return Array.isArray(result)
-      ? result.map(String)
-      : [];
-
-  } catch (error) {
-
-    return [];
-
-  }
-
-}
-
-
-function saveFavourites(items) {
-
-  try {
-
-    localStorage.setItem(
-      "examPilotFavourites",
-      JSON.stringify(items)
-    );
-
-  } catch (error) {
-
-    showStatusMessage(
-      "Unable to save favourites. Please check your browser storage.",
-      true
-    );
-
-  }
-
-}
-
-
-function showStatusMessage(message, isError = false) {
-
-  statusBannerText.textContent = message;
-
-  statusBanner.classList.add("show");
-
-  statusBanner.classList.toggle("error", isError);
-
-}
-
-
-function hideStatusMessage() {
-
-  statusBanner.classList.remove("show", "error");
-
-}
-
-
-/* =========================================
-   CENTRAL CATALOGUE
+   CATALOGUE CATEGORY HANDLING
 ========================================= */
 
 function getStudyNotes() {
@@ -1346,6 +1325,67 @@ function getStudyNotes() {
 }
 
 
+/* =========================================
+   MATERIAL AVAILABILITY
+========================================= */
+
+function isAvailable(material) {
+
+  if(!material) return false;
+
+  const status = normalise(material.status);
+
+  if(
+    status !== "ready" &&
+    status !== "available" &&
+    status !== "published"
+  ) {
+
+    return false;
+
+  }
+
+  const file = String(
+    material.file || material.pdf || ""
+  ).trim();
+
+  if(!file) return false;
+
+  if(
+    /^https?:\/\//i.test(file) ||
+    file.startsWith("//") ||
+    file.startsWith("/")
+  ) {
+
+    return false;
+
+  }
+
+  if(/^[a-z][a-z0-9+.-]*:/i.test(file)) {
+
+    return false;
+
+  }
+
+  if(
+    file.split("/").some(part =>
+      part === ".." || part === "."
+    )
+  ) {
+
+    return false;
+
+  }
+
+  return /\.pdf(?:[?#].*)?$/i.test(file);
+
+}
+
+
+/* =========================================
+   AVAILABLE NOTE COUNTS
+========================================= */
+
 function getSubjectNoteCount(subjectName) {
 
   return getStudyNotes().filter(material => {
@@ -1360,28 +1400,51 @@ function getSubjectNoteCount(subjectName) {
 }
 
 
-/* Check that a material has a usable PDF. */
+/* =========================================
+   SUBJECTS FROM CATALOGUE
+========================================= */
 
-function isAvailable(material) {
+function mergeSubjectsFromCatalog(catalogSubjects) {
 
-  if (!material) return false;
+  if(!Array.isArray(catalogSubjects)) {
 
-  const status = normalise(material.status);
+    throw new Error("Catalogue subjects must be an array.");
 
-  if (
-    status === "placeholder" ||
-    status === "unavailable" ||
-    status === "coming soon"
-  ) {
-    return false;
   }
 
-  const file = material.file || material.pdf;
+  const iconMap = new Map(
 
-  return (
-    typeof file === "string" &&
-    /\.pdf(?:[?#].*)?$/i.test(file)
+    defaultSubjects.map(subject => [
+      normalise(subject.name),
+      subject.icon
+    ])
+
   );
+
+  const uniqueSubjects = new Map();
+
+  catalogSubjects.forEach(item => {
+
+    if(typeof item !== "string" || !item.trim()) {
+      return;
+    }
+
+    const name = item.trim();
+
+    const key = normalise(name);
+
+    if(!uniqueSubjects.has(key)) {
+
+      uniqueSubjects.set(key,{
+        name,
+        icon:iconMap.get(key) || "fa-book"
+      });
+
+    }
+
+  });
+
+  subjects = Array.from(uniqueSubjects.values());
 
 }
 
@@ -1403,15 +1466,12 @@ function renderSubjects() {
   subjectCount.textContent =
     `${filtered.length} subject${filtered.length === 1 ? "" : "s"} displayed.`;
 
-  if (!filtered.length) {
+  if(!filtered.length) {
 
     subjectGrid.innerHTML = `
       <div class="empty-state">
-
         <i class="fas fa-search"></i>
-
         No matching subject found.
-
       </div>
     `;
 
@@ -1427,7 +1487,7 @@ function renderSubjects() {
       ? "Explore study materials"
       : count === 0
         ? "No published notes yet"
-        : `${count} study note${count === 1 ? "" : "s"} available`;
+        : `${count} published note${count === 1 ? "" : "s"}`;
 
     const selected =
       normalise(selectedSubject) === normalise(subject.name);
@@ -1441,9 +1501,7 @@ function renderSubjects() {
         aria-pressed="${selected}">
 
         <div class="subject-icon">
-
           <i class="fas ${subject.icon}"></i>
-
         </div>
 
         <h3>${escapeHTML(subject.name)}</h3>
@@ -1458,7 +1516,7 @@ function renderSubjects() {
 
   subjectGrid.querySelectorAll(".subject-card").forEach(card => {
 
-    card.addEventListener("click", () => {
+    card.addEventListener("click",() => {
 
       selectSubject(card.dataset.subject);
 
@@ -1468,14 +1526,15 @@ function renderSubjects() {
 
 }
 
-subjectSearch.addEventListener("input", renderSubjects);
+
+subjectSearch.addEventListener("input",renderSubjects);
 
 
 /* =========================================
    SUBJECT SELECTION
 ========================================= */
 
-function selectSubject(subjectName, shouldScroll = true) {
+function selectSubject(subjectName,shouldScroll=true) {
 
   const matchedSubject = subjects.find(subject => {
 
@@ -1483,15 +1542,27 @@ function selectSubject(subjectName, shouldScroll = true) {
 
   });
 
-  if (!matchedSubject) {
+  if(!matchedSubject) {
 
-    showStatusMessage("The selected subject could not be found.", true);
+    showStatusMessage(
+      "The selected subject could not be found.",
+      true
+    );
 
     return;
 
   }
 
   selectedSubject = matchedSubject.name;
+
+  showingFavourites = false;
+
+  favouriteFilter.classList.remove("active");
+
+  favouriteFilter.setAttribute("aria-pressed","false");
+
+  favouriteFilter.innerHTML =
+    '<i class="far fa-star"></i> My Favourites';
 
   hideStatusMessage();
 
@@ -1508,14 +1579,11 @@ function selectSubject(subjectName, shouldScroll = true) {
 
   renderNotes();
 
-  if (shouldScroll) {
+  if(shouldScroll) {
 
     selectedPanel.scrollIntoView({
-
       behavior:"smooth",
-
       block:"start"
-
     });
 
   }
@@ -1523,39 +1591,88 @@ function selectSubject(subjectName, shouldScroll = true) {
 }
 
 
-document.getElementById("clearSubject").addEventListener("click", () => {
+$("clearSubject").addEventListener("click",() => {
 
   selectedSubject = "";
+
+  showingFavourites = false;
+
+  noteSearch.value = "";
 
   hideStatusMessage();
 
   selectedPanel.classList.remove("show");
 
-  noteSearch.value = "";
+  favouriteFilter.classList.remove("active");
 
   renderSubjects();
 
-  document.getElementById("subjectsSection").scrollIntoView({
-
+  $("subjectsSection").scrollIntoView({
     behavior:"smooth"
-
   });
 
 });
 
 
-noteSearch.addEventListener("input", renderNotes);
+/* =========================================
+   NOTE SEARCH
+========================================= */
+
+noteSearch.addEventListener("input",renderNotes);
 
 
 /* =========================================
-   NOTES RENDERING
+   FAVOURITES FILTER
+========================================= */
+
+favouriteFilter.addEventListener("click",() => {
+
+  showingFavourites = !showingFavourites;
+
+  favouriteFilter.classList.toggle(
+    "active",
+    showingFavourites
+  );
+
+  favouriteFilter.setAttribute(
+    "aria-pressed",
+    String(showingFavourites)
+  );
+
+  favouriteFilter.innerHTML = showingFavourites
+    ? '<i class="fas fa-star"></i> Show All Notes'
+    : '<i class="far fa-star"></i> My Favourites';
+
+  renderNotes();
+
+});
+
+
+/* =========================================
+   NOTE RENDERING
 ========================================= */
 
 function renderNotes() {
 
-  if (!selectedSubject) return;
+  if(!selectedSubject) return;
+
+  if(!catalogueLoaded) {
+
+    notesGrid.innerHTML = `
+      <div class="empty-state">
+        <i class="fas fa-circle-exclamation"></i>
+        The study catalogue is currently unavailable.
+        Please refresh the page or try again later.
+      </div>
+    `;
+
+    return;
+
+  }
 
   const query = normalise(noteSearch.value);
+
+  const favourites = getFavourites();
 
   const notes = getStudyNotes().filter(material => {
 
@@ -1564,27 +1681,45 @@ function renderNotes() {
 
     const available = isAvailable(material);
 
+    const id = getMaterialId(material);
+
     const searchable = normalise([
 
       material.title,
-
       material.description,
-
       material.year,
-
       ...(Array.isArray(material.tags) ? material.tags : [])
 
     ].join(" "));
 
+    const matchesSearch =
+      !query || searchable.includes(query);
+
+    const matchesFavourite =
+      !showingFavourites || favourites.includes(id);
+
     return (
       sameSubject &&
       available &&
-      (!query || searchable.includes(query))
+      matchesSearch &&
+      matchesFavourite
     );
 
   });
 
-  if (!notes.length) {
+  if(!notes.length) {
+
+    let message = "No published study notes are currently available for this subject.";
+
+    if(showingFavourites) {
+
+      message = "You have not added any available notes from this subject to your favourites.";
+
+    } else if(query) {
+
+      message = "No published study notes match your search. Try another keyword.";
+
+    }
 
     notesGrid.innerHTML = `
 
@@ -1592,11 +1727,7 @@ function renderNotes() {
 
         <i class="fas fa-folder-open"></i>
 
-        ${
-          catalogueLoaded
-            ? "No published study notes match your search for this subject. Please check again later."
-            : "The library catalogue could not be loaded. Please check catalog.json."
-        }
+        ${escapeHTML(message)}
 
       </div>
 
@@ -1612,7 +1743,7 @@ function renderNotes() {
 
     const id = getMaterialId(material);
 
-    const saved = getFavourites().includes(id);
+    const saved = favourites.includes(id);
 
     const card = document.createElement("article");
 
@@ -1627,9 +1758,7 @@ function renderNotes() {
       <div class="note-top">
 
         <div class="pdf-icon">
-
           <i class="fas fa-file-pdf"></i>
-
         </div>
 
         <div class="note-top-right">
@@ -1665,9 +1794,7 @@ function renderNotes() {
       <div class="note-footer">
 
         <span class="note-tag">
-
           ${escapeHTML(selectedSubject)}${year}
-
         </span>
 
         <button
@@ -1684,14 +1811,14 @@ function renderNotes() {
     `;
 
     card.querySelector('[data-action="favourite"]')
-      .addEventListener("click", () => {
+      .addEventListener("click",() => {
 
         toggleFavourite(id);
 
       });
 
     card.querySelector('[data-action="open"]')
-      .addEventListener("click", () => {
+      .addEventListener("click",() => {
 
         openMaterial(id);
 
@@ -1705,28 +1832,34 @@ function renderNotes() {
 
 
 /* =========================================
-   FAVOURITES
+   FAVOURITES MANAGEMENT
 ========================================= */
 
 function toggleFavourite(id) {
 
   let favourites = getFavourites();
 
-  if (favourites.includes(id)) {
+  if(favourites.includes(id)) {
 
     favourites = favourites.filter(item => item !== id);
 
-    showStatusMessage("Study note removed from your favourites.");
+    if(!saveFavourites(favourites)) return;
+
+    showStatusMessage(
+      "Study note removed from your favourites."
+    );
 
   } else {
 
     favourites.push(id);
 
-    showStatusMessage("Study note added to your favourites.");
+    if(!saveFavourites(favourites)) return;
+
+    showStatusMessage(
+      "Study note added to your favourites."
+    );
 
   }
-
-  saveFavourites(favourites);
 
   renderNotes();
 
@@ -1734,7 +1867,7 @@ function toggleFavourite(id) {
 
 
 /* =========================================
-   OPEN PDF READER
+   OPEN STUDY MATERIAL
 ========================================= */
 
 function openMaterial(id) {
@@ -1745,7 +1878,7 @@ function openMaterial(id) {
 
   });
 
-  if (!material) {
+  if(!material) {
 
     showStatusMessage(
       "This study material could not be found in catalog.json.",
@@ -1756,10 +1889,10 @@ function openMaterial(id) {
 
   }
 
-  if (!isAvailable(material)) {
+  if(!isAvailable(material)) {
 
     showStatusMessage(
-      "This study material is not currently available.",
+      "This study material is not currently published.",
       true
     );
 
@@ -1768,51 +1901,7 @@ function openMaterial(id) {
   }
 
   window.location.href =
-    "reader.html?id=" + encodeURIComponent(id);
-
-}
-
-
-/* =========================================
-   SUBJECTS FROM CENTRAL CATALOGUE
-========================================= */
-
-function mergeSubjectsFromCatalog(catalogSubjects) {
-
-  if (
-    !Array.isArray(catalogSubjects) ||
-    !catalogSubjects.length
-  ) {
-    return;
-  }
-
-  const iconMap = new Map(
-
-    defaultSubjects.map(subject => [
-
-      normalise(subject.name),
-
-      subject.icon
-
-    ])
-
-  );
-
-  const validSubjects = catalogSubjects
-
-    .filter(name => typeof name === "string" && name.trim())
-
-    .map(name => name.trim());
-
-  if (!validSubjects.length) return;
-
-  subjects = validSubjects.map(name => ({
-
-    name,
-
-    icon:iconMap.get(normalise(name)) || "fa-book"
-
-  }));
+    CONFIG.readerPath + "?id=" + encodeURIComponent(id);
 
 }
 
@@ -1825,48 +1914,59 @@ async function loadCatalogue() {
 
   try {
 
-    const response = await fetch("catalog.json", {
-
+    const response = await fetch(CONFIG.cataloguePath,{
       cache:"no-cache"
-
     });
 
-    if (!response.ok) {
+    if(!response.ok) {
 
       throw new Error(
-        `Catalogue request failed: ${response.status}`
+        `Catalogue request failed: HTTP ${response.status}`
       );
 
     }
 
     const data = await response.json();
 
-    if (!data || typeof data !== "object") {
-
-      throw new Error("Invalid catalogue format.");
-
-    }
-
-    if (
-      !Array.isArray(data) &&
-      Array.isArray(data.subjects)
+    if(
+      !data ||
+      typeof data !== "object" ||
+      Array.isArray(data)
     ) {
 
-      mergeSubjectsFromCatalog(data.subjects);
+      throw new Error("Invalid catalogue structure.");
 
     }
 
-    allMaterials = Array.isArray(data)
-      ? data
-      : Array.isArray(data.materials)
-        ? data.materials
-        : [];
+    if(!Array.isArray(data.subjects)) {
+
+      throw new Error(
+        "The subjects array is missing from catalog.json."
+      );
+
+    }
+
+    if(!Array.isArray(data.materials)) {
+
+      throw new Error(
+        "The materials array is missing from catalog.json."
+      );
+
+    }
+
+    mergeSubjectsFromCatalog(data.subjects);
+
+    allMaterials = data.materials.filter(material => {
+
+      return material && typeof material === "object";
+
+    });
 
     catalogueLoaded = true;
 
     renderSubjects();
 
-    /* Support subject links from other pages. */
+    /* SUPPORT URL SUBJECT SELECTION */
 
     const params = new URLSearchParams(
       window.location.search
@@ -1874,7 +1974,7 @@ async function loadCatalogue() {
 
     const querySubject = params.get("subject");
 
-    if (querySubject) {
+    if(querySubject) {
 
       const matched = subjects.find(subject => {
 
@@ -1885,33 +1985,28 @@ async function loadCatalogue() {
 
       });
 
-      if (matched) {
+      if(matched) {
 
-        selectSubject(matched.name, false);
+        selectSubject(matched.name,false);
 
       }
 
     }
 
-    if (selectedSubject) {
-
-      renderNotes();
-
-    }
-
     console.log(
-      "Exam Pilot Study Notes loaded successfully.",
+      "EXAM PILOT STUDY NOTES INITIALISED",
       {
+        catalogueVersion:data.version || "Unknown",
         subjects:subjects.length,
         materials:allMaterials.length,
         publishedNotes:getStudyNotes().filter(isAvailable).length
       }
     );
 
-  } catch (error) {
+  } catch(error) {
 
     console.error(
-      "Exam Pilot catalogue loading error:",
+      "EXAM PILOT CATALOGUE ERROR:",
       error
     );
 
@@ -1921,14 +2016,14 @@ async function loadCatalogue() {
 
     renderSubjects();
 
-    if (selectedSubject) {
+    if(selectedSubject) {
 
       renderNotes();
 
     }
 
     showStatusMessage(
-      "Unable to load catalog.json. Please check that the file exists in your repository and is accessible.",
+      "Unable to load catalog.json. Check that the file exists in your repository, is valid JSON, and is located beside study-notes.html.",
       true
     );
 
@@ -1938,7 +2033,28 @@ async function loadCatalogue() {
 
 
 /* =========================================
-   INITIALISE
+   CROSS-TAB STORAGE SYNCHRONISATION
+========================================= */
+
+window.addEventListener("storage",event => {
+
+  if(event.key === CONFIG.favouriteKey && selectedSubject) {
+
+    renderNotes();
+
+  }
+
+  if(event.key === CONFIG.themeKey) {
+
+    applyTheme(event.newValue || "dark");
+
+  }
+
+});
+
+
+/* =========================================
+   INITIALISE APPLICATION
 ========================================= */
 
 renderSubjects();
