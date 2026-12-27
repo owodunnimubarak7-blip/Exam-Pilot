@@ -46,11 +46,7 @@ body.light {
   --shadow:0 12px 35px rgba(20,40,80,.08);
 }
 
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
+* {margin:0;padding:0;box-sizing:border-box;}
 
 body {
   font-family:'Manrope',sans-serif;
@@ -86,10 +82,8 @@ a {color:inherit;text-decoration:none;}
 }
 
 .brand-icon {
-  width:42px;
-  height:42px;
-  display:grid;
-  place-items:center;
+  width:42px;height:42px;
+  display:grid;place-items:center;
   border-radius:13px;
   background:var(--green);
   color:#03152c;
@@ -118,14 +112,12 @@ a {color:inherit;text-decoration:none;}
 }
 
 .icon-btn {
-  width:42px;
-  height:42px;
+  width:42px;height:42px;
   border:1px solid var(--border);
   background:var(--panel2);
   color:var(--text);
   border-radius:12px;
-  display:grid;
-  place-items:center;
+  display:grid;place-items:center;
   font-size:17px;
 }
 
@@ -324,15 +316,13 @@ a {color:inherit;text-decoration:none;}
 .btn.primary:hover {color:#03152c;opacity:.92;}
 
 .fav-btn {
-  width:42px;
-  height:42px;
+  width:42px;height:42px;
   border-radius:11px;
   border:1px solid var(--border);
   background:var(--panel2);
   color:var(--muted);
   font-size:17px;
-  display:grid;
-  place-items:center;
+  display:grid;place-items:center;
 }
 
 .fav-btn.saved {
@@ -368,6 +358,18 @@ a {color:inherit;text-decoration:none;}
   font-weight:800;
   color:var(--green);
 }
+
+.tracker-status {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:10px;
+  font-weight:800;
+  color:var(--muted);
+  margin-top:9px;
+}
+
+.tracker-status i {color:var(--green);}
 
 .workspace {
   display:grid;
@@ -429,7 +431,11 @@ a {color:inherit;text-decoration:none;}
   gap:6px;
 }
 
-.tool-btn:hover:not(:disabled) {border-color:var(--green);color:var(--green);}
+.tool-btn:hover:not(:disabled) {
+  border-color:var(--green);
+  color:var(--green);
+}
+
 .tool-btn:disabled {opacity:.45;cursor:not-allowed;}
 
 .page-jump {
@@ -442,8 +448,7 @@ a {color:inherit;text-decoration:none;}
 }
 
 .page-jump input {
-  width:52px;
-  height:36px;
+  width:52px;height:36px;
   text-align:center;
   border-radius:9px;
   border:1px solid var(--border);
@@ -603,7 +608,10 @@ a {color:inherit;text-decoration:none;}
   transition:.2s;
 }
 
-.related-card:hover {border-color:var(--green);transform:translateY(-2px);}
+.related-card:hover {
+  border-color:var(--green);
+  transform:translateY(-2px);
+}
 
 .related-cat {
   font-size:10px;
@@ -614,8 +622,18 @@ a {color:inherit;text-decoration:none;}
   margin-bottom:8px;
 }
 
-.related-card h3 {font-size:13px;line-height:1.5;margin-bottom:7px;}
-.related-card p {color:var(--muted);font-size:11px;line-height:1.6;flex:1;}
+.related-card h3 {
+  font-size:13px;
+  line-height:1.5;
+  margin-bottom:7px;
+}
+
+.related-card p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+  flex:1;
+}
 
 .related-footer {
   margin-top:14px;
@@ -793,21 +811,133 @@ footer strong {color:var(--green);}
   Learn. Practise. Improve. Succeed.
 </footer>
 
-<script>
+<script type="module">
 "use strict";
 
-/* =====================================
+/* =========================================
    PDF.JS CONFIGURATION
-===================================== */
+========================================= */
 
 if (window.pdfjsLib) {
   pdfjsLib.GlobalWorkerOptions.workerSrc =
     "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 }
 
-/* =====================================
+/* =========================================
+   IMPORT EXISTING FIREBASE TRACKER
+========================================= */
+
+let tracker = null;
+let trackerReady = false;
+let trackerUid = null;
+
+let cloudStatus = "Connecting to tracker...";
+
+const TRACKER_FILE = "./tracker.js";
+
+async function initializeTracker() {
+  try {
+    const module = await import(TRACKER_FILE);
+
+    await module.waitForUser();
+
+    tracker = module;
+    trackerUid = module.getActiveUid();
+
+    if (!trackerUid) {
+      trackerReady = false;
+      cloudStatus = "Login required for cloud tracking";
+      updateTrackerStatus();
+      return false;
+    }
+
+    trackerReady = true;
+    cloudStatus = "Tracker connected";
+
+    updateTrackerStatus();
+
+    console.info(
+      "Exam Pilot: Existing Firebase tracker connected.",
+      { uid: trackerUid }
+    );
+
+    // Synchronize existing local records.
+    const synced = await tracker.syncUserProgress(trackerUid);
+
+    if (synced) {
+      cloudStatus = "Cloud synchronization successful";
+    } else {
+      cloudStatus = "Connected; cloud sync needs retry";
+    }
+
+    updateTrackerStatus();
+
+    return true;
+
+  } catch (error) {
+    trackerReady = false;
+    cloudStatus = "Tracker unavailable";
+
+    console.error(
+      "Exam Pilot: Tracker initialization failed:",
+      error
+    );
+
+    updateTrackerStatus();
+
+    return false;
+  }
+}
+
+/* =========================================
+   TRACKER STATUS DISPLAY
+========================================= */
+
+function updateTrackerStatus() {
+  const status = document.getElementById("trackerStatus");
+
+  if (!status) return;
+
+  let icon = "fa-circle-info";
+
+  if (cloudStatus.includes("successful")) {
+    icon = "fa-cloud-check";
+  } else if (cloudStatus.includes("failed") ||
+             cloudStatus.includes("unavailable")) {
+    icon = "fa-triangle-exclamation";
+  } else if (trackerReady) {
+    icon = "fa-cloud";
+  }
+
+  status.innerHTML = `
+    <i class="fas ${icon}"></i>
+    <span>${escapeHTML(cloudStatus)}</span>
+  `;
+}
+
+/* =========================================
+   TRACKER RECORDING STATE
+========================================= */
+
+let readingSeconds = 0;
+let elapsedSeconds = 0;
+
+let readingInterval = null;
+let readingSaveInProgress = false;
+let completionRecorded = false;
+
+let activeStudyMaterial = null;
+
+let activeReadingPage = 1;
+let activeReadingTotal = 1;
+
+let lastSavedStudyAt = 0;
+
+const sessionClock = document.getElementById("sessionClock");
+
+/* =========================================
    ELEMENTS
-===================================== */
+========================================= */
 
 const appRoot = document.getElementById("appRoot");
 const backLink = document.getElementById("backLink");
@@ -816,9 +946,9 @@ const menuToggle = document.getElementById("menuToggle");
 const navDrawer = document.getElementById("navDrawer");
 const drawerOverlay = document.getElementById("drawerOverlay");
 
-/* =====================================
+/* =========================================
    SAFE STORAGE
-===================================== */
+========================================= */
 
 function storageGet(key, fallback = null) {
   try {
@@ -864,9 +994,9 @@ function normalise(value) {
     .trim();
 }
 
-/* =====================================
+/* =========================================
    THEME MANAGEMENT
-===================================== */
+========================================= */
 
 function applyTheme(theme) {
   document.body.classList.toggle("light", theme === "light");
@@ -886,9 +1016,9 @@ themeToggle.addEventListener("click", () => {
   );
 });
 
-/* =====================================
+/* =========================================
    NAVIGATION MENU
-===================================== */
+========================================= */
 
 function closeMenu() {
   navDrawer.classList.remove("open");
@@ -916,27 +1046,272 @@ document.querySelectorAll(".nav-link").forEach(link => {
   link.addEventListener("click", closeMenu);
 });
 
-/* =====================================
-   STUDY SESSION TIMER
-===================================== */
+/* =========================================
+   TRACKER CONNECTION LISTENER
+========================================= */
 
-let elapsedSeconds = 0;
-const sessionClock = document.getElementById("sessionClock");
+window.addEventListener("ep:progress-updated", event => {
+  const detail = event.detail || {};
 
-setInterval(() => {
-  if (document.hidden) return;
+  if (detail.uid && trackerUid && detail.uid !== trackerUid) {
+    return;
+  }
 
-  elapsedSeconds++;
+  if (detail.cloudSaved === true) {
+    cloudStatus = "Progress saved to Firestore";
+    updateTrackerStatus();
+  }
 
-  const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, "0");
-  const secs = String(elapsedSeconds % 60).padStart(2, "0");
+  if (detail.synchronized === true) {
+    cloudStatus = "Cloud synchronization successful";
+    updateTrackerStatus();
+  }
 
-  sessionClock.textContent = `${mins}:${secs}`;
-}, 1000);
+  if (detail.cloudSaved === false ||
+      detail.synchronized === false) {
+    cloudStatus = "Local record saved; cloud sync pending";
+    updateTrackerStatus();
+  }
+});
 
-/* =====================================
+/* =========================================
+   STUDY SESSION TRACKING
+========================================= */
+
+function startStudyTracking(material) {
+  activeStudyMaterial = material;
+
+  readingSeconds = 0;
+  elapsedSeconds = 0;
+
+  activeReadingPage = 1;
+  activeReadingTotal = 1;
+
+  completionRecorded = false;
+  readingSaveInProgress = false;
+
+  lastSavedStudyAt = 0;
+
+  if (readingInterval) {
+    clearInterval(readingInterval);
+  }
+
+  readingInterval = setInterval(() => {
+
+    if (document.hidden) return;
+
+    elapsedSeconds++;
+    readingSeconds++;
+
+    const mins = String(
+      Math.floor(elapsedSeconds / 60)
+    ).padStart(2, "0");
+
+    const secs = String(
+      elapsedSeconds % 60
+    ).padStart(2, "0");
+
+    sessionClock.textContent = `${mins}:${secs}`;
+
+    // Save every complete minute.
+    if (readingSeconds >= 60) {
+      saveStudyProgress(false);
+    }
+
+  }, 1000);
+}
+
+/* =========================================
+   SAVE STUDY PROGRESS USING EXISTING API
+========================================= */
+
+async function saveStudyProgress(completed = false) {
+
+  if (!trackerReady || !tracker) {
+    return false;
+  }
+
+  if (!activeStudyMaterial || readingSaveInProgress) {
+    return false;
+  }
+
+  if (tracker.getActiveUid() !== trackerUid) {
+    cloudStatus = "Login changed; tracking paused";
+    updateTrackerStatus();
+    return false;
+  }
+
+  // The existing tracker requires at least one minute.
+  if (readingSeconds < 60 && !completed) {
+    return false;
+  }
+
+  readingSaveInProgress = true;
+
+  const material = activeStudyMaterial;
+
+  // Preserve full-minute increments.
+  // For completion, a remaining partial minute is rounded up
+  // because recordStudySession requires at least one minute.
+  const minutes = completed
+    ? Math.max(1, Math.ceil(readingSeconds / 60))
+    : Math.floor(readingSeconds / 60);
+
+  try {
+
+    cloudStatus = "Saving reading progress...";
+    updateTrackerStatus();
+
+    const record = await tracker.recordStudySession({
+
+      portal: "Exam Pilot Study Reader",
+
+      exam: "ALL",
+
+      subject: material.subject || "General",
+
+      topic:
+        `${material.title || "Study Material"} | ` +
+        `Page ${activeReadingPage}/${activeReadingTotal}`,
+
+      minutes,
+
+      completed: Boolean(completed)
+
+    });
+
+    if (!record) {
+      cloudStatus = "Reading record could not be saved";
+      updateTrackerStatus();
+      return false;
+    }
+
+    // Remove only the seconds successfully recorded.
+    readingSeconds = Math.max(
+      0,
+      readingSeconds - (minutes * 60)
+    );
+
+    if (completed) {
+      completionRecorded = true;
+    }
+
+    lastSavedStudyAt = Date.now();
+
+    console.info(
+      "Exam Pilot: Study session recorded.",
+      {
+        recordId: record.id,
+        material: material.title,
+        subject: material.subject,
+        page: activeReadingPage,
+        totalPages: activeReadingTotal,
+        minutes,
+        completed
+      }
+    );
+
+    // Confirm cloud synchronization using the existing tracker.
+    const synchronized = await tracker.syncUserProgress(trackerUid);
+
+    if (synchronized) {
+      cloudStatus = "Progress saved to Firestore";
+    } else {
+      cloudStatus = "Saved locally; cloud sync pending";
+    }
+
+    updateTrackerStatus();
+
+    return true;
+
+  } catch (error) {
+
+    console.error(
+      "Exam Pilot: Study progress save error:",
+      error
+    );
+
+    cloudStatus = "Reading progress save failed";
+    updateTrackerStatus();
+
+    return false;
+
+  } finally {
+    readingSaveInProgress = false;
+  }
+}
+
+/* =========================================
+   UPDATE READING PAGE
+========================================= */
+
+function updateTrackedPage(page, total) {
+
+  activeReadingPage = page;
+  activeReadingTotal = total;
+
+  // Reaching the final page completes this reading session.
+  if (
+    total > 0 &&
+    page >= total &&
+    !completionRecorded
+  ) {
+    saveStudyProgress(true);
+  }
+}
+
+/* =========================================
+   FLUSH READING TIME WHEN TAB HIDES
+========================================= */
+
+document.addEventListener("visibilitychange", () => {
+
+  if (document.hidden) {
+    saveStudyProgress(false);
+  }
+
+});
+
+/* =========================================
+   SAVE WHEN PAGE IS CLOSED
+========================================= */
+
+window.addEventListener("pagehide", () => {
+
+  // This is a best-effort asynchronous save.
+  // The tracker also has an existing local cache.
+  if (readingSeconds >= 60) {
+    saveStudyProgress(false);
+  }
+
+});
+
+/* =========================================
+   ONLINE RETRY
+========================================= */
+
+window.addEventListener("online", async () => {
+
+  if (!trackerReady || !trackerUid) return;
+
+  try {
+    const result = await tracker.syncUserProgress(trackerUid);
+
+    cloudStatus = result
+      ? "Cloud synchronization successful"
+      : "Cloud synchronization pending";
+
+    updateTrackerStatus();
+
+  } catch (error) {
+    console.error("Reader synchronization error:", error);
+  }
+
+});
+
+/* =========================================
    MATERIAL HELPERS
-===================================== */
+========================================= */
 
 function getMaterialId(material) {
   return String(
@@ -953,7 +1328,9 @@ function getFavourites() {
     const result = JSON.parse(
       storageGet("examPilotFavourites", "[]")
     );
+
     return Array.isArray(result) ? result : [];
+
   } catch {
     return [];
   }
@@ -983,9 +1360,9 @@ function saveScratchpad(id, value) {
   storageSet(`examPilotNotes_${id}`, value);
 }
 
-/* =====================================
+/* =========================================
    SAFE PDF URL VALIDATION
-===================================== */
+========================================= */
 
 function getSafePdfURL(path) {
   if (!path || typeof path !== "string") return null;
@@ -998,14 +1375,15 @@ function getSafePdfURL(path) {
     }
 
     return url.href;
+
   } catch {
     return null;
   }
 }
 
-/* =====================================
+/* =========================================
    PDF READER STATE
-===================================== */
+========================================= */
 
 let pdfDoc = null;
 let currentPage = 1;
@@ -1017,6 +1395,7 @@ let activeMaterialId = null;
 let renderGeneration = 0;
 
 function updatePagerUI() {
+
   const pageInput = document.getElementById("pageInput");
   const pageTotal = document.getElementById("pageTotal");
   const prevBtn = document.getElementById("prevPageBtn");
@@ -1034,7 +1413,10 @@ function updatePagerUI() {
 
   if (pageInput) pageInput.value = currentPage;
   if (pageTotal) pageTotal.textContent = `/ ${totalPages}`;
-  if (zoomLabel) zoomLabel.textContent = `${Math.round(zoomScale * 100)}%`;
+
+  if (zoomLabel) {
+    zoomLabel.textContent = `${Math.round(zoomScale * 100)}%`;
+  }
 
   if (progressBadge) {
     progressBadge.textContent =
@@ -1059,11 +1441,12 @@ function updatePagerUI() {
   if (bottomNext) bottomNext.disabled = atEnd;
 }
 
-/* =====================================
+/* =========================================
    PDF PAGE RENDERING
-===================================== */
+========================================= */
 
 async function renderPdfPage(num, materialId) {
+
   if (!pdfDoc || materialId !== activeMaterialId) return;
 
   const canvas = document.getElementById("pdfCanvas");
@@ -1077,21 +1460,29 @@ async function renderPdfPage(num, materialId) {
   );
 
   currentPage = targetPage;
+
   setSavedPage(materialId, currentPage);
+
   updatePagerUI();
+
+  // Update the reading page information.
+  updateTrackedPage(currentPage, totalPages);
 
   const generation = ++renderGeneration;
 
   if (renderTask) {
+
     pendingPage = targetPage;
 
     try {
       renderTask.cancel();
     } catch {}
+
     return;
   }
 
   try {
+
     const page = await pdfDoc.getPage(targetPage);
 
     if (generation !== renderGeneration) return;
@@ -1103,7 +1494,8 @@ async function renderPdfPage(num, materialId) {
       viewportEl.clientWidth - 32
     );
 
-    const baseScale = availableWidth / originalViewport.width;
+    const baseScale =
+      availableWidth / originalViewport.width;
 
     const effectiveScale = Math.min(
       2.6,
@@ -1134,9 +1526,11 @@ async function renderPdfPage(num, materialId) {
     await renderTask.promise;
 
   } catch (error) {
+
     if (error?.name !== "RenderingCancelledException") {
       console.error("PDF rendering error:", error);
     }
+
   } finally {
     renderTask = null;
   }
@@ -1150,11 +1544,12 @@ async function renderPdfPage(num, materialId) {
   }
 }
 
-/* =====================================
+/* =========================================
    ERROR DISPLAY
-===================================== */
+========================================= */
 
 function renderError(title, message) {
+
   appRoot.innerHTML = `
     <div class="notice-box">
       <i class="fas fa-circle-exclamation"></i>
@@ -1171,11 +1566,12 @@ function renderError(title, message) {
   `;
 }
 
-/* =====================================
+/* =========================================
    CATEGORY LABELS
-===================================== */
+========================================= */
 
 function formatCategoryLabel(category) {
+
   const value = normalise(category);
 
   if (value === "syllabus" || value === "jamb syllabus") {
@@ -1189,20 +1585,25 @@ function formatCategoryLabel(category) {
   return "Study Note";
 }
 
-/* =====================================
+/* =========================================
    MOUNT READER
-===================================== */
+========================================= */
 
 async function mountReader(material, allMaterials) {
+
   const id = getMaterialId(material);
 
   activeMaterialId = id;
+
   pdfDoc = null;
   currentPage = 1;
   totalPages = 1;
   zoomScale = 1.15;
   renderTask = null;
   pendingPage = null;
+
+  // Start a new reading session.
+  startStudyTracking(material);
 
   const rawFilePath = material.file || material.pdf || "";
   const fileURL = getSafePdfURL(rawFilePath);
@@ -1214,11 +1615,13 @@ async function mountReader(material, allMaterials) {
     `${material.title || "Study Reader"} | Exam Pilot`;
 
   if (material.subject) {
+
     backLink.href =
       `study-notes.html?subject=${encodeURIComponent(material.subject)}`;
 
     backLink.innerHTML =
       `<i class="fas fa-arrow-left"></i> Back to ${escapeHTML(material.subject)}`;
+
   }
 
   const related = allMaterials.filter(item =>
@@ -1227,18 +1630,25 @@ async function mountReader(material, allMaterials) {
   );
 
   appRoot.innerHTML = `
+
     <section class="reader-header-card">
 
       <div class="header-grid">
 
         <div>
+
           <div class="eyebrow">
+
             <i class="fas fa-graduation-cap"></i>
 
             ${escapeHTML(material.subject || "Exam Pilot")}
+
             •
+
             ${escapeHTML(formatCategoryLabel(material.category))}
+
             ${material.year ? " • " + escapeHTML(material.year) : ""}
+
           </div>
 
           <h1>${escapeHTML(material.title || "Study Material")}</h1>
@@ -1246,6 +1656,12 @@ async function mountReader(material, allMaterials) {
           <p>
             ${escapeHTML(material.description || "Exam Pilot study resource.")}
           </p>
+
+          <div class="tracker-status" id="trackerStatus">
+            <i class="fas fa-circle-info"></i>
+            <span>${escapeHTML(cloudStatus)}</span>
+          </div>
+
         </div>
 
         <div class="header-actions">
@@ -1257,7 +1673,9 @@ async function mountReader(material, allMaterials) {
             title="Save to favourites"
             aria-label="Save to favourites"
             aria-pressed="${isSaved}">
+
             <i class="${isSaved ? "fas" : "far"} fa-star"></i>
+
           </button>
 
           <button type="button" class="btn" id="toggleNotesBtn">
@@ -1267,32 +1685,41 @@ async function mountReader(material, allMaterials) {
 
           ${
             fileURL ? `
+
               <a href="${escapeHTML(fileURL)}"
                  target="_blank"
                  rel="noopener noreferrer"
                  class="btn">
+
                 <i class="fas fa-up-right-from-square"></i>
                 Raw PDF
+
               </a>
 
               <a href="${escapeHTML(fileURL)}"
                  download
                  class="btn primary">
+
                 <i class="fas fa-download"></i>
                 Download
+
               </a>
+
             ` : ""
           }
 
         </div>
+
       </div>
 
       <div class="meta-strip">
 
         <div class="tags-row">
+
           ${tags.map(tag =>
             `<span class="tag-chip">#${escapeHTML(tag)}</span>`
           ).join("")}
+
         </div>
 
         <div class="progress-badge" id="progressBadge">
@@ -1300,6 +1727,7 @@ async function mountReader(material, allMaterials) {
         </div>
 
       </div>
+
     </section>
 
     <section class="workspace" id="workspace">
@@ -1312,18 +1740,25 @@ async function mountReader(material, allMaterials) {
 
             <button type="button" class="tool-btn"
               id="prevPageBtn" title="Previous page">
+
               <i class="fas fa-chevron-left"></i> Prev
+
             </button>
 
             <label class="page-jump" aria-label="Jump to page">
+
               <input type="number" id="pageInput"
                 min="1" value="1" aria-label="Page number">
+
               <span id="pageTotal">/ 1</span>
+
             </label>
 
             <button type="button" class="tool-btn"
               id="nextPageBtn" title="Next page">
+
               Next <i class="fas fa-chevron-right"></i>
+
             </button>
 
           </div>
@@ -1332,35 +1767,48 @@ async function mountReader(material, allMaterials) {
 
             <button type="button" class="tool-btn"
               id="zoomOutBtn" title="Zoom out">
+
               <i class="fas fa-magnifying-glass-minus"></i>
+
             </button>
 
             <span class="zoom-label" id="zoomLabel">115%</span>
 
             <button type="button" class="tool-btn"
               id="zoomInBtn" title="Zoom in">
+
               <i class="fas fa-magnifying-glass-plus"></i>
+
             </button>
 
             <button type="button" class="tool-btn"
               id="zoomResetBtn" title="Reset zoom">
+
               Fit
+
             </button>
 
             <button type="button" class="tool-btn"
               id="fullscreenBtn" title="Toggle fullscreen reading">
+
               <i class="fas fa-expand"></i>
+
             </button>
 
           </div>
+
         </div>
 
         <div class="canvas-viewport" id="canvasViewport">
 
           <div class="notice-box" id="pdfLoadingBox">
+
             <i class="fas fa-spinner fa-spin"></i>
+
             <h2>Loading PDF Document...</h2>
+
             <p>Rendering pages for crisp reading.</p>
+
           </div>
 
           <canvas id="pdfCanvas" style="display:none;"></canvas>
@@ -1370,13 +1818,19 @@ async function mountReader(material, allMaterials) {
         <div class="bottom-pager">
 
           <button type="button" class="tool-btn" id="bottomPrevBtn">
-            <i class="fas fa-arrow-left"></i> Previous Page
+
+            <i class="fas fa-arrow-left"></i>
+            Previous Page
+
           </button>
 
           <span id="bottomStatus">Loading...</span>
 
           <button type="button" class="tool-btn" id="bottomNextBtn">
-            Next Page <i class="fas fa-arrow-right"></i>
+
+            Next Page
+            <i class="fas fa-arrow-right"></i>
+
           </button>
 
         </div>
@@ -1386,18 +1840,24 @@ async function mountReader(material, allMaterials) {
       <aside class="scratchpad-card">
 
         <div class="scratchpad-head">
+
           <h2>
             <i class="fas fa-pen-nib"></i>
             Study Scratchpad
           </h2>
 
           <span class="save-indicator" id="saveIndicator">Saved</span>
+
         </div>
 
         <p class="scratchpad-sub">
+
           Write key points, formulas, and revision summaries for
+
           <strong>${escapeHTML(material.subject || "this topic")}</strong>.
+
           Saved automatically on this device.
+
         </p>
 
         <textarea
@@ -1417,27 +1877,35 @@ async function mountReader(material, allMaterials) {
           </button>
 
         </div>
+
       </aside>
 
     </section>
 
     ${
       related.length ? `
+
         <section class="related-section">
 
           <div class="related-head">
+
             <div>
+
               <h2>More ${escapeHTML(material.subject)} Learning Materials</h2>
+
               <p>
                 Explore the syllabus, recommended texts, and extra notes
                 for this subject.
               </p>
+
             </div>
+
           </div>
 
           <div class="related-grid">
 
             ${related.map(item => `
+
               <a href="reader.html?id=${encodeURIComponent(getMaterialId(item))}"
                  class="related-card">
 
@@ -1450,18 +1918,27 @@ async function mountReader(material, allMaterials) {
                 <p>${escapeHTML(item.description || "")}</p>
 
                 <div class="related-footer">
+
                   <span>Open Material</span>
+
                   <i class="fas fa-arrow-right"></i>
+
                 </div>
 
               </a>
+
             `).join("")}
 
           </div>
+
         </section>
+
       ` : ""
     }
+
   `;
+
+  updateTrackerStatus();
 
   /* =====================================
      FAVOURITES
@@ -1470,6 +1947,7 @@ async function mountReader(material, allMaterials) {
   const favBtn = document.getElementById("favBtn");
 
   favBtn.addEventListener("click", () => {
+
     let favourites = getFavourites();
 
     const nowSaved = !favourites.includes(id);
@@ -1483,10 +1961,15 @@ async function mountReader(material, allMaterials) {
     saveFavourites(favourites);
 
     favBtn.classList.toggle("saved", nowSaved);
-    favBtn.setAttribute("aria-pressed", String(nowSaved));
+
+    favBtn.setAttribute(
+      "aria-pressed",
+      String(nowSaved)
+    );
 
     favBtn.innerHTML =
       `<i class="${nowSaved ? "fas" : "far"} fa-star"></i>`;
+
   });
 
   /* =====================================
@@ -1495,75 +1978,108 @@ async function mountReader(material, allMaterials) {
 
   const workspace = document.getElementById("workspace");
 
-  document.getElementById("toggleNotesBtn").addEventListener("click", () => {
-    workspace.classList.toggle("notes-hidden");
+  document.getElementById("toggleNotesBtn")
+    .addEventListener("click", () => {
 
-    if (pdfDoc) {
-      renderPdfPage(currentPage, id);
-    }
-  });
+      workspace.classList.toggle("notes-hidden");
 
-  const scratchpadArea = document.getElementById("scratchpadArea");
-  const saveIndicator = document.getElementById("saveIndicator");
+      if (pdfDoc) {
+        renderPdfPage(currentPage, id);
+      }
+
+    });
+
+  const scratchpadArea =
+    document.getElementById("scratchpadArea");
+
+  const saveIndicator =
+    document.getElementById("saveIndicator");
 
   let saveTimer = null;
 
   scratchpadArea.addEventListener("input", () => {
+
     saveIndicator.textContent = "Saving...";
 
     clearTimeout(saveTimer);
 
     saveTimer = setTimeout(() => {
+
       saveScratchpad(id, scratchpadArea.value);
+
       saveIndicator.textContent = "Saved";
+
     }, 300);
+
   });
 
-  document.getElementById("copyNotesBtn").addEventListener("click", async () => {
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(scratchpadArea.value);
-      } else {
+  document.getElementById("copyNotesBtn")
+    .addEventListener("click", async () => {
+
+      try {
+
+        if (navigator.clipboard && window.isSecureContext) {
+
+          await navigator.clipboard.writeText(
+            scratchpadArea.value
+          );
+
+        } else {
+
+          scratchpadArea.select();
+
+          if (!document.execCommand("copy")) {
+            throw new Error("Copy failed");
+          }
+
+        }
+
+        saveIndicator.textContent = "Copied!";
+
+        setTimeout(() => {
+          saveIndicator.textContent = "Saved";
+        }, 1500);
+
+      } catch (error) {
+
         scratchpadArea.select();
 
-        if (!document.execCommand("copy")) {
-          throw new Error("Copy failed");
-        }
+        saveIndicator.textContent = "Select and copy";
+
       }
 
-      saveIndicator.textContent = "Copied!";
+    });
 
-      setTimeout(() => {
-        saveIndicator.textContent = "Saved";
-      }, 1500);
+  document.getElementById("clearNotesBtn")
+    .addEventListener("click", () => {
 
-    } catch (error) {
-      scratchpadArea.select();
-      saveIndicator.textContent = "Select and copy";
-    }
-  });
+      if (!confirm("Are you sure you want to clear your study notes?")) {
+        return;
+      }
 
-  document.getElementById("clearNotesBtn").addEventListener("click", () => {
-    if (!confirm("Are you sure you want to clear your study notes?")) {
-      return;
-    }
+      clearTimeout(saveTimer);
 
-    clearTimeout(saveTimer);
+      scratchpadArea.value = "";
 
-    scratchpadArea.value = "";
-    saveScratchpad(id, "");
-    saveIndicator.textContent = "Cleared";
-  });
+      saveScratchpad(id, "");
+
+      saveIndicator.textContent = "Cleared";
+
+    });
 
   /* =====================================
      FULLSCREEN
   ===================================== */
 
   const stageCard = document.getElementById("stageCard");
-  const fullscreenBtn = document.getElementById("fullscreenBtn");
+
+  const fullscreenBtn =
+    document.getElementById("fullscreenBtn");
 
   fullscreenBtn.addEventListener("click", () => {
-    const isFull = stageCard.classList.toggle("fullscreen-mode");
+
+    const isFull =
+      stageCard.classList.toggle("fullscreen-mode");
 
     fullscreenBtn.innerHTML = isFull
       ? '<i class="fas fa-compress"></i>'
@@ -1572,27 +2088,62 @@ async function mountReader(material, allMaterials) {
     if (pdfDoc) {
       renderPdfPage(currentPage, id);
     }
+
   });
 
   /* =====================================
      PDF FILE VALIDATION
   ===================================== */
 
-  const viewportEl = document.getElementById("canvasViewport");
+  const viewportEl =
+    document.getElementById("canvasViewport");
 
   if (!rawFilePath || !fileURL) {
+
     document.getElementById("progressBadge").textContent =
       "PDF unavailable";
 
     viewportEl.innerHTML = `
+
       <div class="notice-box">
+
         <i class="fas fa-file-circle-xmark"></i>
+
         <h2>No Valid PDF File Linked</h2>
+
         <p>
           This material does not have a valid PDF file path.
           Check the file or pdf field in catalog.json.
         </p>
+
       </div>
+
+    `;
+
+    return;
+  }
+
+  /* =====================================
+     PDF.JS VALIDATION
+  ===================================== */
+
+  if (!window.pdfjsLib) {
+
+    viewportEl.innerHTML = `
+
+      <div class="notice-box">
+
+        <i class="fas fa-triangle-exclamation"></i>
+
+        <h2>PDF Viewer Unavailable</h2>
+
+        <p>
+          The PDF viewer library could not be loaded.
+          Check your internet connection and reload the page.
+        </p>
+
+      </div>
+
     `;
 
     return;
@@ -1602,22 +2153,8 @@ async function mountReader(material, allMaterials) {
      LOAD PDF
   ===================================== */
 
-  if (!window.pdfjsLib) {
-    viewportEl.innerHTML = `
-      <div class="notice-box">
-        <i class="fas fa-triangle-exclamation"></i>
-        <h2>PDF Viewer Unavailable</h2>
-        <p>
-          The PDF viewer library could not be loaded.
-          Check your internet connection and reload the page.
-        </p>
-      </div>
-    `;
-
-    return;
-  }
-
   try {
+
     const loadingTask = pdfjsLib.getDocument({
       url: fileURL
     });
@@ -1632,8 +2169,13 @@ async function mountReader(material, allMaterials) {
       throw new Error("The PDF has no readable pages.");
     }
 
-    document.getElementById("pdfLoadingBox").style.display = "none";
-    document.getElementById("pdfCanvas").style.display = "block";
+    document.getElementById("pdfLoadingBox").style.display =
+      "none";
+
+    document.getElementById("pdfCanvas").style.display =
+      "block";
+
+    activeReadingTotal = totalPages;
 
     const startPage = Math.min(
       getSavedPage(id),
@@ -1647,17 +2189,27 @@ async function mountReader(material, allMaterials) {
     ===================================== */
 
     const goPrev = () => {
+
       if (currentPage > 1) {
+
         renderPdfPage(currentPage - 1, id);
+
         viewportEl.scrollTop = 0;
+
       }
+
     };
 
     const goNext = () => {
+
       if (currentPage < totalPages) {
+
         renderPdfPage(currentPage + 1, id);
+
         viewportEl.scrollTop = 0;
+
       }
+
     };
 
     document.getElementById("prevPageBtn")
@@ -1676,62 +2228,95 @@ async function mountReader(material, allMaterials) {
        PAGE JUMP
     ===================================== */
 
-    const pageInput = document.getElementById("pageInput");
+    const pageInput =
+      document.getElementById("pageInput");
 
     pageInput.max = totalPages;
 
     pageInput.addEventListener("change", () => {
+
       const target = parseInt(pageInput.value, 10);
 
       if (Number.isFinite(target)) {
+
         renderPdfPage(target, id);
+
         viewportEl.scrollTop = 0;
+
       } else {
+
         pageInput.value = currentPage;
+
       }
+
     });
 
     pageInput.addEventListener("keydown", event => {
+
       if (event.key === "Enter") {
         pageInput.blur();
       }
+
     });
 
     /* =====================================
        ZOOM CONTROLS
     ===================================== */
 
-    document.getElementById("zoomInBtn").addEventListener("click", () => {
-      zoomScale = Math.min(2.2, +(zoomScale + 0.15).toFixed(2));
-      renderPdfPage(currentPage, id);
-    });
+    document.getElementById("zoomInBtn")
+      .addEventListener("click", () => {
 
-    document.getElementById("zoomOutBtn").addEventListener("click", () => {
-      zoomScale = Math.max(0.65, +(zoomScale - 0.15).toFixed(2));
-      renderPdfPage(currentPage, id);
-    });
+        zoomScale = Math.min(
+          2.2,
+          +(zoomScale + 0.15).toFixed(2)
+        );
 
-    document.getElementById("zoomResetBtn").addEventListener("click", () => {
-      zoomScale = 1.0;
-      renderPdfPage(currentPage, id);
-    });
+        renderPdfPage(currentPage, id);
+
+      });
+
+    document.getElementById("zoomOutBtn")
+      .addEventListener("click", () => {
+
+        zoomScale = Math.max(
+          0.65,
+          +(zoomScale - 0.15).toFixed(2)
+        );
+
+        renderPdfPage(currentPage, id);
+
+      });
+
+    document.getElementById("zoomResetBtn")
+      .addEventListener("click", () => {
+
+        zoomScale = 1.0;
+
+        renderPdfPage(currentPage, id);
+
+      });
 
     /* =====================================
        KEYBOARD NAVIGATION
     ===================================== */
 
     document.addEventListener("keydown", event => {
+
       if (event.key === "Escape") {
+
         closeMenu();
 
         if (stageCard.classList.contains("fullscreen-mode")) {
+
           stageCard.classList.remove("fullscreen-mode");
 
           fullscreenBtn.innerHTML =
             '<i class="fas fa-expand"></i>';
 
           renderPdfPage(currentPage, id);
+
         }
+
       }
 
       if (
@@ -1742,7 +2327,9 @@ async function mountReader(material, allMaterials) {
       }
 
       if (event.key === "ArrowRight") goNext();
+
       if (event.key === "ArrowLeft") goPrev();
+
     });
 
     /* =====================================
@@ -1752,16 +2339,21 @@ async function mountReader(material, allMaterials) {
     let resizeTimer;
 
     window.addEventListener("resize", () => {
+
       clearTimeout(resizeTimer);
 
       resizeTimer = setTimeout(() => {
+
         if (pdfDoc && activeMaterialId === id) {
           renderPdfPage(currentPage, id);
         }
+
       }, 200);
+
     });
 
   } catch (error) {
+
     console.error("PDF loading error:", error);
 
     if (activeMaterialId !== id) return;
@@ -1770,7 +2362,9 @@ async function mountReader(material, allMaterials) {
       "Document unavailable";
 
     viewportEl.innerHTML = `
+
       <div class="notice-box">
+
         <i class="fas fa-file-pdf"></i>
 
         <h2>Could Not Load PDF</h2>
@@ -1782,44 +2376,61 @@ async function mountReader(material, allMaterials) {
         </p>
 
         <div style="margin-top:16px;">
+
           <a href="${escapeHTML(fileURL)}"
              target="_blank"
              rel="noopener noreferrer"
              class="btn primary">
+
             <i class="fas fa-up-right-from-square"></i>
             Try Opening Directly
+
           </a>
+
         </div>
+
       </div>
+
     `;
+
   }
 }
 
-/* =====================================
+/* =========================================
    INITIALISE READER
-===================================== */
+========================================= */
 
 async function init() {
+
+  // Connect to the existing tracker before loading the material.
+  await initializeTracker();
+
   const params = new URLSearchParams(window.location.search);
+
   const id = params.get("id");
 
   if (!id) {
+
     renderError(
       "No Study Note Selected",
       "Choose a subject from Study Notes to open a document."
     );
+
     return;
   }
 
   try {
+
     const response = await fetch("catalog.json", {
       cache: "no-cache"
     });
 
     if (!response.ok) {
+
       throw new Error(
         `Catalogue request failed: ${response.status}`
       );
+
     }
 
     const data = await response.json();
@@ -1831,10 +2442,12 @@ async function init() {
         : [];
 
     if (!materials.length) {
+
       renderError(
         "Catalogue Is Empty",
         "No study materials were found in catalog.json."
       );
+
       return;
     }
 
@@ -1843,26 +2456,32 @@ async function init() {
     );
 
     if (!material) {
+
       renderError(
         "Study Material Not Found",
         "The requested material does not exist in catalog.json. Check its ID."
       );
+
       return;
     }
 
     await mountReader(material, materials);
 
   } catch (error) {
+
     console.error("Catalogue error:", error);
 
     renderError(
       "Catalogue Unavailable",
       "Could not load catalog.json. Check that the file exists in your website repository and that the site is running on a web server."
     );
+
   }
 }
 
-/* START APPLICATION */
+/* =========================================
+   START APPLICATION
+========================================= */
 
 init();
 
