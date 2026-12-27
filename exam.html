@@ -1,8 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#10b981">
 <title>Examination | EXAM PILOT</title>
 
@@ -10,636 +11,290 @@
 <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 
 <script>
-window.MathJax = {
- tex: {
-  inlineMath: [["$", "$"], ["\\(", "\\)"]],
-  displayMath: [["$$", "$$"], ["\\[", "\\]"]],
-  processEscapes: true
- },
- options: {
-  skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]
- },
- startup: {
-  typeset: false
- }
+window.MathJax={
+ tex:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},
+ options:{skipHtmlTags:["script","noscript","style","textarea","pre","code"]},
+ startup:{typeset:false}
 };
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
 <style>
-:root {
- --primary:#10b981;
- --primary-dark:#059669;
- --bg:#f1f5f9;
- --card:#fff;
- --text:#0f172a;
- --gray:#64748b;
- --border:#cbd5e1;
- --soft:#f8fafc;
- --success:#166534;
- --danger:#dc2626;
- --warning:#f59e0b;
+:root{
+ --primary:#10b981;--primary-dark:#059669;
+ --bg:#f1f5f9;--card:#fff;--text:#0f172a;
+ --gray:#64748b;--border:#cbd5e1;--soft:#f8fafc;
+ --success:#166534;--danger:#dc2626;--warning:#f59e0b;
  --purple:#7c3aed;
 }
-[data-theme="dark"] {
- --bg:#020617;
- --card:#0f172a;
- --text:#f8fafc;
- --gray:#94a3b8;
- --border:#334155;
- --soft:#172033;
- --success:#86efac;
- --danger:#fca5a5;
- --purple:#c4b5fd;
+[data-theme="dark"]{
+ --bg:#020617;--card:#0f172a;--text:#f8fafc;
+ --gray:#94a3b8;--border:#334155;--soft:#172033;
+ --success:#86efac;--danger:#fca5a5;--purple:#c4b5fd;
 }
-* {box-sizing:border-box;margin:0;padding:0;outline:none}
-body {
- background:var(--bg);
- color:var(--text);
+*{box-sizing:border-box;margin:0;padding:0;outline:none}
+body{
+ background:var(--bg);color:var(--text);
  font-family:system-ui,-apple-system,sans-serif;
- height:100dvh;
- display:flex;
- flex-direction:column;
- overflow:hidden;
+ height:100dvh;display:flex;flex-direction:column;overflow:hidden
 }
-button {font-family:inherit}
-header {
- height:52px;
- flex-shrink:0;
- background:#0f172a;
- color:white;
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:8px 15px;
+button{font-family:inherit;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+header{
+ height:52px;flex-shrink:0;background:#0f172a;color:white;
+ display:flex;align-items:center;justify-content:space-between;padding:8px 15px
 }
-header h1 {font-size:15px;letter-spacing:.5px}
-header a {
- color:#a7f3d0;
- text-decoration:none;
- font-size:12px;
- padding:6px 9px;
- background:#ffffff12;
- border-radius:7px;
+header h1{font-size:15px;letter-spacing:.5px}
+header a{
+ color:#a7f3d0;text-decoration:none;font-size:12px;
+ padding:6px 9px;background:#ffffff12;border-radius:7px
 }
-.header-controls {display:flex;gap:5px}
-.icon-btn {
- background:#ffffff15;
- color:white;
- border:1px solid #ffffff25;
- padding:7px 10px;
- border-radius:8px;
- cursor:pointer;
+.header-controls{display:flex;gap:5px}
+.icon-btn{
+ background:#ffffff15;color:white;border:1px solid #ffffff25;
+ padding:7px 10px;border-radius:8px
 }
-.main-viewport {
- flex:1;
- width:100%;
- max-width:760px;
- margin:auto;
- padding:12px;
- display:flex;
- flex-direction:column;
- overflow:hidden;
+.main-viewport{
+ flex:1;width:100%;max-width:760px;margin:auto;padding:12px;
+ display:flex;flex-direction:column;overflow:hidden;min-height:0
 }
-.progress-wrapper {margin-bottom:9px;flex-shrink:0}
-.progress-info {
- display:flex;
- justify-content:space-between;
- gap:5px;
- font-size:11px;
- color:var(--gray);
- font-weight:700;
- margin-bottom:5px;
+.progress-wrapper{margin-bottom:9px;flex-shrink:0}
+.progress-info{
+ display:flex;justify-content:space-between;gap:5px;
+ font-size:11px;color:var(--gray);font-weight:700;margin-bottom:5px
 }
-.progress-bar {
- height:6px;
- background:var(--border);
- border-radius:20px;
- overflow:hidden;
+.progress-bar{height:6px;background:var(--border);border-radius:20px;overflow:hidden}
+#progress-fill{height:100%;width:0;background:var(--primary);transition:width .3s}
+.subject-switcher-bar{
+ display:flex;gap:6px;overflow-x:auto;margin-bottom:9px;
+ padding-bottom:3px;flex-shrink:0
 }
-#progress-fill {
- height:100%;
- width:0;
- background:var(--primary);
- transition:width .3s;
+.subject-tab-btn{
+ border:1px solid var(--border);background:var(--soft);color:var(--text);
+ padding:7px 11px;border-radius:8px;font-size:11px;font-weight:700;white-space:nowrap
 }
-.subject-switcher-bar {
- display:flex;
- gap:6px;
- overflow-x:auto;
- margin-bottom:9px;
- padding-bottom:3px;
- flex-shrink:0;
+.subject-tab-btn.active{background:var(--primary);color:white}
+.grand-card{
+ background:var(--card);border:1px solid var(--border);border-radius:15px;
+ padding:15px;flex:1;display:flex;flex-direction:column;
+ overflow:hidden;min-height:0
 }
-.subject-tab-btn {
- border:1px solid var(--border);
- background:var(--soft);
- color:var(--text);
- padding:7px 11px;
- border-radius:8px;
- font-size:11px;
- font-weight:700;
- white-space:nowrap;
- cursor:pointer;
+.hidden{display:none!important}
+.badge-controls{
+ display:flex;justify-content:space-between;align-items:center;margin-bottom:10px
 }
-.subject-tab-btn.active {background:var(--primary);color:white}
-.grand-card {
- background:var(--card);
- border:1px solid var(--border);
- border-radius:15px;
- padding:15px;
- flex:1;
- display:flex;
- flex-direction:column;
- overflow:hidden;
- min-height:0;
+.timer-badge{
+ background:#047857;color:white;padding:6px 10px;
+ border-radius:8px;font-size:12px;font-weight:800
 }
-.hidden {display:none!important}
-.badge-controls {
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin-bottom:10px;
+.toggle-jump-btn{
+ background:var(--soft);color:var(--text);border:1px solid var(--primary);
+ border-radius:8px;padding:6px 10px;font-size:11px;font-weight:700
 }
-.timer-badge {
- background:#047857;
- color:white;
- padding:6px 10px;
- border-radius:8px;
- font-size:12px;
- font-weight:800;
+.instruction-tag{
+ display:flex;justify-content:space-between;gap:8px;
+ background:var(--soft);padding:9px;border-left:4px solid var(--primary);
+ border-radius:7px;margin-bottom:12px;font-size:12px;font-weight:700
 }
-.toggle-jump-btn {
- background:var(--soft);
- color:var(--text);
- border:1px solid var(--primary);
- border-radius:8px;
- padding:6px 10px;
- cursor:pointer;
- font-size:11px;
- font-weight:700;
+.year-pill{color:var(--primary);white-space:nowrap}
+.question-area{position:relative;padding-right:38px;margin-bottom:14px}
+.question-text{font-size:16px;font-weight:750;line-height:1.5;overflow-wrap:anywhere}
+.audio-speech-btn{
+ position:absolute;right:0;top:0;border:0;background:var(--primary);
+ color:white;border-radius:50%;width:32px;height:32px
 }
-.instruction-tag {
- display:flex;
- justify-content:space-between;
- gap:8px;
- background:var(--soft);
- padding:9px;
- border-left:4px solid var(--primary);
- border-radius:7px;
- margin-bottom:12px;
- font-size:12px;
- font-weight:700;
+.options-container{
+ display:flex;flex-direction:column;gap:9px;flex:1;
+ overflow-y:auto;padding:2px 3px 10px 0
 }
-.year-pill {color:var(--primary);white-space:nowrap}
-.question-area {position:relative;padding-right:38px;margin-bottom:14px}
-.question-text {font-size:16px;font-weight:750;line-height:1.5}
-.audio-speech-btn {
- position:absolute;
- right:0;
- top:0;
- border:0;
- background:var(--primary);
- color:white;
- border-radius:50%;
- width:32px;
- height:32px;
- cursor:pointer;
+.option-btn{
+ display:flex;gap:10px;align-items:flex-start;width:100%;padding:12px;
+ text-align:left;border:1px solid var(--border);border-radius:10px;
+ background:var(--card);color:var(--text);font-size:13px;
+ font-weight:600;line-height:1.5
 }
-.options-container {
- display:flex;
- flex-direction:column;
- gap:9px;
- flex:1;
- overflow-y:auto;
- padding:2px 3px 10px 0;
+.option-btn.selected{border:2px solid var(--primary);background:#10b98120}
+.opt-letter{
+ min-width:23px;height:23px;border-radius:6px;background:var(--soft);
+ display:grid;place-items:center;font-weight:800;font-size:11px
 }
-.option-btn {
- display:flex;
- gap:10px;
- align-items:flex-start;
- width:100%;
- padding:12px;
- text-align:left;
- border:1px solid var(--border);
- border-radius:10px;
- background:var(--card);
- color:var(--text);
- font-size:13px;
- font-weight:600;
- cursor:pointer;
- line-height:1.4;
+.option-btn.selected .opt-letter{background:var(--primary);color:white}
+.next-subject-banner{margin-bottom:9px}
+.next-subject-btn{
+ width:100%;padding:9px;border:1px solid var(--primary);
+ background:#10b98120;color:var(--primary);border-radius:9px;font-weight:800
 }
-.option-btn.selected {
- border:2px solid var(--primary);
- background:rgba(16,185,129,.12);
+.control-panel{display:flex;gap:6px}
+.action-btn,.flag-btn{
+ flex:1;border:0;padding:11px 7px;border-radius:9px;
+ background:var(--primary);color:white;font-size:12px;font-weight:800
 }
-.opt-letter {
- min-width:23px;
- height:23px;
- border-radius:6px;
- background:var(--soft);
- display:grid;
- place-items:center;
- font-weight:800;
- font-size:11px;
+.nav-btn{background:var(--soft);color:var(--primary);border:1px solid var(--border)}
+.submit-btn-style{background:#dc2626;color:white}
+.flag-btn{background:#fffbeb;color:#92400e;border:1px solid #f59e0b}
+.flag-btn.flagged{background:#f59e0b;color:white}
+.jump-grid-container{
+ position:absolute;bottom:65px;left:12px;right:12px;background:var(--card);
+ border:1px solid var(--border);border-radius:12px;padding:12px;
+ z-index:50;max-height:250px;overflow-y:auto;box-shadow:0 8px 25px #0003
 }
-.option-btn.selected .opt-letter {background:var(--primary);color:white}
-.next-subject-banner {margin-bottom:9px}
-.next-subject-btn {
- width:100%;
- padding:9px;
- border:1px solid var(--primary);
- background:#10b98120;
- color:var(--primary);
- border-radius:9px;
- font-weight:800;
- cursor:pointer;
+.jump-grid-header{display:flex;justify-content:space-between;margin-bottom:9px}
+.jump-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.jump-item{
+ text-align:center;padding:9px 2px;border-radius:6px;
+ background:var(--soft);color:var(--text);font-size:12px;
+ font-weight:800;border:1px solid var(--border)
 }
-.control-panel {display:flex;gap:6px}
-.action-btn,.flag-btn {
- flex:1;
- border:0;
- padding:11px 7px;
- border-radius:9px;
- background:var(--primary);
- color:white;
- font-size:12px;
- font-weight:800;
- cursor:pointer;
+.jump-item.active{background:var(--primary);color:white}
+.jump-item.answered{border-color:#22c55e}
+.jump-item.flagged:after{content:" 🚩";font-size:8px}
+.shortcuts-hint{font-size:10px;color:var(--gray);margin-top:9px;text-align:center}
+.scrollable-result-view{overflow-y:auto;flex:1;padding-bottom:15px}
+.marking-hero{
+ text-align:center;padding:17px;border-radius:13px;
+ background:#10b98115;border:1px solid #10b98140;margin-bottom:12px
 }
-.nav-btn {background:var(--soft);color:var(--primary);border:1px solid var(--border)}
-.submit-btn-style {background:#dc2626;color:white}
-.flag-btn {background:#fffbeb;color:#92400e;border:1px solid #f59e0b}
-.flag-btn.flagged {background:#f59e0b;color:white}
-.action-btn:disabled {opacity:.4;cursor:not-allowed}
-.jump-grid-container {
- position:absolute;
- bottom:65px;
- left:12px;
- right:12px;
- background:var(--card);
- border:1px solid var(--border);
- border-radius:12px;
- padding:12px;
- z-index:50;
- max-height:250px;
- overflow-y:auto;
- box-shadow:0 8px 25px #0003;
+.marking-kicker{font-size:10px;color:var(--primary);font-weight:900}
+.marking-hero h2{font-size:17px;margin-top:6px}
+.score-display{font-size:35px;font-weight:900;color:var(--primary);margin:8px}
+.accuracy-track{height:8px;background:var(--border);border-radius:20px;overflow:hidden}
+.accuracy-fill{height:100%;background:var(--primary)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.stat-card{
+ background:var(--soft);border:1px solid var(--border);
+ padding:10px 3px;text-align:center;border-radius:10px
 }
-.jump-grid-header {display:flex;justify-content:space-between;margin-bottom:9px}
-.jump-grid {display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.jump-item {
- text-align:center;
- padding:9px 2px;
- border-radius:6px;
- background:var(--soft);
- color:var(--text);
- cursor:pointer;
- font-size:12px;
- font-weight:800;
- border:1px solid var(--border);
+.stat-value{font-size:18px;font-weight:900;color:var(--primary)}
+.wrong-val{color:var(--danger)}.empty-val{color:var(--warning)}
+.stat-label{font-size:9px;color:var(--gray);font-weight:800}
+.subject-scores-panel,.topic-breakdown{
+ background:var(--soft);border:1px solid var(--border);
+ border-radius:10px;padding:12px;margin-bottom:12px
 }
-.jump-item.active {background:var(--primary);color:white}
-.jump-item.answered {border-color:#22c55e}
-.jump-item.wrong {background:#fee2e2;color:#991b1b}
-.jump-item.correct {background:#dcfce7;color:#166534}
-.jump-item.flagged:after {content:" 🚩";font-size:8px}
-.shortcuts-hint {font-size:10px;color:var(--gray);margin-top:9px;text-align:center}
-
-/* RESULTS */
-.scrollable-result-view {overflow-y:auto;flex:1;padding-bottom:15px}
-.marking-hero {
- text-align:center;
- padding:17px;
- border-radius:13px;
- background:#10b98115;
- border:1px solid #10b98140;
- margin-bottom:12px;
+.subject-scores-panel h4,.topic-breakdown h4{
+ font-size:12px;color:var(--primary);margin-bottom:9px
 }
-.marking-kicker {font-size:10px;color:var(--primary);font-weight:900}
-.marking-hero h2 {font-size:17px;margin-top:6px}
-.score-display {font-size:35px;font-weight:900;color:var(--primary);margin:8px}
-.accuracy-track {height:8px;background:var(--border);border-radius:20px;overflow:hidden}
-.accuracy-fill {height:100%;background:var(--primary)}
-.stats-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
-.stat-card {background:var(--soft);border:1px solid var(--border);padding:10px 3px;text-align:center;border-radius:10px}
-.stat-value {font-size:18px;font-weight:900;color:var(--primary)}
-.wrong-val {color:var(--danger)}
-.empty-val {color:var(--warning)}
-.stat-label {font-size:9px;color:var(--gray);font-weight:800}
-.subject-scores-panel,.topic-breakdown {
- background:var(--soft);
- border:1px solid var(--border);
- border-radius:10px;
- padding:12px;
- margin-bottom:12px;
+.subject-score-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.subject-score-card{
+ padding:10px;background:var(--card);border:1px solid var(--border);border-radius:8px
 }
-.subject-scores-panel h4,.topic-breakdown h4 {font-size:12px;color:var(--primary);margin-bottom:9px}
-.subject-score-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
-.subject-score-card {padding:10px;background:var(--card);border:1px solid var(--border);border-radius:8px}
-.subject-score-top {display:flex;justify-content:space-between;gap:5px;font-size:12px;font-weight:800}
-.subject-score-pct {color:var(--primary)}
-.subject-score-fraction {font-size:17px;font-weight:900;margin-top:5px}
-.subject-score-sub {font-size:10px;color:var(--gray)}
-.marking-actions-bar {display:flex;gap:7px;margin-bottom:12px}
-.marking-actions-bar button {font-size:11px}
-.topic-row {display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed var(--border);font-size:11px}
-.marking-section-title {
- display:flex;
- justify-content:space-between;
- align-items:center;
- font-size:13px;
- font-weight:800;
- margin:12px 0 6px;
+.subject-score-top{display:flex;justify-content:space-between;gap:5px;font-size:12px;font-weight:800}
+.subject-score-pct{color:var(--primary)}
+.subject-score-fraction{font-size:17px;font-weight:900;margin-top:5px}
+.subject-score-sub{font-size:10px;color:var(--gray)}
+.marking-actions-bar{display:flex;gap:7px;margin-bottom:12px}
+.marking-actions-bar button{font-size:11px}
+.topic-row{
+ display:flex;justify-content:space-between;gap:8px;
+ padding:7px 0;border-bottom:1px dashed var(--border);font-size:11px
 }
-
-/* ONE QUESTION MARKING SESSION */
-.review-panel {
- background:var(--card);
- border:1px solid var(--border);
- border-radius:13px;
- padding:13px;
- margin-top:10px;
+.marking-section-title{
+ display:flex;justify-content:space-between;align-items:center;
+ font-size:13px;font-weight:800;margin:12px 0 6px
 }
-.review-topline {
- display:flex;
- justify-content:space-between;
- align-items:center;
- flex-wrap:wrap;
- gap:8px;
- margin-bottom:12px;
+.review-panel{
+ background:var(--card);border:1px solid var(--border);
+ border-radius:13px;padding:13px;margin-top:10px
 }
-.review-status {
- padding:5px 9px;
- border-radius:7px;
- font-size:10px;
- font-weight:900;
+.review-topline{
+ display:flex;justify-content:space-between;align-items:center;
+ flex-wrap:wrap;gap:8px;margin-bottom:12px
 }
-.status-correct {background:#dcfce7;color:#166534}
-.status-wrong {background:#fee2e2;color:#991b1b}
-.status-empty {background:#fef3c7;color:#92400e}
-.review-question {
- font-size:15px;
- line-height:1.6;
- font-weight:800;
- margin-bottom:13px;
+.review-status{padding:5px 9px;border-radius:7px;font-size:10px;font-weight:900}
+.status-correct{background:#dcfce7;color:#166534}
+.status-wrong{background:#fee2e2;color:#991b1b}
+.status-empty{background:#fef3c7;color:#92400e}
+.review-question{font-size:15px;line-height:1.6;font-weight:800;margin-bottom:13px}
+.review-option{
+ display:flex;align-items:flex-start;gap:9px;border:1px solid var(--border);
+ border-radius:9px;padding:10px;margin-bottom:7px;font-size:12px;
+ line-height:1.5;background:var(--soft)
 }
-.review-option {
- display:flex;
- align-items:flex-start;
- gap:9px;
- border:1px solid var(--border);
- border-radius:9px;
- padding:10px;
- margin-bottom:7px;
- font-size:12px;
- line-height:1.5;
- background:var(--soft);
+.review-option.correct-option{border:2px solid #22c55e;background:#dcfce7;color:#14532d}
+.review-option.wrong-option{border:2px solid #ef4444;background:#fee2e2;color:#991b1b}
+.review-option-letter{
+ flex-shrink:0;width:23px;height:23px;border-radius:6px;
+ display:grid;place-items:center;font-size:10px;font-weight:900;background:#00000012
 }
-.review-option.correct-option {
- border:2px solid #22c55e;
- background:#dcfce7;
- color:#14532d;
+.review-option-text{flex:1}
+.option-result-label{display:block;font-size:9px;font-weight:900;margin-top:4px}
+.answer-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.answer-box{
+ padding:10px;border:1px solid var(--border);border-radius:9px;
+ background:var(--soft);overflow-wrap:anywhere;font-size:11px;line-height:1.5
 }
-.review-option.wrong-option {
- border:2px solid #ef4444;
- background:#fee2e2;
- color:#991b1b;
+.answer-box small{display:block;color:var(--gray);font-size:9px;font-weight:900;margin-bottom:4px}
+.correct-box{border-color:#22c55e}.wrong-box{border-color:#ef4444}
+.explanation-box{
+ padding:11px;border-radius:9px;margin-top:10px;line-height:1.6;
+ overflow-wrap:anywhere;background:#dcfce7;color:#166534;font-size:12px
 }
-.review-option.user-correct {
- border:2px solid #22c55e;
+.ai-panel{margin-top:12px;border:1px solid #8b5cf6;border-radius:11px;overflow:hidden;background:var(--soft)}
+.ai-panel-header{display:flex;align-items:center;gap:9px;padding:11px;background:#7c3aed15;border-bottom:1px solid #8b5cf650}
+.ai-icon{width:34px;height:34px;border-radius:10px;background:#7c3aed;color:white;display:grid;place-items:center;font-size:18px}
+.ai-panel-header strong{font-size:13px;color:var(--purple)}
+.ai-panel-header small{display:block;font-size:10px;color:var(--gray);margin-top:2px}
+.ai-panel-body{padding:12px}
+.ai-intro{font-size:11px;line-height:1.5;color:var(--gray);margin-bottom:10px}
+.ai-explanation-box{font-size:12px;line-height:1.75;overflow-wrap:anywhere}
+.ai-explanation-box p{margin:0 0 10px}
+.ai-explanation-box h1,.ai-explanation-box h2,.ai-explanation-box h3,.ai-explanation-box h4{font-size:12px;color:var(--purple);margin:12px 0 6px}
+.ai-explanation-box ul,.ai-explanation-box ol{padding-left:20px;margin:6px 0 10px}
+.ai-explanation-box li{margin:4px 0}
+.ai-actions-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.ai-button{
+ flex:1;min-width:190px;padding:12px 14px;border:0;
+ border-radius:9px;background:#7c3aed;color:white;font-size:12px;font-weight:900
 }
-.review-option-letter {
- flex-shrink:0;
- width:23px;
- height:23px;
- border-radius:6px;
- display:grid;
- place-items:center;
- font-size:10px;
- font-weight:900;
- background:#00000012;
+.ai-retry-button{
+ padding:8px 11px;border:1px solid #8b5cf6;border-radius:8px;
+ background:transparent;color:var(--purple);font-weight:800;
+ font-size:11px;margin-top:10px;margin-right:6px
 }
-.review-option-text {flex:1}
-.option-result-label {
- display:block;
- font-size:9px;
- font-weight:900;
- margin-top:4px;
+.review-navigation{display:flex;gap:8px;margin-top:13px}
+.review-navigation button{flex:1}
+.review-progress{height:6px;background:var(--border);border-radius:20px;overflow:hidden;margin:8px 0 12px}
+.review-progress-fill{height:100%;background:var(--primary);width:0}
+.review-navigation-label{display:flex;justify-content:space-between;font-size:10px;color:var(--gray);font-weight:800}
+.review-filter-bar{display:flex;gap:6px;margin:12px 0}
+.filter-tab{
+ flex:1;border:1px solid var(--border);background:var(--soft);color:var(--text);
+ padding:9px 5px;border-radius:8px;font-size:11px;font-weight:800
 }
-.answer-summary {
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:8px;
- margin:12px 0;
+.filter-tab.active{background:var(--primary);color:white}
+.review-jump-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.review-jump-item{
+ border:1px solid var(--border);border-radius:7px;background:var(--soft);
+ color:var(--text);padding:9px 2px;font-size:11px;font-weight:900
 }
-.answer-box {
- padding:10px;
- border:1px solid var(--border);
- border-radius:9px;
- background:var(--soft);
- overflow-wrap:anywhere;
- font-size:11px;
- line-height:1.5;
+.review-jump-item.active{background:var(--primary);color:white}
+.review-jump-item.correct{border-color:#22c55e}
+.review-jump-item.wrong{border-color:#ef4444}
+.review-jump-item.empty{border-color:#f59e0b}
+.review-jump-item.flagged:after{content:"🚩";font-size:8px}
+.review-empty{text-align:center;padding:18px;color:var(--gray);font-size:12px}
+.modal-overlay{
+ position:fixed;inset:0;background:#0009;display:flex;
+ align-items:center;justify-content:center;z-index:1000
 }
-.answer-box small {
- display:block;
- color:var(--gray);
- font-size:9px;
- font-weight:900;
- margin-bottom:4px;
-}
-.correct-box {border-color:#22c55e}
-.wrong-box {border-color:#ef4444}
-.explanation-box {
- padding:11px;
- border-radius:9px;
- margin-top:10px;
- line-height:1.6;
- overflow-wrap:anywhere;
- background:#dcfce7;
- color:#166534;
- font-size:12px;
-}
-.ai-panel {
- margin-top:12px;
- border:1px solid #8b5cf6;
- border-radius:11px;
- overflow:hidden;
- background:var(--soft);
-}
-.ai-panel-header {
- display:flex;
- align-items:center;
- gap:9px;
- padding:11px;
- background:#7c3aed15;
- border-bottom:1px solid #8b5cf650;
-}
-.ai-icon {
- width:34px;
- height:34px;
- border-radius:10px;
- background:#7c3aed;
- color:white;
- display:grid;
- place-items:center;
- font-size:18px;
-}
-.ai-panel-header strong {font-size:13px;color:var(--purple)}
-.ai-panel-header small {display:block;font-size:10px;color:var(--gray);margin-top:2px}
-.ai-panel-body {padding:12px}
-.ai-intro {
- font-size:11px;
- line-height:1.5;
- color:var(--gray);
- margin-bottom:10px;
-}
-.ai-explanation-box {
- font-size:12px;
- line-height:1.75;
- overflow-wrap:anywhere;
-}
-.ai-explanation-box p {margin:0 0 10px}
-.ai-explanation-box p:last-child {margin-bottom:0}
-.ai-explanation-box h1,
-.ai-explanation-box h2,
-.ai-explanation-box h3,
-.ai-explanation-box h4 {
- font-size:12px;
- color:var(--purple);
- margin:12px 0 6px;
-}
-.ai-explanation-box ul,.ai-explanation-box ol {padding-left:20px;margin:6px 0 10px}
-.ai-explanation-box li {margin:4px 0}
-.ai-actions-row {
- display:flex;
- flex-wrap:wrap;
- gap:8px;
- margin-top:11px;
-}
-.ai-button {
- flex:1;
- min-width:190px;
- padding:12px 14px;
- border:0;
- border-radius:9px;
- background:#7c3aed;
- color:white;
- font-size:12px;
- font-weight:900;
- cursor:pointer;
-}
-.ai-button:disabled {opacity:.55;cursor:not-allowed}
-.ai-retry-button {
- padding:8px 11px;
- border:1px solid #8b5cf6;
- border-radius:8px;
- background:transparent;
- color:var(--purple);
- font-weight:800;
- font-size:11px;
- cursor:pointer;
- margin-top:10px;
- margin-right:6px;
-}
-.review-navigation {
- display:flex;
- gap:8px;
- margin-top:13px;
-}
-.review-navigation button {flex:1}
-.review-progress {
- height:6px;
- background:var(--border);
- border-radius:20px;
- overflow:hidden;
- margin:8px 0 12px;
-}
-.review-progress-fill {
- height:100%;
- background:var(--primary);
- width:0;
-}
-.review-navigation-label {
- display:flex;
- justify-content:space-between;
- font-size:10px;
- color:var(--gray);
- font-weight:800;
-}
-.review-filter-bar {
- display:flex;
- gap:6px;
- margin:12px 0;
-}
-.filter-tab {
- flex:1;
- border:1px solid var(--border);
- background:var(--soft);
- color:var(--text);
- padding:9px 5px;
- border-radius:8px;
- font-size:11px;
- font-weight:800;
- cursor:pointer;
-}
-.filter-tab.active {background:var(--primary);color:white}
-.review-jump-grid {
- display:grid;
- grid-template-columns:repeat(7,1fr);
- gap:6px;
- margin-top:10px;
-}
-.review-jump-item {
- border:1px solid var(--border);
- border-radius:7px;
- background:var(--soft);
- color:var(--text);
- padding:9px 2px;
- font-size:11px;
- font-weight:900;
- cursor:pointer;
-}
-.review-jump-item.active {background:var(--primary);color:white}
-.review-jump-item.correct {border-color:#22c55e}
-.review-jump-item.wrong {border-color:#ef4444}
-.review-jump-item.empty {border-color:#f59e0b}
-.review-jump-item.flagged:after {content:"🚩";font-size:8px}
-.review-empty {
- text-align:center;
- padding:18px;
- color:var(--gray);
- font-size:12px;
-}
-.modal-overlay {
- position:fixed;
- inset:0;
- background:#0009;
- display:flex;
- align-items:center;
- justify-content:center;
- z-index:1000;
-}
-.modal {width:90%;max-width:330px;background:var(--card);color:var(--text);padding:20px;border-radius:14px}
-.modal h3 {margin-bottom:8px}
-.modal p {font-size:12px;color:var(--gray);margin-bottom:15px}
-.modal-actions {display:flex;gap:8px}
-.loading-view {flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.spinner {width:35px;height:35px;border:3px solid #10b98130;border-top-color:var(--primary);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:12px}
-@keyframes spin {to{transform:rotate(360deg)}}
-@media(max-width:480px) {
- .subject-score-grid {grid-template-columns:1fr}
- .question-text {font-size:15px}
- .stats-grid {gap:4px}
- .stat-label {font-size:8px}
- .answer-summary {grid-template-columns:1fr}
- .review-jump-grid {grid-template-columns:repeat(6,1fr)}
+.modal{width:90%;max-width:330px;background:var(--card);color:var(--text);padding:20px;border-radius:14px}
+.modal h3{margin-bottom:8px}
+.modal p{font-size:12px;color:var(--gray);margin-bottom:15px}
+.modal-actions{display:flex;gap:8px}
+.loading-view{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.spinner{width:35px;height:35px;border:3px solid #10b98130;border-top-color:var(--primary);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:480px){
+ .subject-score-grid{grid-template-columns:1fr}
+ .question-text{font-size:15px}
+ .stats-grid{gap:4px}
+ .stat-label{font-size:8px}
+ .answer-summary{grid-template-columns:1fr}
+ .review-jump-grid{grid-template-columns:repeat(6,1fr)}
 }
 </style>
 
-<!-- Subject question banks -->
+<!-- Question banks -->
 <script defer src="english.js"></script>
 <script defer src="government.js"></script>
 <script defer src="economics.js"></script>
@@ -725,7 +380,6 @@ header a {
 
  </div>
 
- <!-- RESULT AND MARKING SESSION -->
  <div id="result-box" class="grand-card hidden">
   <div class="scrollable-result-view">
 
@@ -760,7 +414,7 @@ header a {
    </div>
 
    <p style="font-size:11px;color:var(--gray);line-height:1.5">
-    Review each question individually. Select the Pilot AI button whenever you need a detailed explanation of the answer options.
+    Review each question individually. Select the Pilot AI button whenever you need a detailed explanation.
    </p>
 
    <div class="review-filter-bar">
@@ -773,9 +427,7 @@ header a {
     <span id="review-position">Question 1 of 1</span>
     <span id="review-progress-percent">0%</span>
    </div>
-   <div class="review-progress">
-    <div class="review-progress-fill" id="review-progress-fill"></div>
-   </div>
+   <div class="review-progress"><div class="review-progress-fill" id="review-progress-fill"></div></div>
 
    <div id="single-review-container"></div>
 
@@ -794,7 +446,6 @@ header a {
 
   </div>
  </div>
-
 </div>
 
 <div class="modal-overlay hidden" id="submit-modal">
@@ -809,7 +460,6 @@ header a {
 </div>
 
 <script type="module">
-
 import {
  recordPracticeSession,
  waitForUser,
@@ -818,670 +468,1010 @@ import {
 
 "use strict";
 
-const CONFIG_KEY = "examPilotConfig";
-const POLLINATIONS_FREE_URL = "https://text.pollinations.ai/";
-const AI_CACHE_KEY = "exam_pilot_ai_cache_pollinations_v1";
-const OPTION_LETTERS = ["A","B","C","D","E"];
+const CONFIG_KEY="examPilotConfig";
+const AI_CACHE_KEY="exam_pilot_ai_cache_pollinations_v1";
+const POLLINATIONS_URL="https://text.pollinations.ai/";
+const LETTERS=["A","B","C","D","E"];
 
-let config = null;
-let activeSubjectsList = [];
-let questions = [];
-let currentQ = 0;
-let userAnswers = [];
-let flaggedQuestions = new Set();
+let config=null;
+let activeSubjectsList=[];
+let questions=[];
+let currentQ=0;
+let userAnswers=[];
+let flaggedQuestions=new Set();
 
-let timerInterval = null;
-let totalDuration = 1800;
-let timeRemaining = 1800;
-let timerPaused = false;
-let startedAt = null;
+let timerInterval=null;
+let totalDuration=1800;
+let timeRemaining=1800;
+let timerPaused=false;
+let startedAt=null;
 
-let submissionStarted = false;
-let resultSaved = false;
-let finalStatistics = null;
+let submissionStarted=false;
+let resultSaved=false;
+let finalStatistics=null;
 
-let reviewFilter = "all";
-let reviewIndices = [];
-let reviewPosition = 0;
-let aiExplanationCache = {};
-let aiBusy = false;
-let mathJaxRetryTimer = null;
-let mathJaxAttempts = 0;
+let reviewFilter="all";
+let reviewIndices=[];
+let reviewPosition=0;
+let aiExplanationCache={};
+let aiBusy=false;
+let mathJaxRetryTimer=null;
+let mathJaxAttempts=0;
 
-try {
- aiExplanationCache = JSON.parse(localStorage.getItem(AI_CACHE_KEY) || "{}");
-} catch {
- aiExplanationCache = {};
+try{
+ aiExplanationCache=JSON.parse(localStorage.getItem(AI_CACHE_KEY)||"{}");
+}catch{
+ aiExplanationCache={};
 }
 
-function escapeHTML(value) {
- return String(value ?? "").replace(/[&<>"']/g, char => ({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#039;"
+/* UTILITIES */
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
  }[char]));
 }
 
-function toggleDarkMode() {
- const body = document.body;
- body.dataset.theme = body.dataset.theme === "dark" ? "light" : "dark";
-}
-
-function returnToPractice() {
- window.location.href = "practice.html";
-}
-
-function toggleJumpGrid() {
- document.getElementById("jump-grid-wrapper").classList.toggle("hidden");
-}
-
-function toggleTimer() {
- if (config?.mode !== "timed") return;
- timerPaused = !timerPaused;
- const badge = document.getElementById("timer-badge");
- if (timerPaused) badge.textContent += " ⏸";
- else updateTimerDisplay();
-}
-
-function updateTimerDisplay() {
- const badge = document.getElementById("timer-badge");
- if (config?.mode !== "timed") {
-  badge.textContent = "⏱️ Untimed Practice";
-  return;
+function shuffleArray(array){
+ for(let i=array.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [array[i],array[j]]=[array[j],array[i]];
  }
- const mins = Math.floor(timeRemaining/60);
- const secs = timeRemaining%60;
- badge.textContent = `⏱️ ${mins}:${String(secs).padStart(2,"0")}` + (timerPaused ? " ⏸" : "");
+ return array;
 }
 
-function shuffleArray(arr) {
- for (let i = arr.length - 1; i > 0; i--) {
-  const j = Math.floor(Math.random() * (i + 1));
-  [arr[i],arr[j]] = [arr[j],arr[i]];
+function normalizeKey(value){
+ return String(value||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+}
+
+function normalizeCorrect(value){
+ if(typeof value==="string"){
+  const letter=value.trim().toUpperCase();
+  if(LETTERS.includes(letter)) return LETTERS.indexOf(letter);
+  if(/^\d+$/.test(letter)) return Number(letter);
  }
- return arr;
+ return Number(value);
 }
 
-function normalizeQuestion(item, assignedSubject) {
- const subject = assignedSubject || item.subjectLabel || item.subject || config.subject || "General";
- const topic = String(item.topic || item.t || subject);
- const options = item.options || item.a || [];
- const correct = Number(item.correct !== undefined ? item.correct : item.c);
- const explanation =
-  typeof item.explanation === "string"
-   ? item.explanation
-   : item.explanation?.correctReason || item.exp || item.e || "Review your study notes for a detailed explanation.";
+function normalizeQuestion(item,subject){
+ const options=item.options||item.a||[];
+ const correct=normalizeCorrect(
+  item.correct!==undefined?item.correct:item.c
+ );
 
- return {
-  subjectLabel:subject,
-  topic,
-  exam:item.exam || null,
-  year:item.year || item.y || null,
-  q:String(item.q || ""),
-  options:Array.isArray(options) ? options.map(String) : [],
+ let explanation="Review your study notes for a detailed explanation.";
+
+ if(typeof item.explanation==="string") explanation=item.explanation;
+ else if(item.explanation?.correctReason) explanation=item.explanation.correctReason;
+ else if(item.exp) explanation=item.exp;
+ else if(item.e) explanation=item.e;
+
+ return{
+  subjectLabel:subject||item.subjectLabel||item.subject||"General",
+  topic:String(item.topic||item.t||subject||"General"),
+  exam:item.exam||null,
+  year:item.year||item.y||null,
+  q:String(item.q||item.question||""),
+  options:Array.isArray(options)?options.map(String):[],
   correct,
   exp:String(explanation)
  };
 }
 
-function getSubjectIndices(subject) {
- return questions.map((q,i) => q.subjectLabel === subject ? i : -1).filter(i => i !== -1);
+function getSubjectIndices(subject){
+ return questions.map((q,i)=>q.subjectLabel===subject?i:-1).filter(i=>i!==-1);
 }
 
-function getSubjectQuestionNumber(globalIdx) {
- const subject = questions[globalIdx]?.subjectLabel;
- const indices = getSubjectIndices(subject);
- return { indexInSubject:indices.indexOf(globalIdx)+1, totalInSubject:indices.length };
+function getSubjectQuestionNumber(globalIndex){
+ const subject=questions[globalIndex]?.subjectLabel;
+ const indices=getSubjectIndices(subject);
+ return{
+  indexInSubject:indices.indexOf(globalIndex)+1,
+  totalInSubject:indices.length
+ };
 }
 
-function getNextSubjectName(subject) {
- const index = activeSubjectsList.indexOf(subject);
- if (index < 0 || index >= activeSubjectsList.length-1) return null;
- return activeSubjectsList[index+1];
+function getNextSubjectName(subject){
+ const index=activeSubjectsList.indexOf(subject);
+ return index<0||index>=activeSubjectsList.length-1?null:activeSubjectsList[index+1];
 }
 
-/* MARKDOWN + MATHJAX */
-
-function normalizeMathDelimiters(text) {
- return String(text || "").replace(/^\s*\[\s*$/gm, "$$").replace(/^\s*\]\s*$/gm, "$$");
+function toggleDarkMode(){
+ document.body.dataset.theme=
+  document.body.dataset.theme==="dark"?"light":"dark";
 }
 
-function protectMath(text) {
- const blocks = [];
- const token = idx => `@@EP_MATH_${idx}@@`;
- const codeBlocks = [];
- let working = normalizeMathDelimiters(text).replace(/```[\s\S]*?```|`[^`\n]+`/g, match => {
-  const i = codeBlocks.length;
-  codeBlocks.push(match);
-  return `@@EP_CODE_${i}@@`;
- });
- working = working.replace(/(\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\])/g, match => {
-  const i = blocks.length;
-  blocks.push(match);
-  return token(i);
- });
- working = working.replace(/(\\\([\s\S]+?\\\)|(?<!\$)\$(?!\s|\d)[^$\n]+?(?<!\s)\$)/g, match => {
-  const i = blocks.length;
-  blocks.push(match);
-  return token(i);
- });
- working = working.replace(/@@EP_CODE_(\d+)@@/g, (_, i) => codeBlocks[Number(i)]);
- return { text: working, blocks };
+function returnToPractice(){
+ window.location.href="practice.html";
 }
 
-function restoreMath(html, blocks) {
- if (!blocks.length) return html;
- return html.replace(/@@EP_MATH_(\d+)@@/g, (_, i) => escapeHTML(blocks[Number(i)] || ""));
+function toggleJumpGrid(){
+ document.getElementById("jump-grid-wrapper").classList.toggle("hidden");
 }
 
-function renderMarkdown(text) {
- const { text: protectedText, blocks } = protectMath(text || "");
- if (typeof marked !== "undefined" && typeof marked.parse === "function") {
-  const html = marked.parse(protectedText, { gfm:true, breaks:true });
-  const restored = restoreMath(html, blocks);
-  if (typeof DOMPurify !== "undefined" && typeof DOMPurify.sanitize === "function") {
-   return DOMPurify.sanitize(restored, {
-    ADD_TAGS: ["mjx-container", "svg", "g", "path", "rect", "use"],
-    ADD_ATTR: ["jax", "display", "viewBox", "d", "fill", "stroke", "transform", "aria-hidden"]
-   });
+/* MATHJAX AND MARKDOWN */
+
+function normalizeMathDelimiters(text){
+ return String(text||"")
+  .replace(/^\s*\[\s*$/gm,"$$")
+  .replace(/^\s*\]\s*$/gm,"$$");
+}
+
+function protectMath(text){
+ const blocks=[];
+ const codes=[];
+ const token=i=>`@@EP_MATH_${i}@@`;
+
+ let working=normalizeMathDelimiters(text).replace(
+  /```[\s\S]*?```|`[^`\n]+`/g,match=>{
+   const i=codes.length;
+   codes.push(match);
+   return `@@EP_CODE_${i}@@`;
   }
-  return restored;
- }
- return restoreMath(escapeHTML(protectedText).replace(/\n/g,"<br>"), blocks);
+ );
+
+ working=working.replace(/(\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\])/g,match=>{
+  const i=blocks.length;
+  blocks.push(match);
+  return token(i);
+ });
+
+ working=working.replace(/(\\\([\s\S]+?\\\)|(?<!\$)\$(?!\s|\d)[^$\n]+?(?<!\s)\$)/g,match=>{
+  const i=blocks.length;
+  blocks.push(match);
+  return token(i);
+ });
+
+ working=working.replace(/@@EP_CODE_(\d+)@@/g,(_,i)=>codes[Number(i)]);
+ return{text:working,blocks};
 }
 
-async function typesetMath(target) {
- if (!target) return;
- const mjx = window.MathJax;
- if (!mjx || typeof mjx.typesetPromise !== "function") {
-  if (mathJaxAttempts < 40) {
-   mathJaxAttempts += 1;
+function restoreMath(html,blocks){
+ return html.replace(/@@EP_MATH_(\d+)@@/g,(_,i)=>
+  escapeHTML(blocks[Number(i)]||"")
+ );
+}
+
+function renderMarkdown(text){
+ const protectedData=protectMath(text);
+ let html;
+
+ if(window.marked?.parse){
+  html=marked.parse(protectedData.text,{gfm:true,breaks:true});
+ }else{
+  html=escapeHTML(protectedData.text).replace(/\n/g,"<br>");
+ }
+
+ html=restoreMath(html,protectedData.blocks);
+
+ return window.DOMPurify?.sanitize
+  ?DOMPurify.sanitize(html)
+  :html;
+}
+
+async function typesetMath(target){
+ if(!target)return;
+
+ const mjx=window.MathJax;
+
+ if(!mjx||typeof mjx.typesetPromise!=="function"){
+  if(mathJaxAttempts<40){
+   mathJaxAttempts++;
    clearTimeout(mathJaxRetryTimer);
-   mathJaxRetryTimer = setTimeout(() => typesetMath(target), 250);
+   mathJaxRetryTimer=setTimeout(()=>typesetMath(target),250);
   }
   return;
  }
- mathJaxAttempts = 0;
- try {
-  if (mjx.startup?.promise) await mjx.startup.promise;
-  if (typeof mjx.typesetClear === "function") mjx.typesetClear([target]);
+
+ mathJaxAttempts=0;
+
+ try{
+  if(mjx.startup?.promise)await mjx.startup.promise;
+  if(mjx.typesetClear)mjx.typesetClear([target]);
   await mjx.typesetPromise([target]);
- } catch (err) {
-  console.warn("MathJax typeset warning:", err);
+ }catch(error){
+  console.warn("MathJax warning:",error);
  }
 }
 
-/* SUBJECT NAVIGATION */
+/* TIMER */
 
-function updateNextSubjectButton() {
- const banner = document.getElementById("next-subject-banner");
- const currentSubject = questions[currentQ]?.subjectLabel;
- const indices = getSubjectIndices(currentSubject);
- const nextSubject = getNextSubjectName(currentSubject);
- if (indices.length && indices[indices.length-1] === currentQ && nextSubject) {
-  document.getElementById("next-subject-btn").textContent = `Next Subject: ${nextSubject} →`;
-  banner.classList.remove("hidden");
- } else {
-  banner.classList.add("hidden");
- }
+function toggleTimer(){
+ if(config?.mode!=="timed"||submissionStarted)return;
+ timerPaused=!timerPaused;
+ updateTimerDisplay();
 }
 
-function goToNextSubject() {
- const next = getNextSubjectName(questions[currentQ]?.subjectLabel);
- if (next) jumpToSubject(next);
-}
+function updateTimerDisplay(){
+ const badge=document.getElementById("timer-badge");
 
-function jumpToSubject(subject) {
- const indices = getSubjectIndices(subject);
- if (!indices.length) return;
- currentQ = indices[0];
- document.getElementById("jump-grid-wrapper").classList.add("hidden");
- renderEverything();
-}
-
-function renderEverything() {
- renderSubjectSwitcher();
- renderActiveQuestion();
- renderNavigatorGrid();
- updateProgressIndicators();
-}
-
-function renderSubjectSwitcher() {
- const bar = document.getElementById("subject-switcher-bar");
- if (!activeSubjectsList.length) {
-  bar.classList.add("hidden");
+ if(config?.mode!=="timed"){
+  badge.textContent="⏱️ Untimed Practice";
   return;
  }
- bar.classList.remove("hidden");
- bar.innerHTML = "";
- activeSubjectsList.forEach(subject => {
-  const indices = getSubjectIndices(subject);
-  const answered = indices.filter(i => userAnswers[i] !== null).length;
-  const btn = document.createElement("button");
-  btn.className = "subject-tab-btn " + (subject === questions[currentQ]?.subjectLabel ? "active" : "");
-  btn.textContent = `${subject} (${answered}/${indices.length})`;
-  btn.onclick = () => jumpToSubject(subject);
-  bar.appendChild(btn);
- });
+
+ const minutes=Math.floor(timeRemaining/60);
+ const seconds=timeRemaining%60;
+
+ badge.textContent=
+  `⏱️ ${minutes}:${String(seconds).padStart(2,"0")}`+
+  (timerPaused?" ⏸":"");
 }
 
-/* LOAD EXAMINATION */
-
-async function initialiseExam() {
- try {
-  await waitForUser();
-  const savedConfig = sessionStorage.getItem(CONFIG_KEY);
-  if (!savedConfig) throw new Error("No examination settings found. Please return to the Practice Centre.");
-  config = JSON.parse(savedConfig);
-
-  const targetSubjects = Array.isArray(config.subjects) && config.subjects.length ? config.subjects : [config.subject];
-  document.getElementById("loadingText").textContent = `Loading ${targetSubjects.join(" + ")} questions...`;
-
-  const registry = window.ExamPilot?.subjectBanks || {};
-  const normalizeKey = value => String(value || "").toLowerCase().replace(/[^a-z0-9]/g,"");
-  const buckets = [];
-
-  for (const subject of targetSubjects) {
-   let bank = registry[subject];
-   if (!bank) {
-    const key = Object.keys(registry).find(k => normalizeKey(k) === normalizeKey(subject));
-    if (key) bank = registry[key];
-   }
-   if (!bank || !Array.isArray(bank.questions)) continue;
-
-   let pool = bank.questions
-    .map(item => normalizeQuestion(item,subject))
-    .filter(q => q.q && q.options.length >= 2 && Number.isInteger(q.correct) && q.correct >= 0 && q.correct < q.options.length);
-
-   if (config.exam) {
-    const filtered = pool.filter(q => !q.exam || String(q.exam).toUpperCase() === String(config.exam).toUpperCase());
-    if (filtered.length) pool = filtered;
-   }
-   if (config.year && config.year !== "all") {
-    const filtered = pool.filter(q => String(q.year) === String(config.year));
-    if (filtered.length) pool = filtered;
-   }
-   if (targetSubjects.length === 1 && config.topic && config.topic !== "all") {
-    const filtered = pool.filter(q => q.topic.toLowerCase().includes(String(config.topic).toLowerCase()));
-    if (filtered.length) pool = filtered;
-   }
-
-   shuffleArray(pool);
-   if (pool.length) buckets.push({subject,pool});
-  }
-
-  if (!buckets.length) throw new Error("No valid questions found. Check that your subject scripts are loaded.");
-
-  const requestedCount = Math.max(1,Number(config.questions)||30);
-  const selectedBuckets = buckets.map(bucket => ({ ...bucket, selected:[] }));
-  let remaining = requestedCount;
-
-  while (remaining > 0) {
-   let added = false;
-   for (const bucket of selectedBuckets) {
-    if (remaining <= 0) break;
-    if (bucket.selected.length < bucket.pool.length) {
-     bucket.selected.push(bucket.pool[bucket.selected.length]);
-     remaining--;
-     added = true;
-    }
-   }
-   if (!added) break;
-  }
-
-  questions = [];
-  activeSubjectsList = [];
-  selectedBuckets.forEach(bucket => {
-   if (bucket.selected.length) {
-    questions.push(...bucket.selected);
-    activeSubjectsList.push(bucket.subject);
-   }
-  });
-
-  if (!questions.length) throw new Error("No examination questions available.");
-
-  userAnswers = new Array(questions.length).fill(null);
-  flaggedQuestions.clear();
-  currentQ = 0;
-
-  totalDuration = config.mode === "timed" && Number(config.duration)>0 ? Number(config.duration)*60 : 1800;
-  timeRemaining = totalDuration;
-  timerPaused = false;
-  updateTimerDisplay();
-  startedAt = Date.now();
-
-  document.getElementById("loading-box").classList.add("hidden");
-  document.getElementById("quiz-box").classList.remove("hidden");
-  renderEverything();
-
-  if (config.mode === "timed" && Number(config.duration)>0) startTimer();
- } catch (error) {
-  const message = document.getElementById("loadingText");
-  message.textContent = error.message;
-  const button = document.createElement("button");
-  button.className = "action-btn";
-  button.style.marginTop = "15px";
-  button.textContent = "Return to Practice Centre";
-  button.onclick = returnToPractice;
-  message.appendChild(button);
- }
-}
-
-function startTimer() {
+function startTimer(){
  clearInterval(timerInterval);
- timerInterval = setInterval(() => {
-  if (timerPaused || submissionStarted) return;
-  timeRemaining = Math.max(0,timeRemaining-1);
+
+ timerInterval=setInterval(()=>{
+  if(timerPaused||submissionStarted)return;
+
+  timeRemaining=Math.max(0,timeRemaining-1);
   updateTimerDisplay();
-  if (timeRemaining <= 0) {
+
+  if(timeRemaining<=0){
    clearInterval(timerInterval);
    calculateResults("time_expired");
   }
  },1000);
 }
 
-function renderActiveQuestion() {
- const item = questions[currentQ];
- if (!item) return;
- const number = getSubjectQuestionNumber(currentQ);
- document.getElementById("instruction-box").textContent = `${item.subjectLabel} • Q${number.indexInSubject}/${number.totalInSubject} (${item.topic})`;
- const yearBadge = document.getElementById("year-badge");
- if (item.year) {
-  yearBadge.textContent = `📅 ${item.year}`;
+/* LOAD EXAMINATION */
+
+async function initialiseExam(){
+ try{
+  document.getElementById("loadingText").textContent="Connecting to Exam Pilot...";
+
+  await waitForUser();
+
+  const savedConfig=sessionStorage.getItem(CONFIG_KEY);
+
+  if(!savedConfig){
+   throw new Error("No examination settings found. Please return to the Practice Centre.");
+  }
+
+  config=JSON.parse(savedConfig);
+
+  if(!config||typeof config!=="object"){
+   throw new Error("Your examination settings are invalid. Please start a new session.");
+  }
+
+  const targetSubjects=
+   Array.isArray(config.subjects)&&config.subjects.length
+    ?config.subjects
+    :[config.subject].filter(Boolean);
+
+  if(!targetSubjects.length){
+   throw new Error("No subject was selected. Please return to the Practice Centre.");
+  }
+
+  document.getElementById("loadingText").textContent=
+   `Loading ${targetSubjects.join(" + ")} questions...`;
+
+  const registry=window.ExamPilot?.subjectBanks||{};
+  const buckets=[];
+
+  for(const subject of targetSubjects){
+   let bank=registry[subject];
+
+   if(!bank){
+    const matchedKey=Object.keys(registry).find(
+     key=>normalizeKey(key)===normalizeKey(subject)
+    );
+    if(matchedKey)bank=registry[matchedKey];
+   }
+
+   if(!bank||!Array.isArray(bank.questions)){
+    console.warn(`Question bank unavailable: ${subject}`);
+    continue;
+   }
+
+   let pool=bank.questions
+    .map(item=>normalizeQuestion(item,subject))
+    .filter(q=>
+     q.q&&
+     q.options.length>=2&&
+     Number.isInteger(q.correct)&&
+     q.correct>=0&&
+     q.correct<q.options.length
+    );
+
+   if(config.exam){
+    const filtered=pool.filter(q=>
+     !q.exam||
+     String(q.exam).toUpperCase()===String(config.exam).toUpperCase()
+    );
+    if(filtered.length)pool=filtered;
+   }
+
+   if(config.year&&config.year!=="all"){
+    const filtered=pool.filter(q=>String(q.year)===String(config.year));
+    if(filtered.length)pool=filtered;
+   }
+
+   if(targetSubjects.length===1&&config.topic&&config.topic!=="all"){
+    const filtered=pool.filter(q=>
+     q.topic.toLowerCase().includes(String(config.topic).toLowerCase())
+    );
+    if(filtered.length)pool=filtered;
+   }
+
+   shuffleArray(pool);
+
+   if(pool.length)buckets.push({subject,pool});
+  }
+
+  if(!buckets.length){
+   throw new Error(
+    "No valid questions were found. Check your subject JavaScript files and ExamPilot.subjectBanks registration."
+   );
+  }
+
+  const requestedCount=Math.max(1,Number(config.questions)||30);
+  const selectedBuckets=buckets.map(bucket=>({...bucket,selected:[]}));
+
+  /*
+   * Distribute requested questions fairly across selected subjects.
+   */
+  let remaining=requestedCount;
+
+  while(remaining>0){
+   let added=false;
+
+   for(const bucket of selectedBuckets){
+    if(remaining<=0)break;
+
+    if(bucket.selected.length<bucket.pool.length){
+     bucket.selected.push(bucket.pool[bucket.selected.length]);
+     remaining--;
+     added=true;
+    }
+   }
+
+   if(!added)break;
+  }
+
+  questions=[];
+  activeSubjectsList=[];
+
+  selectedBuckets.forEach(bucket=>{
+   if(bucket.selected.length){
+    questions.push(...bucket.selected);
+    activeSubjectsList.push(bucket.subject);
+   }
+  });
+
+  if(!questions.length){
+   throw new Error("No examination questions are available.");
+  }
+
+  if(questions.length<requestedCount){
+   console.warn(
+    `Requested ${requestedCount} questions, but only ${questions.length} valid questions are available.`
+   );
+  }
+
+  userAnswers=new Array(questions.length).fill(null);
+  flaggedQuestions.clear();
+  currentQ=0;
+
+  submissionStarted=false;
+  resultSaved=false;
+  finalStatistics=null;
+
+  totalDuration=
+   config.mode==="timed"&&Number(config.duration)>0
+    ?Number(config.duration)*60
+    :1800;
+
+  timeRemaining=totalDuration;
+  timerPaused=false;
+  startedAt=Date.now();
+
+  updateTimerDisplay();
+
+  document.getElementById("loading-box").classList.add("hidden");
+  document.getElementById("quiz-box").classList.remove("hidden");
+
+  renderEverything();
+
+  if(config.mode==="timed"&&Number(config.duration)>0){
+   startTimer();
+  }
+
+ }catch(error){
+  console.error("Examination initialization error:",error);
+
+  const message=document.getElementById("loadingText");
+  message.textContent=error.message||"Unable to load examination.";
+
+  const button=document.createElement("button");
+  button.className="action-btn";
+  button.style.marginTop="15px";
+  button.textContent="Return to Practice Centre";
+  button.onclick=returnToPractice;
+
+  message.appendChild(button);
+ }
+}
+
+/* QUESTION NAVIGATION */
+
+function renderEverything(){
+ renderSubjectSwitcher();
+ renderActiveQuestion();
+ renderNavigatorGrid();
+ updateProgressIndicators();
+}
+
+function renderSubjectSwitcher(){
+ const bar=document.getElementById("subject-switcher-bar");
+
+ if(activeSubjectsList.length<=1){
+  bar.classList.add("hidden");
+  return;
+ }
+
+ bar.classList.remove("hidden");
+ bar.innerHTML="";
+
+ activeSubjectsList.forEach(subject=>{
+  const indices=getSubjectIndices(subject);
+  const answered=indices.filter(i=>userAnswers[i]!==null).length;
+
+  const button=document.createElement("button");
+  button.className="subject-tab-btn "+
+   (subject===questions[currentQ]?.subjectLabel?"active":"");
+
+  button.textContent=`${subject} (${answered}/${indices.length})`;
+  button.onclick=()=>jumpToSubject(subject);
+
+  bar.appendChild(button);
+ });
+}
+
+function renderActiveQuestion(){
+ const item=questions[currentQ];
+ if(!item)return;
+
+ const number=getSubjectQuestionNumber(currentQ);
+
+ document.getElementById("instruction-box").textContent=
+  `${item.subjectLabel} • Q${number.indexInSubject}/${number.totalInSubject} (${item.topic})`;
+
+ const yearBadge=document.getElementById("year-badge");
+
+ if(item.year){
+  yearBadge.textContent=`📅 ${item.year}`;
   yearBadge.classList.remove("hidden");
- } else {
+ }else{
   yearBadge.classList.add("hidden");
  }
- document.getElementById("q-text").textContent = `${number.indexInSubject}. ${item.q}`;
- const grid = document.getElementById("options-grid");
- grid.innerHTML = "";
- item.options.forEach((option,index) => {
-  const button = document.createElement("button");
-  button.className = "option-btn " + (userAnswers[currentQ] === index ? "selected" : "");
-  const letter = document.createElement("span");
-  letter.className = "opt-letter";
-  letter.textContent = OPTION_LETTERS[index] || index+1;
-  const content = document.createElement("span");
-  content.textContent = option;
+
+ document.getElementById("q-text").textContent=
+  `${number.indexInSubject}. ${item.q}`;
+
+ const grid=document.getElementById("options-grid");
+ grid.innerHTML="";
+
+ item.options.forEach((option,index)=>{
+  const button=document.createElement("button");
+  button.className="option-btn "+
+   (userAnswers[currentQ]===index?"selected":"");
+
+  const letter=document.createElement("span");
+  letter.className="opt-letter";
+  letter.textContent=LETTERS[index]||index+1;
+
+  const content=document.createElement("span");
+  content.textContent=option;
+
   button.append(letter,content);
-  button.onclick = () => selectOptionIndex(index);
+  button.onclick=()=>selectOptionIndex(index);
   grid.appendChild(button);
  });
+
  typesetMath(document.getElementById("quiz-box"));
- document.getElementById("prev-btn").disabled = currentQ===0;
- document.getElementById("next-btn").disabled = currentQ===questions.length-1;
- const flag = document.getElementById("flag-btn");
- flag.className = flaggedQuestions.has(currentQ) ? "flag-btn flagged" : "flag-btn";
+
+ document.getElementById("prev-btn").disabled=currentQ===0;
+ document.getElementById("next-btn").disabled=currentQ===questions.length-1;
+
+ const flag=document.getElementById("flag-btn");
+ flag.className=flaggedQuestions.has(currentQ)
+  ?"flag-btn flagged"
+  :"flag-btn";
+
  updateNextSubjectButton();
 }
 
-function selectOptionIndex(index) {
- if (!questions[currentQ] || index<0 || index>=questions[currentQ].options.length) return;
- userAnswers[currentQ] = index;
+function selectOptionIndex(index){
+ if(submissionStarted)return;
+ if(!questions[currentQ]||index<0||index>=questions[currentQ].options.length)return;
+
+ userAnswers[currentQ]=index;
  renderEverything();
 }
 
-function navigateQuestion(step) {
- const target = currentQ+step;
- if (target<0 || target>=questions.length) return;
- currentQ = target;
+function navigateQuestion(step){
+ if(submissionStarted)return;
+
+ const target=currentQ+step;
+ if(target<0||target>=questions.length)return;
+
+ currentQ=target;
  renderEverything();
 }
 
-function updateProgressIndicators() {
- const total = questions.length;
- if (!total) return;
- const answered = userAnswers.filter(answer=>answer!==null).length;
- const percentage = Math.round(((currentQ+1)/total)*100);
- document.getElementById("progress-text").textContent = `Overall ${currentQ+1}/${total}`;
- document.getElementById("answered-count").textContent = `Answered: ${answered}/${total}`;
- document.getElementById("progress-percent").textContent = `${percentage}%`;
- document.getElementById("progress-fill").style.width = `${percentage}%`;
- const subject = questions[currentQ]?.subjectLabel;
- document.getElementById("quick-jump-label").textContent = `${subject} (${getSubjectIndices(subject).length} Questions)`;
+function jumpToSubject(subject){
+ const indices=getSubjectIndices(subject);
+ if(!indices.length)return;
+
+ currentQ=indices[0];
+
+ document.getElementById("jump-grid-wrapper").classList.add("hidden");
+ renderEverything();
 }
 
-function renderNavigatorGrid() {
- const grid = document.getElementById("jump-box-grid");
- grid.innerHTML = "";
- const subject = questions[currentQ]?.subjectLabel;
- getSubjectIndices(subject).forEach((globalIndex,localIndex) => {
-  const item = document.createElement("button");
-  item.className = "jump-item";
-  if (globalIndex===currentQ) item.classList.add("active");
-  if (userAnswers[globalIndex]!==null) item.classList.add("answered");
-  if (flaggedQuestions.has(globalIndex)) item.classList.add("flagged");
-  item.textContent = localIndex+1;
-  item.onclick = () => {
-   currentQ = globalIndex;
+function updateNextSubjectButton(){
+ const banner=document.getElementById("next-subject-banner");
+ const subject=questions[currentQ]?.subjectLabel;
+ const indices=getSubjectIndices(subject);
+ const nextSubject=getNextSubjectName(subject);
+
+ if(indices.length&&indices[indices.length-1]===currentQ&&nextSubject){
+  document.getElementById("next-subject-btn").textContent=
+   `Next Subject: ${nextSubject} →`;
+  banner.classList.remove("hidden");
+ }else{
+  banner.classList.add("hidden");
+ }
+}
+
+function goToNextSubject(){
+ const next=getNextSubjectName(questions[currentQ]?.subjectLabel);
+ if(next)jumpToSubject(next);
+}
+
+function updateProgressIndicators(){
+ const total=questions.length;
+ if(!total)return;
+
+ const answered=userAnswers.filter(answer=>answer!==null).length;
+ const percentage=Math.round(((currentQ+1)/total)*100);
+
+ document.getElementById("progress-text").textContent=
+  `Overall ${currentQ+1}/${total}`;
+
+ document.getElementById("answered-count").textContent=
+  `Answered: ${answered}/${total}`;
+
+ document.getElementById("progress-percent").textContent=`${percentage}%`;
+ document.getElementById("progress-fill").style.width=`${percentage}%`;
+
+ const subject=questions[currentQ]?.subjectLabel;
+
+ document.getElementById("quick-jump-label").textContent=
+  `${subject} (${getSubjectIndices(subject).length} Questions)`;
+}
+
+function renderNavigatorGrid(){
+ const grid=document.getElementById("jump-box-grid");
+ grid.innerHTML="";
+
+ const subject=questions[currentQ]?.subjectLabel;
+
+ getSubjectIndices(subject).forEach((globalIndex,localIndex)=>{
+  const item=document.createElement("button");
+  item.className="jump-item";
+
+  if(globalIndex===currentQ)item.classList.add("active");
+  if(userAnswers[globalIndex]!==null)item.classList.add("answered");
+  if(flaggedQuestions.has(globalIndex))item.classList.add("flagged");
+
+  item.textContent=localIndex+1;
+
+  item.onclick=()=>{
+   currentQ=globalIndex;
    renderEverything();
    document.getElementById("jump-grid-wrapper").classList.add("hidden");
   };
+
   grid.appendChild(item);
  });
 }
 
-function toggleFlag() {
- if (flaggedQuestions.has(currentQ)) flaggedQuestions.delete(currentQ);
- else flaggedQuestions.add(currentQ);
+function toggleFlag(){
+ if(submissionStarted)return;
+
+ if(flaggedQuestions.has(currentQ)){
+  flaggedQuestions.delete(currentQ);
+ }else{
+  flaggedQuestions.add(currentQ);
+ }
+
  renderActiveQuestion();
  renderNavigatorGrid();
 }
 
-function showSubmitModal() {
- const unanswered = userAnswers.filter(answer=>answer===null).length;
- document.getElementById("submit-modal-msg").textContent = unanswered
-  ? `You still have ${unanswered} unanswered questions. Are you sure you want to submit?`
-  : `All ${questions.length} questions answered. Submit and mark your examination?`;
+/* SUBMISSION */
+
+function showSubmitModal(){
+ if(submissionStarted)return;
+
+ const unanswered=userAnswers.filter(answer=>answer===null).length;
+
+ document.getElementById("submit-modal-msg").textContent=
+  unanswered
+   ?`You still have ${unanswered} unanswered questions. Are you sure you want to submit?`
+   :`All ${questions.length} questions answered. Submit and mark your examination?`;
+
  document.getElementById("submit-modal").classList.remove("hidden");
 }
 
-function closeSubmitModal() {
+function closeSubmitModal(){
  document.getElementById("submit-modal").classList.add("hidden");
 }
 
-function confirmSubmit() {
+function confirmSubmit(){
  closeSubmitModal();
  calculateResults("manual_submission");
 }
 
-async function calculateResults(reason="manual_submission") {
- if (submissionStarted || !questions.length) return;
- submissionStarted = true;
+async function calculateResults(reason="manual_submission"){
+ if(submissionStarted||!questions.length)return;
+
+ submissionStarted=true;
  clearInterval(timerInterval);
+
  let correct=0,wrong=0,unanswered=0;
- questions.forEach((question,index) => {
-  if (userAnswers[index]===null) unanswered++;
-  else if (userAnswers[index]===question.correct) correct++;
+
+ questions.forEach((question,index)=>{
+  if(userAnswers[index]===null)unanswered++;
+  else if(userAnswers[index]===question.correct)correct++;
   else wrong++;
  });
- const elapsedSeconds = Math.max(0, config.mode==="timed" ? totalDuration-timeRemaining : Math.floor((Date.now()-startedAt)/1000));
- finalStatistics = { correct, wrong, unanswered, total:questions.length, elapsedSeconds, reason };
+
+ const elapsedSeconds=Math.max(
+  0,
+  config.mode==="timed"
+   ?totalDuration-timeRemaining
+   :Math.floor((Date.now()-startedAt)/1000)
+ );
+
+ finalStatistics={
+  correct,wrong,unanswered,
+  total:questions.length,
+  elapsedSeconds,reason
+ };
+
  executeUIRenderOnSubmit(finalStatistics);
+
  await saveExaminationProgress(finalStatistics);
 }
 
-async function saveExaminationProgress(stats) {
- if (resultSaved) return;
- resultSaved = true;
- const status = document.getElementById("tracking-status");
- status.textContent = "⏳ Saving your examination progress...";
- try {
+/*
+ * IMPORTANT:
+ * This function records CBT/Practice data ONLY.
+ * It deliberately does not call recordStudySession().
+ */
+async function saveExaminationProgress(stats){
+ if(resultSaved)return;
+
+ resultSaved=true;
+
+ const status=document.getElementById("tracking-status");
+ status.textContent="⏳ Saving your examination progress...";
+
+ try{
   await waitForUser();
-  const uid = getActiveUid();
-  if (!uid) {
-   status.textContent = "⚠️ Sign in to save your examination progress.";
-   status.style.color = "#d97706";
-   resultSaved = false;
-   return;
+
+  const uid=getActiveUid();
+
+  if(!uid){
+   throw new Error("No authenticated user was found.");
   }
-  const subjectRecords = [];
-  for (let index=0;index<activeSubjectsList.length;index++) {
-   const subject = activeSubjectsList[index];
-   const subjectQuestions = questions.map((q,i)=>({q,i})).filter(item=>item.q.subjectLabel===subject);
+
+  const subjectRecords=[];
+
+  for(const subject of activeSubjectsList){
+   const indices=getSubjectIndices(subject);
+
    let subjectCorrect=0;
-   subjectQuestions.forEach(({q,i})=>{ if (userAnswers[i]===q.correct) subjectCorrect++; });
-   const record = await recordPracticeSession({
+
+   indices.forEach(index=>{
+    if(userAnswers[index]===questions[index].correct){
+     subjectCorrect++;
+    }
+   });
+
+   const record=await recordPracticeSession({
     exam:config.exam||"JAMB",
     subject,
     score:subjectCorrect,
-    total:subjectQuestions.length,
-    durationSec:index===0?stats.elapsedSeconds:0,
+    total:indices.length,
+
+    // Store elapsed time once to avoid multiplying total exam time
+    // across multiple subject records.
+    durationSec:subject===activeSubjectsList[0]
+     ?stats.elapsedSeconds
+     :0,
+
     mode:config.mode==="timed"?"Timed CBT":"Practice",
-    year:config.year&&config.year!=="all"?config.year:null,
+
+    year:config.year&&config.year!=="all"
+     ?config.year
+     :null,
+
     difficulty:config.difficulty||"All",
     completed:true
    });
-   if (!record) throw new Error(`Could not save progress for ${subject}.`);
+
+   if(!record){
+    throw new Error(`Could not save progress for ${subject}.`);
+   }
+
    subjectRecords.push(record);
   }
-  status.textContent = `✓ Progress saved successfully (${subjectRecords.length} subject(s)).`;
-  status.style.color = "#059669";
-  window.dispatchEvent(new CustomEvent("ep:exam-completed",{ detail:{uid,records:subjectRecords,statistics:stats} }));
- } catch {
-  status.textContent = "⚠️ Progress could not be saved. Please check your connection and sign-in.";
-  status.style.color = "#dc2626";
-  resultSaved = false;
+
+  status.textContent=
+   `✓ Progress saved successfully (${subjectRecords.length} subject record(s)).`;
+
+  status.style.color="#059669";
+
+  window.dispatchEvent(new CustomEvent("ep:exam-completed",{
+   detail:{
+    uid,
+    records:subjectRecords,
+    statistics:stats
+   }
+  }));
+
+ }catch(error){
+  console.error("Progress tracking error:",error);
+
+  status.textContent=
+   "⚠️ Your result was calculated, but progress could not be saved. Check your connection and sign-in.";
+
+  status.style.color="#dc2626";
+
+  // Do not automatically retry here. Automatic retries could
+  // create duplicate records if a previous request succeeded
+  // but its response was interrupted.
+  resultSaved=false;
  }
 }
 
-function executeUIRenderOnSubmit(stats) {
+/* RESULTS */
+
+function executeUIRenderOnSubmit(stats){
  document.getElementById("next-subject-banner").classList.add("hidden");
  document.getElementById("subject-switcher-bar").classList.add("hidden");
  document.getElementById("quiz-box").classList.add("hidden");
+ document.getElementById("progress-wrapper-box").classList.add("hidden");
  document.getElementById("result-box").classList.remove("hidden");
 
- const subjects = activeSubjectsList.join(" + ");
- const percentage = stats.total ? Math.round(stats.correct/stats.total*100) : 0;
- document.getElementById("marking-subject-heading").textContent = `${config.exam||"JAMB"} • ${subjects}`;
- document.getElementById("final-score").textContent = `${stats.correct} / ${stats.total} (${percentage}%)`;
- document.getElementById("accuracy-fill").style.width = `${percentage}%`;
- document.getElementById("stat-correct").textContent = stats.correct;
- document.getElementById("stat-wrong").textContent = stats.wrong;
- document.getElementById("stat-unanswered").textContent = stats.unanswered;
- document.getElementById("stat-time").textContent = `${Math.floor(stats.elapsedSeconds/60)}:${String(stats.elapsedSeconds%60).padStart(2,"0")}`;
+ const subjects=activeSubjectsList.join(" + ");
+ const percentage=stats.total
+  ?Math.round(stats.correct/stats.total*100)
+  :0;
 
- const performance = document.getElementById("performance-msg");
- performance.textContent = percentage>=80
-  ? "Outstanding mastery! Excellent performance."
-  : percentage>=60
-   ? "Solid effort! Review the explanations to improve."
-   : "Keep practising! Every attempt is an opportunity to improve.";
+ document.getElementById("marking-subject-heading").textContent=
+  `${config.exam||"JAMB"} • ${subjects}`;
+
+ document.getElementById("final-score").textContent=
+  `${stats.correct} / ${stats.total} (${percentage}%)`;
+
+ document.getElementById("accuracy-fill").style.width=`${percentage}%`;
+
+ document.getElementById("stat-correct").textContent=stats.correct;
+ document.getElementById("stat-wrong").textContent=stats.wrong;
+ document.getElementById("stat-unanswered").textContent=stats.unanswered;
+
+ document.getElementById("stat-time").textContent=
+  `${Math.floor(stats.elapsedSeconds/60)}:${String(stats.elapsedSeconds%60).padStart(2,"0")}`;
+
+ document.getElementById("performance-msg").textContent=
+  percentage>=80
+   ?"Outstanding mastery! Excellent performance."
+   :percentage>=60
+    ?"Solid effort! Review the explanations to improve."
+    :"Keep practising! Every attempt is an opportunity to improve.";
 
  renderSubjectScores();
  renderTopicBreakdown();
- reviewFilter = "all";
- reviewIndices = [];
- reviewPosition = 0;
- document.querySelectorAll(".filter-tab").forEach((button,index)=>button.classList.toggle("active",index===0));
+
+ reviewFilter="all";
+ reviewIndices=[];
+ reviewPosition=0;
+
+ document.querySelectorAll(".filter-tab").forEach((button,index)=>{
+  button.classList.toggle("active",index===0);
+ });
+
  rebuildReviewList();
 }
 
-function renderSubjectScores() {
- const map = {};
- activeSubjectsList.forEach(subject => { map[subject]={total:0,correct:0,wrong:0,unanswered:0}; });
+function renderSubjectScores(){
+ const map={};
+
+ activeSubjectsList.forEach(subject=>{
+  map[subject]={total:0,correct:0,wrong:0,unanswered:0};
+ });
+
  questions.forEach((q,index)=>{
   const subject=q.subjectLabel;
-  if (!map[subject]) map[subject]={total:0,correct:0,wrong:0,unanswered:0};
+
+  if(!map[subject]){
+   map[subject]={total:0,correct:0,wrong:0,unanswered:0};
+  }
+
   map[subject].total++;
-  if (userAnswers[index]===null) map[subject].unanswered++;
-  else if (userAnswers[index]===q.correct) map[subject].correct++;
+
+  if(userAnswers[index]===null)map[subject].unanswered++;
+  else if(userAnswers[index]===q.correct)map[subject].correct++;
   else map[subject].wrong++;
  });
+
  const box=document.getElementById("subject-scores-box");
  box.innerHTML="<h4>🎯 Individual Subject Scores</h4>";
+
  const grid=document.createElement("div");
  grid.className="subject-score-grid";
+
  Object.entries(map).forEach(([subject,data])=>{
-  const percentage=data.total?Math.round(data.correct/data.total*100):0;
+  const percentage=data.total
+   ?Math.round(data.correct/data.total*100)
+   :0;
+
   const card=document.createElement("div");
   card.className="subject-score-card";
-  card.innerHTML=`<div class="subject-score-top"><span>${escapeHTML(subject)}</span><span class="subject-score-pct">${percentage}%</span></div><div class="subject-score-fraction">${data.correct} / ${data.total}</div><div class="subject-score-sub">Wrong: ${data.wrong} • Empty: ${data.unanswered}</div>`;
+
+  const top=document.createElement("div");
+  top.className="subject-score-top";
+
+  const name=document.createElement("span");
+  name.textContent=subject;
+
+  const pct=document.createElement("span");
+  pct.className="subject-score-pct";
+  pct.textContent=`${percentage}%`;
+
+  top.append(name,pct);
+
+  const fraction=document.createElement("div");
+  fraction.className="subject-score-fraction";
+  fraction.textContent=`${data.correct} / ${data.total}`;
+
+  const sub=document.createElement("div");
+  sub.className="subject-score-sub";
+  sub.textContent=`Wrong: ${data.wrong} • Empty: ${data.unanswered}`;
+
+  card.append(top,fraction,sub);
   grid.appendChild(card);
  });
+
  box.appendChild(grid);
 }
 
-function renderTopicBreakdown() {
+function renderTopicBreakdown(){
  const map={};
+
  questions.forEach((q,index)=>{
   const label=`${q.subjectLabel} — ${q.topic}`;
-  if (!map[label]) map[label]={total:0,correct:0};
+
+  if(!map[label])map[label]={total:0,correct:0};
+
   map[label].total++;
-  if (userAnswers[index]===q.correct) map[label].correct++;
+
+  if(userAnswers[index]===q.correct){
+   map[label].correct++;
+  }
  });
+
  const box=document.getElementById("topic-breakdown-box");
  box.innerHTML="<h4>📊 Performance by Topic</h4>";
+
  Object.entries(map).forEach(([label,data])=>{
   const percentage=Math.round(data.correct/data.total*100);
+
   const row=document.createElement("div");
   row.className="topic-row";
-  row.innerHTML=`<span>${escapeHTML(label)}</span><strong>${data.correct}/${data.total} (${percentage}%)</strong>`;
+
+  const title=document.createElement("span");
+  title.textContent=label;
+
+  const score=document.createElement("strong");
+  score.textContent=`${data.correct}/${data.total} (${percentage}%)`;
+
+  row.append(title,score);
   box.appendChild(row);
  });
 }
 
-function filterReviews(type,button) {
+/* REVIEW SYSTEM */
+
+function filterReviews(type,button){
  reviewFilter=type;
- document.querySelectorAll(".filter-tab").forEach(item=>item.classList.remove("active"));
- if (button) button.classList.add("active");
+
+ document.querySelectorAll(".filter-tab").forEach(item=>{
+  item.classList.remove("active");
+ });
+
+ if(button)button.classList.add("active");
+
  reviewPosition=0;
  rebuildReviewList();
 }
 
-function rebuildReviewList() {
+function rebuildReviewList(){
  reviewIndices=questions.map((_,index)=>index).filter(index=>{
   const answer=userAnswers[index];
   const correct=answer===questions[index].correct;
-  if (reviewFilter==="wrong") return !correct;
-  if (reviewFilter==="flagged") return flaggedQuestions.has(index);
+
+  if(reviewFilter==="wrong")return !correct;
+  if(reviewFilter==="flagged")return flaggedQuestions.has(index);
+
   return true;
  });
- document.getElementById("marking-filter-count").textContent = `${reviewIndices.length} questions`;
- if (reviewPosition>=reviewIndices.length) reviewPosition=0;
+
+ document.getElementById("marking-filter-count").textContent=
+  `${reviewIndices.length} questions`;
+
+ if(reviewPosition>=reviewIndices.length)reviewPosition=0;
+
  renderSingleReview();
  renderReviewNavigator();
 }
 
-function navigateReview(step) {
+function navigateReview(step){
  const target=reviewPosition+step;
- if (target<0||target>=reviewIndices.length) return;
+
+ if(target<0||target>=reviewIndices.length)return;
+
  reviewPosition=target;
  renderSingleReview();
  renderReviewNavigator();
- document.getElementById("single-review-container").scrollIntoView({behavior:"smooth",block:"start"});
+
+ document.getElementById("single-review-container").scrollIntoView({
+  behavior:"smooth",
+  block:"start"
+ });
 }
 
-function jumpToReview(position) {
- if (position<0||position>=reviewIndices.length) return;
+function jumpToReview(position){
+ if(position<0||position>=reviewIndices.length)return;
+
  reviewPosition=position;
  renderSingleReview();
  renderReviewNavigator();
 }
 
-function renderReviewNavigator() {
+function renderReviewNavigator(){
  const grid=document.getElementById("review-jump-grid");
  grid.innerHTML="";
+
  reviewIndices.forEach((globalIndex,position)=>{
   const q=questions[globalIndex];
   const answer=userAnswers[globalIndex];
+
   const item=document.createElement("button");
   item.className="review-jump-item";
-  if (answer===null) item.classList.add("empty");
-  else if (answer===q.correct) item.classList.add("correct");
+
+  if(answer===null)item.classList.add("empty");
+  else if(answer===q.correct)item.classList.add("correct");
   else item.classList.add("wrong");
-  if (flaggedQuestions.has(globalIndex)) item.classList.add("flagged");
-  if (position===reviewPosition) item.classList.add("active");
+
+  if(flaggedQuestions.has(globalIndex))item.classList.add("flagged");
+  if(position===reviewPosition)item.classList.add("active");
+
   item.textContent=position+1;
   item.onclick=()=>jumpToReview(position);
+
   grid.appendChild(item);
  });
 }
 
-function getAICacheKey(index) {
- const q = questions[index];
+function getAICacheKey(index){
+ const q=questions[index];
+
  return JSON.stringify({
   subject:q.subjectLabel,
   topic:q.topic,
@@ -1493,26 +1483,34 @@ function getAICacheKey(index) {
  });
 }
 
-function generateLocalTutorExplanation(q, userAnswer) {
- const correctLetter = OPTION_LETTERS[q.correct] || String(q.correct + 1);
- const correctOption = q.options[q.correct] || "";
- const isUnanswered = userAnswer === null;
- const isCorrect = userAnswer === q.correct;
+function generateLocalTutorExplanation(q,userAnswer){
+ const correctLetter=LETTERS[q.correct]||String(q.correct+1);
+ const correctOption=q.options[q.correct]||"";
 
- const optionLines = q.options.map((opt, idx) => {
-  const letter = OPTION_LETTERS[idx] || String(idx + 1);
-  if (idx === q.correct) return `- **${letter}. ${opt}** — Correct option.`;
-  if (idx === userAnswer) return `- **${letter}. ${opt}** — Incorrect (your selected choice).`;
-  return `- **${letter}. ${opt}** — Incorrect distractor for this question.`;
+ const isUnanswered=userAnswer===null;
+ const isCorrect=userAnswer===q.correct;
+
+ const optionLines=q.options.map((option,index)=>{
+  const letter=LETTERS[index]||String(index+1);
+
+  if(index===q.correct){
+   return `- **${letter}. ${option}** — Correct option.`;
+  }
+
+  if(index===userAnswer){
+   return `- **${letter}. ${option}** — Incorrect (your selected choice).`;
+  }
+
+  return `- **${letter}. ${option}** — Incorrect distractor.`;
  }).join("\n");
 
- const userAnalysis = isUnanswered
-  ? "You left this question unanswered. Eliminate clear distractors first before guessing."
-  : isCorrect
-   ? `You selected **${OPTION_LETTERS[userAnswer]}. ${q.options[userAnswer]}**, which matches the verified answer key.`
-   : `You selected **${OPTION_LETTERS[userAnswer]}. ${q.options[userAnswer]}**, whereas **${correctLetter}. ${correctOption}** is required by **${q.topic}**.`;
+ const userAnalysis=isUnanswered
+  ?"You left this question unanswered. Eliminate clear distractors before choosing an answer."
+  :isCorrect
+   ?`You selected **${LETTERS[userAnswer]}. ${q.options[userAnswer]}**, which matches the answer key.`
+   :`You selected **${LETTERS[userAnswer]}. ${q.options[userAnswer]}**, whereas **${correctLetter}. ${correctOption}** is the correct answer.`;
 
- return [
+ return[
   "### What the Question Means",
   `This **${q.subjectLabel}** question tests **${q.topic}**: "${q.q}"`,
   "### Why the Correct Answer Is Correct",
@@ -1522,57 +1520,68 @@ function generateLocalTutorExplanation(q, userAnswer) {
   "### Your Answer Analysis",
   userAnalysis,
   "### Key Concept to Remember",
-  `Anchor **${q.topic}** to the exact rule illustrated by **${correctLetter}**.`,
+  `Remember the main principle behind **${q.topic}**.`,
   "### Pilot AI Exam Tip",
-  "Re-read the stem condition before locking in your final option."
+  "Read the question carefully and eliminate incorrect options before choosing."
  ].join("\n\n");
 }
 
-async function fetchSimplePollinationsFree(q, userAnswer) {
- const prompt = [
-  "You are Pilot AI, a Nigerian exam tutor. Explain clearly with short headings.",
-  `Subject: ${q.subjectLabel} | Topic: ${q.topic}`,
+async function fetchSimplePollinationsFree(q,userAnswer){
+ const prompt=[
+  "You are Pilot AI, a Nigerian examination tutor. Explain clearly and accurately.",
+  `Subject: ${q.subjectLabel}`,
+  `Topic: ${q.topic}`,
   `Question: ${q.q}`,
-  `Options: ${q.options.map((o,i)=>`${OPTION_LETTERS[i]}. ${o}`).join(" | ")}`,
-  `Correct: ${OPTION_LETTERS[q.correct]}. ${q.options[q.correct]}`,
-  `Student answer: ${userAnswer === null ? "None" : `${OPTION_LETTERS[userAnswer]}. ${q.options[userAnswer]}`}`,
-  `Explanations: ${q.exp}`
+  `Options: ${q.options.map((o,i)=>`${LETTERS[i]}. ${o}`).join(" | ")}`,
+  `Correct answer: ${LETTERS[q.correct]}. ${q.options[q.correct]}`,
+  `Student answer: ${userAnswer===null?"None":`${LETTERS[userAnswer]}. ${q.options[userAnswer]}`}`,
+  `Existing explanation: ${q.exp}`,
+  "Explain why the answer is correct and why the other options are incorrect."
  ].join("\n");
 
- const controller = new AbortController();
- const timeout = setTimeout(() => controller.abort(), 12000);
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),12000);
 
- try {
-  const url = `${POLLINATIONS_FREE_URL}${encodeURIComponent(prompt)}?model=openai`;
-  const res = await fetch(url, { signal: controller.signal });
-  if (!res.ok) return null;
-  const text = (await res.text()).trim();
-  if (!text || /api key|unauthorized|payment required/i.test(text)) return null;
-  return text;
- } catch {
+ try{
+  const url=POLLINATIONS_URL+encodeURIComponent(prompt)+"?model=openai";
+  const response=await fetch(url,{signal:controller.signal});
+
+  if(!response.ok)return null;
+
+  const result=(await response.text()).trim();
+
+  if(!result||/api key|unauthorized|payment required/i.test(result)){
+   return null;
+  }
+
+  return result;
+ }catch{
   return null;
- } finally {
+ }finally{
   clearTimeout(timeout);
  }
 }
 
-function renderSingleReview() {
+function renderSingleReview(){
  const container=document.getElementById("single-review-container");
  container.innerHTML="";
 
- if (!reviewIndices.length) {
+ if(!reviewIndices.length){
   container.innerHTML="<div class='review-empty'>No questions match this filter.</div>";
+
   document.getElementById("review-position").textContent="No questions";
   document.getElementById("review-progress-percent").textContent="0%";
   document.getElementById("review-progress-fill").style.width="0%";
   document.getElementById("review-prev-btn").disabled=true;
   document.getElementById("review-next-btn").disabled=true;
+
   return;
  }
 
  const globalIndex=reviewIndices[reviewPosition];
  const q=questions[globalIndex];
  const answer=userAnswers[globalIndex];
+
  const correct=answer===q.correct;
  const unanswered=answer===null;
  const number=getSubjectQuestionNumber(globalIndex);
@@ -1582,72 +1591,133 @@ function renderSingleReview() {
 
  const top=document.createElement("div");
  top.className="review-topline";
+
  const status=document.createElement("span");
- status.className="review-status " + (unanswered?"status-empty":correct?"status-correct":"status-wrong");
- status.textContent=unanswered?"UNANSWERED":correct?"CORRECT ANSWER":"INCORRECT ANSWER";
+ status.className="review-status "+
+  (unanswered?"status-empty":correct?"status-correct":"status-wrong");
+
+ status.textContent=unanswered
+  ?"UNANSWERED"
+  :correct
+   ?"CORRECT ANSWER"
+   :"INCORRECT ANSWER";
+
  const meta=document.createElement("span");
  meta.style.cssText="font-size:10px;color:var(--gray);font-weight:800";
  meta.textContent=`${q.subjectLabel} • ${q.topic}`;
+
  top.append(status,meta);
 
  const question=document.createElement("div");
  question.className="review-question";
  question.textContent=`${number.indexInSubject}. ${q.q}`;
+
  card.append(top,question);
 
  q.options.forEach((option,index)=>{
   const row=document.createElement("div");
   row.className="review-option";
+
   const isCorrect=index===q.correct;
   const isUserChoice=index===answer;
-  if (isCorrect) row.classList.add("correct-option");
-  else if (isUserChoice) row.classList.add("wrong-option");
-  if (isCorrect&&isUserChoice) row.classList.add("user-correct");
+
+  if(isCorrect)row.classList.add("correct-option");
+  else if(isUserChoice)row.classList.add("wrong-option");
 
   const letter=document.createElement("span");
   letter.className="review-option-letter";
-  letter.textContent=OPTION_LETTERS[index]||index+1;
+  letter.textContent=LETTERS[index]||index+1;
 
   const text=document.createElement("div");
   text.className="review-option-text";
   text.textContent=option;
 
-  if (isCorrect) {
+  if(isCorrect){
    const label=document.createElement("span");
    label.className="option-result-label";
    label.textContent="✓ CORRECT ANSWER";
    text.appendChild(label);
-  } else if (isUserChoice) {
+  }else if(isUserChoice){
    const label=document.createElement("span");
    label.className="option-result-label";
    label.textContent="✕ YOUR INCORRECT ANSWER";
    text.appendChild(label);
   }
+
   row.append(letter,text);
   card.appendChild(row);
  });
 
  const summary=document.createElement("div");
  summary.className="answer-summary";
- summary.innerHTML=`
-  <div class="answer-box ${unanswered?"":correct?"correct-box":"wrong-box"}"><small>YOUR ANSWER</small><span>${escapeHTML(unanswered?"Not answered":`${OPTION_LETTERS[answer]||answer+1}. ${q.options[answer]}`)}</span></div>
-  <div class="answer-box correct-box"><small>CORRECT ANSWER</small><span>${escapeHTML(`${OPTION_LETTERS[q.correct]||q.correct+1}. ${q.options[q.correct]}`)}</span></div>
- `;
+
+ const yourAnswer=unanswered
+  ?"Not answered"
+  :`${LETTERS[answer]||answer+1}. ${q.options[answer]}`;
+
+ const correctAnswer=
+  `${LETTERS[q.correct]||q.correct+1}. ${q.options[q.correct]}`;
+
+ const yourBox=document.createElement("div");
+ yourBox.className="answer-box "+
+  (unanswered?"":correct?"correct-box":"wrong-box");
+
+ const yourLabel=document.createElement("small");
+ yourLabel.textContent="YOUR ANSWER";
+
+ const yourText=document.createElement("span");
+ yourText.textContent=yourAnswer;
+
+ yourBox.append(yourLabel,yourText);
+
+ const correctBox=document.createElement("div");
+ correctBox.className="answer-box correct-box";
+
+ const correctLabel=document.createElement("small");
+ correctLabel.textContent="CORRECT ANSWER";
+
+ const correctText=document.createElement("span");
+ correctText.textContent=correctAnswer;
+
+ correctBox.append(correctLabel,correctText);
+ summary.append(yourBox,correctBox);
  card.appendChild(summary);
 
  const explanation=document.createElement("div");
  explanation.className="explanation-box";
- explanation.innerHTML=`<strong>📖 Explanations</strong><p style="margin-top:5px">${escapeHTML(q.exp)}</p>`;
+
+ const explanationTitle=document.createElement("strong");
+ explanationTitle.textContent="📖 Explanation";
+
+ const explanationText=document.createElement("p");
+ explanationText.style.marginTop="5px";
+ explanationText.textContent=q.exp;
+
+ explanation.append(explanationTitle,explanationText);
  card.appendChild(explanation);
+
+ /* PILOT AI */
 
  const aiPanel=document.createElement("div");
  aiPanel.className="ai-panel";
- aiPanel.innerHTML=`
-  <div class="ai-panel-header">
-   <div class="ai-icon">✦</div>
-   <div><strong>PILOT AI</strong><small>Pollinations free GET attempt + Smart Tutor fallback (no API key)</small></div>
-  </div>
- `;
+
+ const aiHeader=document.createElement("div");
+ aiHeader.className="ai-panel-header";
+
+ const aiIcon=document.createElement("div");
+ aiIcon.className="ai-icon";
+ aiIcon.textContent="✦";
+
+ const aiHeading=document.createElement("div");
+
+ const aiTitle=document.createElement("strong");
+ aiTitle.textContent="PILOT AI";
+
+ const aiSub=document.createElement("small");
+ aiSub.textContent="AI explanation + Smart Tutor fallback";
+
+ aiHeading.append(aiTitle,aiSub);
+ aiHeader.append(aiIcon,aiHeading);
 
  const aiBody=document.createElement("div");
  aiBody.className="ai-panel-body";
@@ -1657,129 +1727,233 @@ function renderSingleReview() {
 
  const cacheKey=getAICacheKey(globalIndex);
  const cachedAnswer=aiExplanationCache[cacheKey];
- if (cachedAnswer) renderAIAnswer(aiContent, cachedAnswer);
 
- const actionsRow=document.createElement("div");
- actionsRow.className="ai-actions-row";
+ if(cachedAnswer)renderAIAnswer(aiContent,cachedAnswer);
+
+ const actions=document.createElement("div");
+ actions.className="ai-actions-row";
 
  const aiButton=document.createElement("button");
  aiButton.className="ai-button";
- aiButton.textContent = cachedAnswer ? "↻ Regenerate Pilot AI Explanation" : "✦ Get Pilot AI Explanation";
- aiButton.onclick = () => generateExplanation(globalIndex, aiContent, aiButton);
+ aiButton.textContent=cachedAnswer
+  ?"↻ Regenerate Pilot AI Explanation"
+  :"✦ Get Pilot AI Explanation";
 
- actionsRow.append(aiButton);
- aiBody.append(aiContent, actionsRow);
- aiPanel.appendChild(aiBody);
+ aiButton.onclick=()=>generateExplanation(globalIndex,aiContent,aiButton);
+
+ actions.appendChild(aiButton);
+ aiBody.append(aiContent,actions);
+ aiPanel.append(aiHeader,aiBody);
+
  card.appendChild(aiPanel);
  container.appendChild(card);
 
  typesetMath(card);
 
- document.getElementById("review-position").textContent=`Question ${reviewPosition+1} of ${reviewIndices.length}`;
- const percentage=Math.round((reviewPosition+1)/reviewIndices.length*100);
- document.getElementById("review-progress-percent").textContent=`${percentage}%`;
- document.getElementById("review-progress-fill").style.width=`${percentage}%`;
+ document.getElementById("review-position").textContent=
+  `Question ${reviewPosition+1} of ${reviewIndices.length}`;
+
+ const percentage=Math.round(
+  (reviewPosition+1)/reviewIndices.length*100
+ );
+
+ document.getElementById("review-progress-percent").textContent=
+  `${percentage}%`;
+
+ document.getElementById("review-progress-fill").style.width=
+  `${percentage}%`;
+
  document.getElementById("review-prev-btn").disabled=reviewPosition===0;
- document.getElementById("review-next-btn").disabled=reviewPosition===reviewIndices.length-1;
- document.getElementById("review-next-btn").textContent=reviewPosition===reviewIndices.length-1?"End of Review":"Next →";
+ document.getElementById("review-next-btn").disabled=
+  reviewPosition===reviewIndices.length-1;
+
+ document.getElementById("review-next-btn").textContent=
+  reviewPosition===reviewIndices.length-1
+   ?"End of Review"
+   :"Next →";
 }
 
-async function generateExplanation(index, container, button) {
- const q = questions[index];
- if (!q || !container || !button || aiBusy) return;
- aiBusy = true;
- button.disabled = true;
- button.textContent = "⏳ Generating explanation...";
+async function generateExplanation(index,container,button){
+ const q=questions[index];
 
- try {
-  let answer = await fetchSimplePollinationsFree(q, userAnswers[index]);
-  if (!answer) {
-   answer = generateLocalTutorExplanation(q, userAnswers[index]);
+ if(!q||!container||!button||aiBusy)return;
+
+ aiBusy=true;
+ button.disabled=true;
+ button.textContent="⏳ Generating explanation...";
+
+ try{
+  let answer=await fetchSimplePollinationsFree(q,userAnswers[index]);
+
+  if(!answer){
+   answer=generateLocalTutorExplanation(q,userAnswers[index]);
   }
 
-  aiExplanationCache[getAICacheKey(index)] = answer;
-  try { localStorage.setItem(AI_CACHE_KEY, JSON.stringify(aiExplanationCache)); } catch {}
+  aiExplanationCache[getAICacheKey(index)]=answer;
 
-  renderAIAnswer(container, answer);
-  button.textContent = "↻ Regenerate Pilot AI Explanation";
- } finally {
-  aiBusy = false;
-  button.disabled = false;
+  try{
+   localStorage.setItem(AI_CACHE_KEY,JSON.stringify(aiExplanationCache));
+  }catch(error){
+   console.warn("AI cache storage unavailable:",error);
+  }
+
+  renderAIAnswer(container,answer);
+  button.textContent="↻ Regenerate Pilot AI Explanation";
+
+ }catch(error){
+  console.error("Pilot AI error:",error);
+
+  const fallback=generateLocalTutorExplanation(q,userAnswers[index]);
+  renderAIAnswer(container,fallback);
+  button.textContent="↻ Regenerate Pilot AI Explanation";
+
+ }finally{
+  aiBusy=false;
+  button.disabled=false;
  }
 }
 
-function renderAIAnswer(container, answer) {
- container.innerHTML = "";
- const content = document.createElement("div");
- content.innerHTML = renderMarkdown(answer);
+function renderAIAnswer(container,answer){
+ container.innerHTML="";
+
+ const content=document.createElement("div");
+ content.innerHTML=renderMarkdown(answer);
  container.appendChild(content);
+
  typesetMath(content);
 
- const copyBtn = document.createElement("button");
- copyBtn.className = "ai-retry-button";
- copyBtn.textContent = "Copy";
- copyBtn.onclick = async () => {
-  try {
+ const copyButton=document.createElement("button");
+ copyButton.className="ai-retry-button";
+ copyButton.textContent="Copy";
+
+ copyButton.onclick=async()=>{
+  try{
    await navigator.clipboard.writeText(answer);
-   copyBtn.textContent = "Copied!";
-   setTimeout(() => { copyBtn.textContent = "Copy"; }, 1300);
-  } catch {
-   copyBtn.textContent = "Copy unavailable";
+   copyButton.textContent="Copied!";
+   setTimeout(()=>copyButton.textContent="Copy",1300);
+  }catch{
+   copyButton.textContent="Copy unavailable";
   }
  };
 
- const speakBtn = document.createElement("button");
- speakBtn.className = "ai-retry-button";
- speakBtn.textContent = "🔊 Listen to explanation";
- speakBtn.onclick = () => speakText(answer);
+ const speakButton=document.createElement("button");
+ speakButton.className="ai-retry-button";
+ speakButton.textContent="🔊 Listen to explanation";
+ speakButton.onclick=()=>speakText(answer);
 
- container.append(copyBtn, speakBtn);
+ container.append(copyButton,speakButton);
 }
 
-function exportResults() {
+/* EXPORT */
+
+function exportResults(){
  let csv="Question,Subject,Topic,Year,Your Choice,Correct Choice,Status\n";
- const cell=value=>`"${String(value??"").replace(/"/g,'""')}"`;
+
+ const cell=value=>
+  `"${String(value??"").replace(/"/g,'""')}"`;
+
  questions.forEach((q,index)=>{
   const answer=userAnswers[index];
-  const status=answer===null?"Unanswered":answer===q.correct?"Correct":"Wrong";
-  csv+=[cell(q.q),cell(q.subjectLabel),cell(q.topic),cell(q.year||""),cell(answer===null?"None":q.options[answer]),cell(q.options[q.correct]),cell(status)].join(",")+"\n";
+
+  const status=answer===null
+   ?"Unanswered"
+   :answer===q.correct
+    ?"Correct"
+    :"Wrong";
+
+  csv+=[
+   cell(q.q),
+   cell(q.subjectLabel),
+   cell(q.topic),
+   cell(q.year||""),
+   cell(answer===null?"None":q.options[answer]),
+   cell(q.options[q.correct]),
+   cell(status)
+  ].join(",")+"\n";
  });
- const blob=new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"});
+
+ const blob=new Blob(["\uFEFF",csv],{
+  type:"text/csv;charset=utf-8"
+ });
+
  const url=URL.createObjectURL(blob);
  const link=document.createElement("a");
+
  link.href=url;
  link.download="exam-pilot-results.csv";
  link.click();
+
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
-function speakText(text) {
- if (!("speechSynthesis" in window)) {
+/* TEXT TO SPEECH */
+
+function speakText(text){
+ if(!("speechSynthesis" in window)){
   alert("Text-to-speech is not supported by this browser.");
   return;
  }
+
  window.speechSynthesis.cancel();
- const cleanText = String(text).replace(/[#*`]/g,"").replace(/\$\$[\s\S]+?\$\$/g," formula ").replace(/\$[^$\n]+\$/g," formula ");
- const utterance = new SpeechSynthesisUtterance(cleanText);
- utterance.rate = 1;
+
+ const cleanText=String(text)
+  .replace(/[#*`]/g,"")
+  .replace(/\$\$[\s\S]+?\$\$/g," formula ")
+  .replace(/\$[^$\n]+\$/g," formula ");
+
+ const utterance=new SpeechSynthesisUtterance(cleanText);
+ utterance.rate=1;
+
  window.speechSynthesis.speak(utterance);
 }
 
-function speakQuestion() {
- const item = questions[currentQ];
- if (!item) return;
- speakText(`${item.q}. Options are: ${item.options.join(", ")}`);
+function speakQuestion(){
+ const item=questions[currentQ];
+ if(!item)return;
+
+ speakText(
+  `${item.q}. Options are: ${item.options.join(", ")}`
+ );
 }
 
+/* KEYBOARD SHORTCUTS */
+
 document.addEventListener("keydown",event=>{
- if (!document.getElementById("quiz-box").classList.contains("hidden")) {
-  if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
-  if (event.key==="ArrowLeft") navigateQuestion(-1);
-  if (event.key==="ArrowRight") navigateQuestion(1);
-  if (event.key>="1"&&event.key<="5") selectOptionIndex(Number(event.key)-1);
-  const upper=event.key.toUpperCase();
-  if (OPTION_LETTERS.includes(upper)) selectOptionIndex(OPTION_LETTERS.indexOf(upper));
+ if(document.getElementById("submit-modal").classList.contains("hidden")===false){
+  if(event.key==="Escape")closeSubmitModal();
+  return;
  }
+
+ if(document.getElementById("quiz-box").classList.contains("hidden"))return;
+
+ if(
+  event.target instanceof HTMLInputElement||
+  event.target instanceof HTMLTextAreaElement||
+  event.target instanceof HTMLButtonElement
+ ){
+  return;
+ }
+
+ if(event.key==="ArrowLeft"){
+  navigateQuestion(-1);
+ }else if(event.key==="ArrowRight"){
+  navigateQuestion(1);
+ }else if(event.key>="1"&&event.key<="5"){
+  selectOptionIndex(Number(event.key)-1);
+ }else{
+  const upper=event.key.toUpperCase();
+
+  if(LETTERS.includes(upper)){
+   selectOptionIndex(LETTERS.indexOf(upper));
+  }
+ }
+});
+
+/* CLEANUP */
+
+window.addEventListener("beforeunload",()=>{
+ clearInterval(timerInterval);
+ if("speechSynthesis" in window)window.speechSynthesis.cancel();
 });
 
 Object.assign(window,{
@@ -1800,7 +1974,10 @@ Object.assign(window,{
  speakQuestion
 });
 
+/* START */
+
 initialiseExam();
+
 </script>
 </body>
 </html>
